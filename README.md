@@ -50,4 +50,4 @@ node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```
 
-Plain HTML, CSS and JavaScript. No framework, no web fonts, no tracking.
+Plain HTML, CSS and JavaScript. No framework, no tracking. The only outside file is the Manrope font from Google Fonts.
