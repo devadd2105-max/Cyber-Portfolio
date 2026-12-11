@@ -191,13 +191,18 @@ def project_card(pr: dict) -> str:
         links.append(f'<a class="btn sec sm" href="{esc(pr["code"])}">Code</a>')
     if not links:
         links.append('<span class="private">private repository</span>')
+    cat_name = dict(CATS)[pr["cat"]]
+    n_att = len(pr.get("attack") or [])
+    badge = f'<em class="cat c-{pr["cat"]}">{esc(cat_name)}</em>'
+    att = (f'<p class="att"><b>{n_att}</b> ATT&amp;CK technique{"s" if n_att != 1 else ""} mapped</p>'
+           if n_att else "")
     return (
         f'<article class="pcard term{" big" if big else ""}" data-cat="{pr["cat"]}" id="p-{pid}">'
-        f'{tb("~/" + pid)}<div class="body">'
+        f'{tb("~/" + pid, badge)}<div class="body">'
         f'<h3><a href="#project-{pid}" data-open="{pid}">{esc(pr["name"])}</a></h3>'
         f'<p class="tl">{esc(pr["tagline"])}.</p>'
         f'{f"<div class=kpis>{kpis}</div>" if kpis else ""}'
-        f'{chips(tags, "Techniques and tools")}'
+        f'{chips(tags, "Techniques and tools")}{att}'
         f'<div class="links">{"".join(links)}<a class="more" href="#project-{pid}" data-open="{pid}">details</a></div>'
         f'</div></article>')
 
@@ -208,6 +213,14 @@ def static_html(site: dict) -> str:
     sec = [x for x in projects if x["group"] == "security"]
     other = [x for x in projects if x["group"] != "security"]
     techniques = {t for x in projects for t in x.get("attack", [])}
+    tactics = site["attack"]["tactics"]
+    with_limits = sum(1 for x in sec if x.get("limits"))
+    boot = [
+        ("ok", "[ OK ]", f"loaded {len(sec)} security tools, {len(other)} other builds"),
+        ("ok", "[ OK ]", f"mapped {len(techniques)} ATT&CK techniques across {len(tactics)} tactics"),
+        ("ok", "[ OK ]", f"{with_limits} of {len(sec)} tools list their honest limits"),
+        ("info", "[INFO]", "CTF write-ups: " + (f"{len(site['writeups'])} published" if site["writeups"] else "in progress")),
+    ]
     first, last = p["name"].rsplit(" ", 1) if p["name"].endswith(p["goes_by"]) else (p["name"], p["goes_by"])
     h = []
 
@@ -228,7 +241,10 @@ def static_html(site: dict) -> str:
         f'<div class="term t-py">{tb("~/security — python3")}<div class="body">'
         '<div id="pyout" class="pyout" role="log" aria-live="polite">'
         '<p class="dim">Python 3.12 · this site, as a prompt</p>'
-        '<p>Type <code>help()</code>, <code>projects()</code> or <code>2**64</code>.</p></div>'
+        '<div class="boot" aria-label="Start-up log">'
+        + "".join(f'<p style="--i:{i}"><span class="bt {c}">{t}</span> {esc(x)}</p>' for i, (c, t, x) in enumerate(boot))
+        + '</div>'
+        '<p class="hint">Type <code>help()</code>, <code>projects()</code> or <code>2**64</code>.</p></div>'
         '<form id="pyform" class="pyline" autocomplete="off"><label for="pyin">&gt;&gt;&gt;</label>'
         '<input id="pyin" name="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" '
         'aria-label="Python prompt" placeholder="help()" disabled></form>'
@@ -258,6 +274,26 @@ def static_html(site: dict) -> str:
     h.extend(project_card(x) for x in order)
     h.append("</div></section>")
 
+    # ---- ATT&CK coverage map
+    by_tech: dict[str, list[str]] = {}
+    for x in projects:
+        for t in x.get("attack", []):
+            by_tech.setdefault(t, []).append(x["name"])
+    h.append('<section id="attack" aria-labelledby="h-attack">'
+             f'<h2 id="h-attack">attack --coverage <span class="c"># {len(techniques)} techniques my tools detect, by tactic</span></h2>'
+             f'<div class="term t-map">{tb("~/security/attack-map", '<em class="legend"><i class="l1"></i>1 tool <i class="l2"></i>2 <i class="l3"></i>3</em>')}'
+             '<div class="body"><div class="matrix">')
+    for tac in tactics:
+        h.append(f'<div class="tac"><h3>{esc(tac["tactic"])} <b>{len(tac["techniques"])}</b></h3><ul>')
+        for tid, name in tac["techniques"]:
+            tools = by_tech.get(tid, [])
+            url = "https://attack.mitre.org/techniques/" + tid.replace(".", "/") + "/"
+            h.append(f'<li class="tt n{min(len(tools), 3)}"><a href="{esc(url)}" title="{esc(name)}: {esc(", ".join(tools))}">'
+                     f'<code>{esc(tid)}</code><span>{esc(name)}</span><small>{esc(", ".join(tools))}</small></a></li>')
+        h.append("</ul></div>")
+    h.append('</div><p class="dim mapnote"># each technique is shown under one tactic; some belong to several. '
+             'Tiles link to MITRE ATT&amp;CK.</p></div></div></section>')
+
     # ---- write-ups and reflections
     h.append('<section class="bento two" id="writeups" aria-label="CTF write-ups and reflections">')
     h.append(f'<div class="term t-wu">{tb("~/writeups — bash")}<div class="body">'
@@ -269,7 +305,11 @@ def static_html(site: dict) -> str:
             f'<span>{esc(" · ".join(x for x in (w.get("event"), w.get("category"), w.get("difficulty")) if x))}</span></li>'
             for w in site["writeups"]) + "</ul>")
     else:
-        h.append('<p class="empty">total 0</p><p class="dim"># the first write-ups are being written. Check back soon.</p>')
+        cats = [c.strip() for c in next((k for k in p["skills"]["security"] if k.startswith("CTF")), "CTF (crypto, forensics, web)").split("(", 1)[1].rstrip(")").split(",")]
+        h.append('<ul class="dirs">' + "".join(
+            f'<li><span class="perm">drwxr-xr-x</span><b>{esc(c)}/</b><span class="dim">0 files</span></li>' for c in cats)
+            + '</ul><p class="empty">total 0</p>'
+            '<p class="callout"><b>Coming soon.</b> Write-ups of CTF solves, in my own words, will appear here.</p>')
     h.append("</div></div>")
     h.append(f'<div class="term t-rf" id="reflections">{tb("~/reflections — bash")}<div class="body">'
              '<h2>reflections <span class="c"># what I learned</span></h2>')
@@ -281,19 +321,22 @@ def static_html(site: dict) -> str:
 
     # ---- achievements
     h.append('<section id="achievements" aria-labelledby="h-ach">'
-             '<h2 id="h-ach">achievements <span class="c"># competitions, programmes, leadership</span></h2><ul class="agrid">')
+             '<h2 id="h-ach">git log --achievements <span class="c"># competitions, programmes, leadership</span></h2>'
+             f'<div class="term t-log">{tb("~/achievements — git log")}<div class="body"><ol class="tl-log">')
     for a in p["achievements"]:
-        h.append(f'<li class="stat ach k-{esc(a["kind"])}"><div class="n">{esc(a["when"])} · {esc(a["kind"])}</div>'
-                 f'<div class="l"><b>{esc(a["title"])}</b></div><p>{esc(a["detail"])}</p></li>')
-    h.append("</ul></section>")
+        top = " top" if "Runner-Up" in a["title"] else ""
+        h.append(f'<li class="k-{esc(a["kind"])}{top}"><div class="meta"><span class="when">{esc(a["when"])}</span>'
+                 f'<span class="kind">{esc(a["kind"])}</span></div>'
+                 f'<div class="msg"><b>{esc(a["title"])}</b><p>{esc(a["detail"])}</p></div></li>')
+    h.append("</ol></div></div></section>")
 
     # ---- certifications
     h.append('<section class="bento two" id="certs" aria-label="Certifications">')
-    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>certs <span class="c"># earned</span></h2><ul class="log">'
-             + "".join(f'<li><span class="tag ok">EARNED</span><span><strong>{esc(c["title"])}</strong> · {esc(c["by"])}, {esc(c["when"])}</span></li>'
+    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>certs <span class="c"># earned</span></h2><ul class="checks">'
+             + "".join(f'<li><span class="box on" aria-hidden="true">[x]</span><span><strong>{esc(c["title"])}</strong><br><small>{esc(c["by"])}, {esc(c["when"])}</small></span></li>'
                        for c in p["certs"]["earned"]) + "</ul></div></div>")
-    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>next <span class="c"># planned, not yet earned</span></h2><ul class="log">'
-             + "".join(f'<li><span class="tag info">PLANNED</span><span>{esc(c)}</span></li>' for c in p["certs"]["planned"])
+    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>next <span class="c"># planned, not yet earned</span></h2><ul class="checks">'
+             + "".join(f'<li><span class="box" aria-hidden="true">[ ]</span><span>{esc(c)}</span></li>' for c in p["certs"]["planned"])
              + "</ul></div></div></section>")
 
     # ---- about
@@ -318,7 +361,12 @@ def main() -> None:
         "projects": json.loads((ROOT / "content/projects.json").read_text(encoding="utf-8")),
         "writeups": load_posts("writeups", include_drafts),
         "reflections": load_posts("reflections", include_drafts),
+        "attack": json.loads((ROOT / "content/attack.json").read_text(encoding="utf-8")),
     }
+    named = {t[0] for tac in site["attack"]["tactics"] for t in tac["techniques"]}
+    missing = {t for x in site["projects"] for t in x.get("attack", [])} - named
+    if missing:
+        sys.exit(f"content/attack.json has no name for: {', '.join(sorted(missing))}")
     site["profile"]["achievements"].sort(key=lambda a: a["date"], reverse=True)
 
     data = json.dumps(site, ensure_ascii=False, indent=1).replace("</", "<\\/")

@@ -852,5 +852,191 @@ window.SITE = {
    "summary": "How much planning sits behind ninety minutes, and why students should code more and listen less.",
    "html": "<p>Leading Discovery Fortnight showed me how much planning sits behind ninety minutes. I prepared the lesson, the Colab notebook and the Crack the Password demo, then shared the teaching with the ICs so students heard from several of us.<\/p>\n<p>Students were most engaged when they built the checker themselves with a partner, so next time I would talk less and give them longer to code. I also set up a short feedback form to learn what to improve before we host a visiting school on 12 Jan 2027.<\/p>"
   }
- ]
+ ],
+ "attack": {
+  "_note": "MITRE ATT&CK Enterprise names for the techniques the projects map to, grouped by one tactic each (some techniques belong to several). The build checks that every technique in projects.json is listed here.",
+  "tactics": [
+   {
+    "tactic": "Reconnaissance",
+    "techniques": [
+     [
+      "T1595.002",
+      "Vulnerability Scanning"
+     ]
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "techniques": [
+     [
+      "T1190",
+      "Exploit Public-Facing Application"
+     ],
+     [
+      "T1566.002",
+      "Spearphishing Link"
+     ],
+     [
+      "T1195.001",
+      "Compromise Software Dependencies and Development Tools"
+     ],
+     [
+      "T1078",
+      "Valid Accounts"
+     ]
+    ]
+   },
+   {
+    "tactic": "Execution",
+    "techniques": [
+     [
+      "T1059.003",
+      "Windows Command Shell"
+     ]
+    ]
+   },
+   {
+    "tactic": "Persistence",
+    "techniques": [
+     [
+      "T1053.003",
+      "Cron"
+     ],
+     [
+      "T1053.002",
+      "At"
+     ],
+     [
+      "T1053.006",
+      "Systemd Timers"
+     ],
+     [
+      "T1543.002",
+      "Systemd Service"
+     ],
+     [
+      "T1546.004",
+      "Unix Shell Configuration Modification"
+     ],
+     [
+      "T1547.001",
+      "Registry Run Keys / Startup Folder"
+     ],
+     [
+      "T1098.004",
+      "SSH Authorized Keys"
+     ]
+    ]
+   },
+   {
+    "tactic": "Defense Evasion",
+    "techniques": [
+     [
+      "T1027.002",
+      "Software Packing"
+     ],
+     [
+      "T1027.013",
+      "Encrypted/Encoded File"
+     ],
+     [
+      "T1036.007",
+      "Double File Extension"
+     ],
+     [
+      "T1055",
+      "Process Injection"
+     ],
+     [
+      "T1622",
+      "Debugger Evasion"
+     ]
+    ]
+   },
+   {
+    "tactic": "Credential Access",
+    "techniques": [
+     [
+      "T1110",
+      "Brute Force"
+     ],
+     [
+      "T1110.001",
+      "Password Guessing"
+     ],
+     [
+      "T1110.003",
+      "Password Spraying"
+     ],
+     [
+      "T1110.004",
+      "Credential Stuffing"
+     ],
+     [
+      "T1552.001",
+      "Credentials In Files"
+     ],
+     [
+      "T1552.004",
+      "Private Keys"
+     ],
+     [
+      "T1056.001",
+      "Keylogging"
+     ],
+     [
+      "T1621",
+      "Multi-Factor Authentication Request Generation"
+     ]
+    ]
+   },
+   {
+    "tactic": "Discovery",
+    "techniques": [
+     [
+      "T1046",
+      "Network Service Discovery"
+     ],
+     [
+      "T1018",
+      "Remote System Discovery"
+     ],
+     [
+      "T1040",
+      "Network Sniffing"
+     ]
+    ]
+   },
+   {
+    "tactic": "Command and Control",
+    "techniques": [
+     [
+      "T1071.001",
+      "Web Protocols"
+     ],
+     [
+      "T1071.004",
+      "DNS"
+     ],
+     [
+      "T1105",
+      "Ingress Tool Transfer"
+     ],
+     [
+      "T1568.002",
+      "Domain Generation Algorithms"
+     ]
+    ]
+   },
+   {
+    "tactic": "Exfiltration",
+    "techniques": [
+     [
+      "T1048",
+      "Exfiltration Over Alternative Protocol"
+     ]
+    ]
+   }
+  ]
+ }
 };

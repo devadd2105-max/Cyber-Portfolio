@@ -139,6 +139,13 @@
       }
       line(`<span class="dim"># click a name, or </span>${lnk("go(\"projects\")", 'go("projects")')}`);
     } },
+    attack: { about: "ATT&CK techniques by tactic", run() {
+      for (const tac of (SITE.attack && SITE.attack.tactics) || []) {
+        line(`<span class="ok">${esc(tac.tactic)}</span> <span class="dim">(${tac.techniques.length})</span>`);
+        line(`  ${tac.techniques.map(([id, name]) => `<span title="${esc(name)}">${esc(id)}</span>`).join(" · ")}`);
+      }
+      line(lnk('go("attack")', 'go("attack")'));
+    } },
     project: { about: "one project in detail", arg: "name", example: "packet-trail", run(name) {
       const key = name.toLowerCase().trim();
       if (open("project", key)) { history.pushState(null, "", `#project-${key}`); say(`opened ${projects.get(key).name}`, "ok"); return; }
