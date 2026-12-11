@@ -1,0 +1,179 @@
+[
+  {
+    "id": "wire-watch",
+    "name": "Wire-Watch",
+    "group": "security",
+    "tagline": "AI-assisted network intrusion detector that explains itself",
+    "stack": "Python · scikit-learn",
+    "what": "Reads connection logs, groups each computer's behaviour into 5-minute windows and flags attacks three ways: hand-written rules, an anomaly detector (Isolation Forest) and a classifier (Random Forest). Every alert names a MITRE ATT&CK technique, says why it fired and suggests what an analyst should check next.",
+    "results": [
+      "Tested on 2 unseen simulated days (5,759 host windows, 107 with attacks): rules F1 0.89, classifier F1 0.90, anomaly detector F1 0.37.",
+      "With DNS tunnelling left out of training, the classifier's recall on it fell to 0.08 while the anomaly detector still caught 0.92.",
+      "A 'steady clock' beacon rule raised over a thousand false alarms from a normal updater; counting how many hosts share a destination brought them to zero."
+    ],
+    "limits": "The data is simulated and the rules were written knowing how the simulator makes attacks, so the scores are optimistic.",
+    "attack": ["T1046", "T1110.001", "T1071.001", "T1071.004", "T1048"],
+    "page": "https://devadd2105-max.github.io/Wire-Watch/",
+    "code": "https://github.com/devadd2105-max/Wire-Watch"
+  },
+  {
+    "id": "log-lens",
+    "name": "Log-Lens",
+    "group": "security",
+    "tagline": "Finds attacks in SSH and web server logs, and explains each one",
+    "stack": "Python, no dependencies",
+    "what": "Reads SSH sign-in logs and web access logs and flags password guessing, password spraying, sign-ins after repeated failures, web exploitation (SQL injection, path traversal, command injection, decoded up to three times) and vulnerability scanning, each with its ATT&CK technique and a next step.",
+    "results": [
+      "On 10 simulated days not used while writing the rules: every attack caught with 0 false alarms, except the slow password-guessing attack (one guess every 5 minutes), missed by design.",
+      "On 16 hand-written evasions the rules catch 6; 4 of 10 harmless technical searches were wrongly flagged.",
+      "One rule was changed after testing on days 20 to 29, and the final scores come from days 40 to 49, which were not looked at before the change."
+    ],
+    "limits": "Simulated payloads come from the same families the rules look for, so 100% on them is an upper bound.",
+    "attack": ["T1110.001", "T1110.003", "T1078", "T1190", "T1595.002"],
+    "page": "https://devadd2105-max.github.io/Log-Lens/",
+    "code": "https://github.com/devadd2105-max/Log-Lens"
+  },
+  {
+    "id": "safe-triage",
+    "name": "Safe-Triage",
+    "group": "security",
+    "tagline": "A first look at a Windows program, without ever running it",
+    "stack": "Python, no dependencies",
+    "what": "Static triage for Windows executables: hashes and imphash, sections and entropy, imports and strings, built-in checks, and its own small YARA-style rule language mapped to ATT&CK. The PE parser is written from Microsoft's file format specification.",
+    "results": [
+      "Sections, imports and entry point match the pefile library on 24 of 24 real Windows programs and DLLs.",
+      "6,000 randomly damaged files ran through the analyser with no crashes.",
+      "Of the 24 real harmless files: 20 look ordinary, 4 are worth a closer look, none are called suspicious."
+    ],
+    "limits": "No real malware was used; that belongs in an isolated lab with permission. The debugger-check rule fired on 15 of 24 harmless files.",
+    "attack": ["T1055", "T1056.001", "T1105", "T1547.001", "T1059.003", "T1622", "T1027.002"],
+    "page": "https://devadd2105-max.github.io/Safe-Triage/",
+    "code": "https://github.com/devadd2105-max/Safe-Triage"
+  },
+  {
+    "id": "attack-assistant",
+    "name": "ATT&CK Assistant",
+    "group": "security",
+    "tagline": "Plain-language search over MITRE ATT&CK, scored on a fixed test set",
+    "stack": "Python · BM25 · scikit-learn",
+    "what": "Describe what an attacker did in everyday words and it finds the matching techniques among all 706 Enterprise techniques and sub-techniques, with tactics, mitigations and detection strategies. It grew out of my first embeddings test on Google Colab.",
+    "results": [
+      "30 test questions, written before the method was chosen and run once: the right technique family is in the top 5 for 26.",
+      "The hybrid method did not beat plain BM25 on the test set, even though it looked better on the 12 dev questions.",
+      "Off-topic questions: 5 of 5 turned away; 1 real question wrongly turned away."
+    ],
+    "limits": "Keyword search misses meaning: questions that share few words with the technique do badly. Next step is the same test with embeddings over all 706 techniques.",
+    "attack": [],
+    "page": "https://devadd2105-max.github.io/ATTACK-Assistant/",
+    "code": "https://github.com/devadd2105-max/ATTACK-Assistant"
+  },
+  {
+    "id": "flag-lab",
+    "name": "Flag Lab",
+    "group": "security",
+    "tagline": "A capture-the-flag practice kit I wrote for the Infocomm Club",
+    "stack": "JavaScript · runs in the browser",
+    "what": "26 puzzles worth 4,950 points: 10 ciphers, 5 hidden-in-images forensics puzzles and 11 web flaws, from robots.txt to SQL injection, reflected XSS and a forged JWT. A cipher workbench and an image lab sit beside the puzzles, with a scoreboard and result codes for club leaderboards.",
+    "results": [
+      "The vulnerable sites are small simulations in a sandboxed iframe, so nothing real is attacked.",
+      "Flags are stored only as SHA-256 hashes; progress stays in the player's browser.",
+      "Tests solve every puzzle the way a player would."
+    ],
+    "limits": "The result code is an honour system: checked for impossible values, not tamper-proof.",
+    "attack": [],
+    "page": "https://devadd2105-max.github.io/Flag-Lab/",
+    "code": "https://github.com/devadd2105-max/Flag-Lab"
+  },
+  {
+    "id": "crack-the-password",
+    "name": "Crack the Password",
+    "group": "security",
+    "tagline": "How fast a password falls to someone who knows you",
+    "stack": "JavaScript · runs in the browser",
+    "what": "A live entropy meter built for the Discovery Fortnight session. It tries your own details first, prices every way of splitting the password into pieces (in the style of zxcvbn), estimates crack times under four attacks and generates a stronger password with the browser's secure random generator.",
+    "results": [
+      "Rules, not machine learning, so every number can be explained.",
+      "Nothing is sent anywhere or stored."
+    ],
+    "limits": "The estimates are rough: real attackers use larger lists, and hash speeds vary by hardware.",
+    "attack": [],
+    "page": "https://devadd2105-max.github.io/crack-the-password/",
+    "code": "https://github.com/devadd2105-max/crack-the-password"
+  },
+  {
+    "id": "plainsign",
+    "name": "PlainSign",
+    "group": "security",
+    "tagline": "Hides personal details before any AI reads a legal document",
+    "stack": "JavaScript",
+    "what": "An AI legal document explainer that redacts NRIC/FIN, phone, card, account and passport numbers and more on your own device before the text goes to an AI. Each point it makes quotes the document, and it warns you when the quote is not found.",
+    "results": [
+      "Works in English, Chinese, Malay and Tamil.",
+      "Legal pointers come only from a fixed list of Singapore government pages."
+    ],
+    "limits": "Redaction can miss names and addresses; explanations can be wrong and are not legal advice.",
+    "attack": [],
+    "page": "",
+    "code": "https://github.com/devadd2105-max/Plain-Sign"
+  },
+  {
+    "id": "devsearch",
+    "name": "DevSearch",
+    "group": "security",
+    "tagline": "Evidence search for cybersecurity research",
+    "stack": "Python · Flask · OpenAlex",
+    "what": "Searches research papers on OpenAlex, drops retracted, off-topic and duplicate records, re-ranks with a BM25 written from scratch, and labels each result's study type with its most relevant abstract sentence.",
+    "results": [
+      "Unit and fuzz tests, including 500 randomly damaged records.",
+      "Caches results, merges identical searches and rate-limits each visitor."
+    ],
+    "limits": "Evidence labels come from keyword rules and can be wrong.",
+    "attack": [],
+    "page": "",
+    "code": "https://github.com/devadd2105-max/DevSearch"
+  },
+  {
+    "id": "i-think",
+    "name": "I-Think",
+    "group": "security",
+    "tagline": "iPad-to-laptop control, designed security-first (private)",
+    "stack": "Python · private repository",
+    "what": "Uses an iPad as a touch window onto my Windows laptop through Safari. The connection uses TLS with a certificate made on the laptop, the iPad pairs by typing a short code that is never sent over the network (SRP), a second layer of AES-256-GCM sits on top, and the laptop asks me to approve every new device.",
+    "results": [
+      "Codes are single use and expire, wrong guesses are limited and messages are strictly checked.",
+      "56 automated tests, including ones that drive real browser pages."
+    ],
+    "limits": "The repository is private while I test it, so there is no public code link.",
+    "attack": [],
+    "page": "",
+    "code": ""
+  },
+  {
+    "id": "clearway",
+    "name": "Clearway",
+    "group": "tech",
+    "tagline": "Launch planning and space-debris screening (NASA Space Apps 2026)",
+    "stack": "JavaScript",
+    "what": "My solo entry to the NASA Space Apps Challenge 2026, CLPS Lunar Mission Browser challenge: launch planning, debris screening and landing-site comparison in one mission-control view.",
+    "results": [
+      "Galactic Problem Solver certificate, 14–15 Nov 2026."
+    ],
+    "limits": "Left as submitted: the repository is not changed after the judging deadline.",
+    "attack": [],
+    "page": "",
+    "code": "https://github.com/devadd2105-max/Clearway"
+  },
+  {
+    "id": "noai-python",
+    "name": "Devadarshan's Python",
+    "group": "tech",
+    "tagline": "A Duolingo-style Python course for the Infocomm Club",
+    "stack": "JavaScript",
+    "what": "A free practice course made by the Infocomm Club to prepare members for NOAI 2027: 50 questions across 10 lessons, with XP, hearts and streaks.",
+    "results": [],
+    "limits": "",
+    "attack": [],
+    "page": "",
+    "code": "https://github.com/devadd2105-max/Devadarshan-s-Python"
+  }
+]
