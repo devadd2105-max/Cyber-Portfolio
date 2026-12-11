@@ -215,7 +215,7 @@ section.bento{padding:34px 0 8px}
 /* phones: keep the section links as a scrolling row */
 @media (max-width:640px){
   .bar .wrap{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:6px}
-  .nav{display:flex;flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
+  .nav{display:flex;flex-wrap:nowrap;width:100%;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;padding:5px 9px}
   section{scroll-margin-top:100px}
@@ -228,3 +228,6 @@ section.bento{padding:34px 0 8px}
 }
 @media (max-width:420px){.matrix{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.boot p{animation:none;opacity:1}.tt a,.hero .stat{transition:none}}
+
+/* never let a wide child scroll the whole page sideways */
+html,body{overflow-x:clip}
