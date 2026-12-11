@@ -1,0 +1,49 @@
+{
+  "name": "Balamurugan Devadarshan",
+  "goes_by": "Devadarshan",
+  "role": "JC student · President, Infocomm Club, St. Andrew's Junior College",
+  "based_in": "Singapore",
+  "focus": ["network and log analysis", "malware triage", "AI for cyber defence", "CTF"],
+  "programmes": ["Sentinel Programme (Python 1 and 2, Introduction to Computer Networks: 100% complete)"],
+  "summary": "I build small, honest security tools: each one is tested on data it never saw, and its README says where it fails. I am in the Sentinel Programme, and I lead the Infocomm Club's Python and cybersecurity sessions.",
+  "goal": "To study and work in cybersecurity and technology, with an open mind about where it leads.",
+  "skills": {
+    "languages": ["Python", "JavaScript", "HTML and CSS"],
+    "security": ["MITRE ATT&CK mapping", "network intrusion detection", "log analysis", "Windows PE static analysis", "classical cryptography", "CTF (crypto, forensics, web)"],
+    "tools": ["scikit-learn", "Git and GitHub", "unit testing", "Google Colab"]
+  },
+  "links": [
+    {"label": "GitHub", "url": "https://github.com/devadd2105-max"},
+    {"label": "Main portfolio", "url": "https://devadd2105-max.github.io/"}
+  ],
+  "achievements": [
+    {"date": "2026-11", "when": "14–15 Nov 2026", "title": "NASA Space Apps Challenge 2026: Galactic Problem Solver", "detail": "Certificate for Clearway, a launch-planning and space-debris screening app, entered solo as team DD Engineering in the CLPS Lunar Mission Browser challenge.", "kind": "competition"},
+    {"date": "2026-11", "when": "24 Nov 2026", "title": "Overall Lead, Discovery Fortnight", "detail": "Planned and led the Infocomm Club's 90-minute Python and cybersecurity session, where students built their own password-strength checker.", "kind": "leadership"},
+    {"date": "2026-08", "when": "15 Aug 2026", "title": "Emcee, Sentinel Cyber Sports Day (JC)", "detail": "Emceed the JC Cyber Sports Day at Raffles Institution as a Sentinel youth volunteer.", "kind": "service"},
+    {"date": "2026-06", "when": "3 Jun 2026", "title": "seeNTU Python for Beginners", "detail": "NTU College of Computing and Data Science. My team of four, from four different JCs, built a password-strength checker. Certificate.", "kind": "course"},
+    {"date": "2026-05", "when": "15 May 2026", "title": "ICDL Big Data", "detail": "National Digital Explorer, ICDL Asia.", "kind": "course"},
+    {"date": "2026-05", "when": "2 May 2026", "title": "Cyberthon 2026", "detail": "Online cybersecurity and AI competition. Certificate of Participation.", "kind": "competition"},
+    {"date": "2026", "when": "2026", "title": "Sentinel Cyber Sports Day CTF Challenge: 2nd Runner-Up (Team)", "detail": "Hands-on capture-the-flag competition where teams solve security puzzles to collect flags.", "kind": "competition"},
+    {"date": "2026", "when": "2026 to now", "title": "President, Infocomm Club, St. Andrew's Junior College", "detail": "Leading the club's hands-on Python and cybersecurity sessions, showcase and outreach.", "kind": "leadership"},
+    {"date": "2026", "when": "2026", "title": "Sentinel Programme coursework", "detail": "Python Programming 1 and 2 and Introduction to Computer Networks, all completed at 100%.", "kind": "course"}
+  ],
+  "certs": {
+    "earned": [
+      {"title": "ICDL Big Data", "by": "ICDL Asia", "when": "15 May 2026"},
+      {"title": "seeNTU Python for Beginners", "by": "NTU CCDS", "when": "3 Jun 2026"},
+      {"title": "Cyberthon 2026, Certificate of Participation", "by": "Cyberthon", "when": "2 May 2026"},
+      {"title": "NASA Space Apps Challenge 2026, Galactic Problem Solver", "by": "NASA Space Apps", "when": "Nov 2026"}
+    ],
+    "planned": [
+      "Cisco Introduction to Cybersecurity",
+      "Cisco Ethical Hacker",
+      "Google Cybersecurity Certificate",
+      "CS50's Introduction to Cybersecurity",
+      "CS50's Introduction to AI with Python",
+      "CS50P: Programming with Python",
+      "Fortinet network security fundamentals",
+      "TryHackMe learning paths",
+      "picoCTF 2027"
+    ]
+  }
+}
