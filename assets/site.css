@@ -219,6 +219,8 @@ section.bento{padding:34px 0 8px}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;padding:5px 9px}
   section{scroll-margin-top:100px}
+  h2{flex-wrap:wrap;row-gap:2px}
+  h2 .c{flex-basis:100%;padding-left:22px}
   .tl-log li{grid-template-columns:1fr;padding-left:28px}
   .tl-log .meta{flex-direction:row;align-items:center}
   .matrix{grid-template-columns:1fr 1fr;gap:14px 10px}
