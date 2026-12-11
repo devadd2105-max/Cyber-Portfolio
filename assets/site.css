@@ -1,0 +1,123 @@
+/* Layout for the security portfolio: the shared terminal theme (theme.css),
+   arranged as a bento grid of terminal windows. */
+.wrap{max-width:1200px}
+.term{margin:0}
+.term .tb{position:relative}
+section{scroll-margin-top:64px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+section.bento{padding:34px 0 8px}
+.term h2{margin-bottom:12px}
+
+/* hero */
+.hero{margin-top:clamp(20px,5vh,48px)}
+.t-intro{grid-column:span 8;box-shadow:0 30px 80px -30px rgba(18,54,214,.55)}
+.t-py{grid-column:span 4;display:flex;flex-direction:column;min-width:0}
+.first{font-family:var(--mono);color:var(--blue2);font-size:clamp(1.05rem,2.2vw,1.45rem);letter-spacing:.02em;margin-bottom:2px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem)}
+.hero .stats{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+
+/* the small Python prompt */
+.t-py .body{display:flex;flex-direction:column;flex:1;min-height:0;padding:16px 18px}
+.pyout{flex:1;min-height:240px;max-height:420px;overflow-y:auto;font-family:var(--mono);font-size:.8rem;line-height:1.6;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pyout p{margin:0;color:var(--mu);white-space:pre-wrap;overflow-wrap:anywhere}
+.pyout .in{color:var(--tx)}
+.pyout .in b{color:var(--y);font-weight:600}
+.pyout .err{color:var(--bad)}
+.pyout .ok{color:var(--y2)}
+.dim{color:var(--dim)}
+.pyout code{font-size:.95em}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--y2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{color:#fff}
+.pyline{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px;font-family:var(--mono);font-size:.9rem}
+.pyline label{color:var(--y);flex:none}
+.pyline input{flex:1;min-width:0;background:transparent;border:0;color:var(--tx);font:inherit;caret-color:var(--y);padding:4px 0}
+.pyline input:focus{outline:none}
+.pyline:focus-within{border-top-color:var(--y)}
+.pyline input::placeholder{color:var(--dim)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{font-family:var(--mono);font-size:.8rem;color:var(--mu);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.filters button:hover{border-color:var(--y);color:#fff}
+.filters button[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:var(--bg);font-weight:700}
+.filters b{font-weight:400;opacity:.7;margin-left:4px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;grid-auto-flow:dense}
+.pcard{display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--blue2);transform:translateY(-2px)}
+.pcard.big{grid-column:span 2}
+.pcard[hidden]{display:none}
+.pcard .body{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.pcard h3{font-family:var(--mono);font-size:1.2rem;line-height:1.2;color:var(--y);font-weight:700}
+.pcard.big h3{font-size:1.55rem}
+.pcard h3 a{color:inherit;text-decoration:none}
+.pcard h3 a:hover{text-decoration:underline}
+.pcard .tl{color:var(--tx);font-size:.95rem;margin-top:6px;line-height:1.5}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kpi{flex:1;min-width:130px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:8px 12px}
+.kpi b{display:block;font-family:var(--mono);color:var(--y);font-size:1.25rem;line-height:1.15;overflow-wrap:anywhere}
+.pcard.big .kpi b{font-size:1.6rem}
+.kpi span{display:block;color:var(--mu);font-size:.78rem;line-height:1.35;margin-top:3px}
+.pcard .chips{margin-top:14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:16px}
+.btn.sm{padding:6px 12px;font-size:.78rem}
+.more{margin-left:auto;font-family:var(--mono);font-size:.78rem;color:var(--blue2);text-decoration:none}
+.more::after{content:" →"}
+.more:hover{color:var(--y)}
+.private{font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+
+/* write-ups, reflections, certs, about */
+.bento.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bento.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bento .term .body{padding:clamp(18px,2.6vw,28px)}
+.posts{list-style:none;padding:0;margin:0}
+.posts li{display:grid;gap:2px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.posts li:last-child{border-bottom:0}
+.posts a{font-family:var(--mono);font-weight:600;color:var(--y);text-decoration:none}
+.posts a:hover{text-decoration:underline}
+.posts span{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+.posts em{font-style:normal;color:var(--mu);font-size:.92rem}
+.empty{font-family:var(--mono);color:var(--tx);margin-bottom:6px}
+.term .body>p.dim{font-family:var(--mono);font-size:.86rem}
+.agrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ach .n{margin:0 0 6px;color:var(--y)}
+.ach .l b{color:var(--tx);font-weight:700}
+.ach p{color:var(--mu);font-size:.88rem;margin-top:6px;line-height:1.55}
+.ach.k-competition{border-left-color:var(--y)}
+.term h3{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin:16px 0 0}
+.term h3+.chips{margin-top:8px}
+.log a{color:var(--y2)}
+
+/* detail window */
+.sheet{width:min(880px,calc(100vw - 20px));max-height:calc(100dvh - 32px);padding:0;color:var(--tx);overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet::backdrop{background:rgba(3,6,18,.78);backdrop-filter:blur(3px)}
+.sheet .body{overflow-y:auto;padding:clamp(18px,4vw,36px)}
+.sheet .x{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--mu);font-family:var(--mono);font-size:.74rem;border-radius:6px;padding:2px 8px;cursor:pointer}
+.sheet .x:hover{border-color:var(--y);color:var(--y)}
+.sheet .name{font-family:var(--mono);font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.05;color:var(--y);font-weight:700}
+.sheet .name::before{content:none}
+.sheet h4{font-family:var(--mono);font-size:1rem;color:var(--blue2);font-weight:600;margin:26px 0 10px}
+.sheet h4::before{content:"$ ";color:var(--y)}
+.sheet .stats{margin-top:20px}
+.prose{color:var(--mu);margin-top:16px}
+.prose p,.prose ul,.prose ol,.prose blockquote,.prose pre{margin:0 0 14px}
+.prose h3{font-size:.8rem;margin:22px 0 10px}
+.prose strong{color:var(--tx)}
+.prose blockquote{border-left:3px solid var(--blue);padding-left:14px}
+.nav a[aria-current="true"]{color:var(--y)}
+
+@media (max-width:980px){
+  .t-intro,.t-py{grid-column:1/-1}
+  .hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bento.two,.bento.three{grid-template-columns:minmax(0,1fr)}
+  .pyout{min-height:160px;max-height:300px}
+}
+@media (max-width:640px){
+  .pcard.big{grid-column:auto}
+  .pyline{font-size:16px}
+  .stat .v{font-size:1.4rem}
+  .hero{margin-top:16px}
+}
+@media (max-width:380px){.hero .stats{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pcard,.pcard:hover{transition:none;transform:none}}
+.role{font-family:var(--mono);font-size:.82rem;color:var(--dim);margin-top:10px}

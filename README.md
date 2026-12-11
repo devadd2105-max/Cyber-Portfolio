@@ -1,26 +1,27 @@
 # Cyber-Portfolio
 
-Balamurugan **Devadarshan**'s security portfolio: projects, CTF write-ups, achievements and reflections, shown as a working Python terminal.
+Balamurugan **Devadarshan**'s security portfolio: projects, CTF write-ups, achievements and reflections, laid out as a bento grid of terminal windows in the navy, royal blue and yellow theme of my project pages.
 
 Live site: https://devadd2105-max.github.io/Cyber-Portfolio/
 
 ## Using the site
 
-Type a Python call at the `>>>` prompt, or click anything underlined.
+Scroll or click as on any site. The small `>>>` window in the top right is a working Python prompt that can also move around the site:
 
 | Command | What it shows |
 | --- | --- |
 | `help()` | every command |
-| `about()` | who I am |
+| `whoami()` | who I am |
 | `projects()` / `project("wire-watch")` | all projects, or one in detail |
 | `writeups()` / `read("slug")` | CTF write-ups |
 | `achievements()` / `certs()` | competitions, programmes, certifications |
+| `go("certs")` | jump to a section |
 | `reflections()` | what I learned |
 | `search("ssh")` | search everything |
 
 It also runs real Python arithmetic (`2**64`, `len("Devadarshan")`, `x = 7`). There is no `eval`: the expressions go through a small interpreter in `assets/pyexpr.js`.
 
-Links like `#projects`, `#project-wire-watch` and `#read-<slug>` open a section directly.
+Links like `#projects`, `#project-wire-watch`, `#read-<slug>` and `#reflection-<slug>` open a section or a detail window directly.
 
 ## Adding a CTF write-up
 
@@ -38,7 +39,9 @@ Files that start with `_` are templates and are never published. Drafts are left
 - `content/profile.json`: about, achievements, certifications, skills, links
 - `content/projects.json`: projects
 
-Run `python3 tools/build.py` after any change. It writes `assets/data.js` and the plain-text version inside `index.html` for visitors without JavaScript.
+Run `python3 tools/build.py` after any change. It writes `assets/data.js` and the page itself inside `index.html`, so everything reads without JavaScript.
+
+The look comes from `assets/theme.css`, a copy of the shared stylesheet in [Cyber-Terminal-Theme](https://github.com/devadd2105-max/Cyber-Terminal-Theme); `assets/site.css` adds the bento layout.
 
 ## Tests
 
