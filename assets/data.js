@@ -53,42 +53,42 @@ window.SITE = {
   ],
   "achievements": [
    {
-    "date": "2026-11",
-    "when": "14–15 Nov 2026",
-    "title": "NASA Space Apps Challenge 2026: Galactic Problem Solver",
-    "detail": "Certificate for Clearway, a launch-planning and space-debris screening app, entered solo as team DD Engineering in the CLPS Lunar Mission Browser challenge.",
-    "kind": "competition"
-   },
-   {
-    "date": "2026-11",
+    "date": "2026-11-24",
     "when": "24 Nov 2026",
     "title": "Overall Lead, Discovery Fortnight",
     "detail": "Planned and led the Infocomm Club's 90-minute Python and cybersecurity session, where students built their own password-strength checker.",
     "kind": "leadership"
    },
    {
-    "date": "2026-08",
+    "date": "2026-11-14",
+    "when": "14–15 Nov 2026",
+    "title": "NASA Space Apps Challenge 2026: Galactic Problem Solver",
+    "detail": "Certificate for Clearway, a launch-planning and space-debris screening app, entered solo as team DD Engineering in the CLPS Lunar Mission Browser challenge.",
+    "kind": "competition"
+   },
+   {
+    "date": "2026-08-15",
     "when": "15 Aug 2026",
     "title": "Emcee, Sentinel Cyber Sports Day (JC)",
     "detail": "Emceed the JC Cyber Sports Day at Raffles Institution as a Sentinel youth volunteer.",
     "kind": "service"
    },
    {
-    "date": "2026-06",
+    "date": "2026-06-03",
     "when": "3 Jun 2026",
     "title": "seeNTU Python for Beginners",
     "detail": "NTU College of Computing and Data Science. My team of four, from four different JCs, built a password-strength checker. Certificate.",
     "kind": "course"
    },
    {
-    "date": "2026-05",
+    "date": "2026-05-15",
     "when": "15 May 2026",
     "title": "ICDL Big Data",
     "detail": "National Digital Explorer, ICDL Asia.",
     "kind": "course"
    },
    {
-    "date": "2026-05",
+    "date": "2026-05-02",
     "when": "2 May 2026",
     "title": "Cyberthon 2026",
     "detail": "Online cybersecurity and AI competition. Certificate of Participation.",
