@@ -25,7 +25,11 @@ window.SITE = {
    "security": [
     "MITRE ATT&CK mapping",
     "network intrusion detection",
+    "packet capture analysis",
     "log analysis",
+    "phishing email analysis",
+    "Linux hardening",
+    "secrets and dependency scanning",
     "Windows PE static analysis",
     "classical cryptography",
     "CTF (crypto, forensics, web)"
@@ -170,7 +174,29 @@ window.SITE = {
     "T1048"
    ],
    "page": "https://devadd2105-max.github.io/Wire-Watch/",
-   "code": "https://github.com/devadd2105-max/Wire-Watch"
+   "code": "https://github.com/devadd2105-max/Wire-Watch",
+   "stats": [
+    {
+     "value": "0.90",
+     "label": "F1 for the classifier",
+     "note": "2 unseen test days"
+    },
+    {
+     "value": "0",
+     "label": "false alarms from the rules",
+     "note": "5,759 host windows"
+    },
+    {
+     "value": "0.92 vs 0.08",
+     "label": "anomaly detector vs classifier on an attack it never trained on",
+     "note": "DNS tunnelling recall"
+    },
+    {
+     "value": "5",
+     "label": "ATT&CK techniques detected"
+    }
+   ],
+   "cat": "detect"
   },
   {
    "id": "log-lens",
@@ -193,7 +219,29 @@ window.SITE = {
     "T1595.002"
    ],
    "page": "https://devadd2105-max.github.io/Log-Lens/",
-   "code": "https://github.com/devadd2105-max/Log-Lens"
+   "code": "https://github.com/devadd2105-max/Log-Lens",
+   "stats": [
+    {
+     "value": "0",
+     "label": "false alarms across all five techniques",
+     "note": "10 days not used to write the rules"
+    },
+    {
+     "value": "100/110",
+     "label": "attacks caught",
+     "note": "the 10 missed are the slow guesser"
+    },
+    {
+     "value": "6 of 16",
+     "label": "hand-written evasions caught",
+     "note": "the honest weak spot"
+    },
+    {
+     "value": "0",
+     "label": "packages needed beyond Python"
+    }
+   ],
+   "cat": "detect"
   },
   {
    "id": "safe-triage",
@@ -218,7 +266,27 @@ window.SITE = {
     "T1027.002"
    ],
    "page": "https://devadd2105-max.github.io/Safe-Triage/",
-   "code": "https://github.com/devadd2105-max/Safe-Triage"
+   "code": "https://github.com/devadd2105-max/Safe-Triage",
+   "stats": [
+    {
+     "value": "24/24",
+     "label": "real Windows files where the parser matches pefile",
+     "note": "sections, imports, entry point"
+    },
+    {
+     "value": "6,000",
+     "label": "damaged files analysed with no crashes"
+    },
+    {
+     "value": "0 of 24",
+     "label": "real harmless programs called suspicious"
+    },
+    {
+     "value": "7",
+     "label": "ATT&CK-mapped rules included"
+    }
+   ],
+   "cat": "analyse"
   },
   {
    "id": "attack-assistant",
@@ -235,7 +303,27 @@ window.SITE = {
    "limits": "Keyword search misses meaning: questions that share few words with the technique do badly. Next step is the same test with embeddings over all 706 techniques.",
    "attack": [],
    "page": "https://devadd2105-max.github.io/ATTACK-Assistant/",
-   "code": "https://github.com/devadd2105-max/ATTACK-Assistant"
+   "code": "https://github.com/devadd2105-max/ATTACK-Assistant",
+   "stats": [
+    {
+     "value": "706",
+     "label": "Enterprise techniques searched",
+     "note": "MITRE data dated 4 Nov 2026"
+    },
+    {
+     "value": "26/30",
+     "label": "test questions with the right technique family in the top 5"
+    },
+    {
+     "value": "23/30",
+     "label": "with the exact technique in the top 5"
+    },
+    {
+     "value": "5/5",
+     "label": "off-topic questions turned away"
+    }
+   ],
+   "cat": "analyse"
   },
   {
    "id": "flag-lab",
@@ -252,7 +340,8 @@ window.SITE = {
    "limits": "The result code is an honour system: checked for impossible values, not tamper-proof.",
    "attack": [],
    "page": "https://devadd2105-max.github.io/Flag-Lab/",
-   "code": "https://github.com/devadd2105-max/Flag-Lab"
+   "code": "https://github.com/devadd2105-max/Flag-Lab",
+   "cat": "teach"
   },
   {
    "id": "crack-the-password",
@@ -268,7 +357,8 @@ window.SITE = {
    "limits": "The estimates are rough: real attackers use larger lists, and hash speeds vary by hardware.",
    "attack": [],
    "page": "https://devadd2105-max.github.io/crack-the-password/",
-   "code": "https://github.com/devadd2105-max/crack-the-password"
+   "code": "https://github.com/devadd2105-max/crack-the-password",
+   "cat": "teach"
   },
   {
    "id": "plainsign",
@@ -284,7 +374,8 @@ window.SITE = {
    "limits": "Redaction can miss names and addresses; explanations can be wrong and are not legal advice.",
    "attack": [],
    "page": "",
-   "code": "https://github.com/devadd2105-max/Plain-Sign"
+   "code": "https://github.com/devadd2105-max/Plain-Sign",
+   "cat": "teach"
   },
   {
    "id": "devsearch",
@@ -300,7 +391,8 @@ window.SITE = {
    "limits": "Evidence labels come from keyword rules and can be wrong.",
    "attack": [],
    "page": "",
-   "code": "https://github.com/devadd2105-max/DevSearch"
+   "code": "https://github.com/devadd2105-max/DevSearch",
+   "cat": "analyse"
   },
   {
    "id": "i-think",
@@ -316,7 +408,407 @@ window.SITE = {
    "limits": "The repository is private while I test it, so there is no public code link.",
    "attack": [],
    "page": "",
-   "code": ""
+   "code": "",
+   "cat": "teach"
+  },
+  {
+   "id": "packet-trail",
+   "name": "Packet-Trail",
+   "group": "security",
+   "tagline": "Reads a packet capture and tells you what happened, in time order",
+   "stack": "Network forensics · pcap / pcapng · Python, no dependencies",
+   "what": "Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&CK with a next step. Python 3.10+ with no other packages.",
+   "results": [
+    "108/109 attacks found (on 40 held-out practice days)",
+    "2,556 public captures (Wireshark test suite, no crashes)",
+    "2,533 match dpkt (of 2,549 files compared)",
+    "0/6 evasions caught (listed openly below)"
+   ],
+   "limits": "Every rule is a threshold, so an attacker who knows it can stay under it: a slow scan, a jittery beacon and short DNS-tunnel names were all missed. Encrypted traffic shows only sizes, timing and the server name.",
+   "attack": [
+    "T1046",
+    "T1018",
+    "T1110",
+    "T1040",
+    "T1071.004"
+   ],
+   "stats": [
+    {
+     "value": "108/109",
+     "label": "attacks found",
+     "note": "on 40 held-out practice days"
+    },
+    {
+     "value": "2,556",
+     "label": "public captures",
+     "note": "Wireshark test suite, no crashes"
+    },
+    {
+     "value": "2,533",
+     "label": "match dpkt",
+     "note": "of 2,549 files compared"
+    },
+    {
+     "value": "0/6",
+     "label": "evasions caught",
+     "note": "listed openly below"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Packet-Trail/",
+   "code": "https://github.com/devadd2105-max/Packet-Trail",
+   "cat": "detect"
+  },
+  {
+   "id": "firewall-lint",
+   "name": "Firewall-Lint",
+   "group": "security",
+   "tagline": "Finds firewall rules that never run, do nothing, or open too much",
+   "stack": "Computer networks · iptables · Python, no dependencies",
+   "what": "Firewall-Lint reads iptables-save output and finds rules that can never run because earlier rules catch their packets, rules that do nothing, ports open to the whole internet, and chains that let in anything nobody wrote a rule for. Each finding names the rule, the reason and the fix. Python 3.10+ with no other packages.",
+   "results": [
+    "0 claims disproved (of 1,993 on 100 held-out rulesets)",
+    "428/428 planted mistakes (found on held-out rulesets)",
+    "20,000 damaged files (no unhandled errors)",
+    "6 kinds of finding (with a fix for each)"
+   ],
+   "limits": "The verifier tests many packets, not every packet. Only the filter table is judged, nftables is not supported, and a rule hidden by eth0 and eth1 rules together is missed.",
+   "attack": [],
+   "stats": [
+    {
+     "value": "0",
+     "label": "claims disproved",
+     "note": "of 1,993 on 100 held-out rulesets"
+    },
+    {
+     "value": "428/428",
+     "label": "planted mistakes",
+     "note": "found on held-out rulesets"
+    },
+    {
+     "value": "20,000",
+     "label": "damaged files",
+     "note": "no unhandled errors"
+    },
+    {
+     "value": "6",
+     "label": "kinds of finding",
+     "note": "with a fix for each"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Firewall-Lint/",
+   "code": "https://github.com/devadd2105-max/Firewall-Lint",
+   "cat": "harden"
+  },
+  {
+   "id": "mail-trace",
+   "name": "Mail-Trace",
+   "group": "security",
+   "tagline": "Reads a saved email and explains what looks wrong with it",
+   "stack": "Email forensics · SPF / DKIM / DMARC · Python, no dependencies",
+   "what": "Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.",
+   "results": [
+    "623/623 phishing flagged (held-out practice emails)",
+    "0/577 false alarms (on normal practice emails)",
+    "70 public emails (CPython and mail-parser tests, no crashes)",
+    "1/6 evasions caught (listed openly below)"
+   ],
+   "limits": "The practice emails and the checks were written by the same person, so those scores are an upper bound. A real colleague's hacked account sending a link, and phishing on a real file-sharing site, were missed.",
+   "attack": [
+    "T1566.002",
+    "T1036.007",
+    "T1027.013"
+   ],
+   "stats": [
+    {
+     "value": "623/623",
+     "label": "phishing flagged",
+     "note": "held-out practice emails"
+    },
+    {
+     "value": "0/577",
+     "label": "false alarms",
+     "note": "on normal practice emails"
+    },
+    {
+     "value": "70",
+     "label": "public emails",
+     "note": "CPython and mail-parser tests, no crashes"
+    },
+    {
+     "value": "1/6",
+     "label": "evasions caught",
+     "note": "listed openly below"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Mail-Trace/",
+   "code": "https://github.com/devadd2105-max/Mail-Trace",
+   "cat": "detect"
+  },
+  {
+   "id": "domain-sift",
+   "name": "Domain-Sift",
+   "group": "security",
+   "tagline": "Spots machine-made domain names and the machines that look them up",
+   "stack": "DNS · DGA detection · Python, no dependencies",
+   "what": "Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.",
+   "results": [
+    "77% malware names caught (17 families, public test split)",
+    "59% unseen families (8 families never trained on)",
+    "1.1% normal names flagged (of 17,779 held-out names)",
+    "16/22 infected machines (using real unseen-family names)"
+   ],
+   "limits": "Names made of real words glued together (matsnu, nymaim, suppobox) are mostly missed, and so are random but pronounceable names.",
+   "attack": [
+    "T1568.002"
+   ],
+   "stats": [
+    {
+     "value": "77%",
+     "label": "malware names caught",
+     "note": "17 families, public test split"
+    },
+    {
+     "value": "59%",
+     "label": "unseen families",
+     "note": "8 families never trained on"
+    },
+    {
+     "value": "1.1%",
+     "label": "normal names flagged",
+     "note": "of 17,779 held-out names"
+    },
+    {
+     "value": "16/22",
+     "label": "infected machines",
+     "note": "using real unseen-family names"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Domain-Sift/",
+   "code": "https://github.com/devadd2105-max/Domain-Sift",
+   "cat": "detect"
+  },
+  {
+   "id": "secret-sweep",
+   "name": "Secret-Sweep",
+   "group": "security",
+   "tagline": "Finds passwords, keys and tokens left in code and in Git history",
+   "stack": "Code security · Git history · Python, no dependencies",
+   "what": "A key pushed to a repository is one of the easiest ways in for an attacker (MITRE ATT&CK T1552.001), and deleting the line later does not help, because the history keeps it. Secret-Sweep reads the files and every commit, redacts what it finds and says what to do. It is the code layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+   "results": [
+    "1,434/1,434 planted secrets found (100 held-out practice projects)",
+    "0 false alarms (on those 100 projects)",
+    "0 high on real code (Python's library and 29 of my repos)",
+    "3/9 hard cases right (the limits, shown)"
+   ],
+   "limits": "A key split into two strings, stored base64-encoded or kept in a variable with no telling name is missed, and so are short passwords.",
+   "attack": [
+    "T1552.001",
+    "T1552.004"
+   ],
+   "stats": [
+    {
+     "value": "1,434/1,434",
+     "label": "planted secrets found",
+     "note": "100 held-out practice projects"
+    },
+    {
+     "value": "0",
+     "label": "false alarms",
+     "note": "on those 100 projects"
+    },
+    {
+     "value": "0",
+     "label": "high on real code",
+     "note": "Python's library and 29 of my repos"
+    },
+    {
+     "value": "3/9",
+     "label": "hard cases right",
+     "note": "the limits, shown"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Secret-Sweep/",
+   "code": "https://github.com/devadd2105-max/Secret-Sweep",
+   "cat": "harden"
+  },
+  {
+   "id": "file-sentry",
+   "name": "File-Sentry",
+   "group": "security",
+   "tagline": "Notices the file changes attackers make to stay on a Linux machine",
+   "stack": "Endpoint · File integrity · Python, no dependencies",
+   "what": "Once in, an attacker leaves something behind to come back: a cron job, a service, an SSH key, a web shell. Ransomware turns hundreds of files into random-looking data at once. File-Sentry compares a Linux machine with a saved baseline and reports those changes, each mapped to MITRE ATT&CK. It is the endpoint layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+   "results": [
+    "181/190 held-out attacks caught (19 ATT&CK techniques)",
+    "0/200 normal days alerted (updates, rotation, backups)",
+    "161,667 real files checked (its own cloud computer)",
+    "1/10 hard cases right (the limits, shown)"
+   ],
+   "limits": "An attacker who also edits the baseline, or makes changes on the same day as a package update, can slip past. So can slow ransomware at 5 files a day.",
+   "attack": [
+    "T1053.003",
+    "T1053.002",
+    "T1053.006",
+    "T1543.002",
+    "T1098.004",
+    "T1546.004"
+   ],
+   "stats": [
+    {
+     "value": "181/190",
+     "label": "held-out attacks caught",
+     "note": "19 ATT&CK techniques"
+    },
+    {
+     "value": "0/200",
+     "label": "normal days alerted",
+     "note": "updates, rotation, backups"
+    },
+    {
+     "value": "161,667",
+     "label": "real files checked",
+     "note": "its own cloud computer"
+    },
+    {
+     "value": "1/10",
+     "label": "hard cases right",
+     "note": "the limits, shown"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/File-Sentry/",
+   "code": "https://github.com/devadd2105-max/File-Sentry",
+   "cat": "detect"
+  },
+  {
+   "id": "harden-check",
+   "name": "Harden-Check",
+   "group": "security",
+   "tagline": "Checks a Linux machine's security settings and says how to close each open door",
+   "stack": "Host hardening · SSH · Python, no dependencies",
+   "what": "Harden-Check runs 48 checks across SSH, kernel settings, accounts, file permissions, services, the firewall, updates and logging, and maps every failed check to the MITRE ATT&CK technique it makes easier. Its SSH reader works out settings exactly as sshd does. Inspired by the CIS Benchmarks; not an official CIS assessment. It is the host-settings layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+   "results": [
+    "19,000/19,000 SSH settings match sshd -T (1,000 held-out random configs)",
+    "1,047/1,050 planted mistakes found (500 held-out machines)",
+    "0/500 machines with a wrong fail (with harmless twists)",
+    "23 fails on stock Ubuntu 24.04 (0 high, 8 medium)"
+   ],
+   "limits": "It misses settings hidden in other places, such as an sshd override in systemd or nullok pulled in through a PAM include. It is inspired by the CIS Benchmarks, not an official CIS assessment.",
+   "attack": [],
+   "stats": [
+    {
+     "value": "19,000/19,000",
+     "label": "SSH settings match sshd -T",
+     "note": "1,000 held-out random configs"
+    },
+    {
+     "value": "1,047/1,050",
+     "label": "planted mistakes found",
+     "note": "500 held-out machines"
+    },
+    {
+     "value": "0/500",
+     "label": "machines with a wrong fail",
+     "note": "with harmless twists"
+    },
+    {
+     "value": "23",
+     "label": "fails on stock Ubuntu 24.04",
+     "note": "0 high, 8 medium"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Harden-Check/",
+   "code": "https://github.com/devadd2105-max/Harden-Check",
+   "cat": "harden"
+  },
+  {
+   "id": "access-audit",
+   "name": "Access-Audit",
+   "group": "security",
+   "tagline": "Finds password spraying, stolen sign-ins and risky accounts in sign-in logs and account lists",
+   "stack": "Identity security · Entra ID, Okta, Windows events · Python, no dependencies",
+   "what": "Most break-ins use a real account, not an exploit (MITRE ATT&CK T1078). Access-Audit reads a sign-in log and an account list and finds password spraying, guessing, stolen passwords used from far away, MFA prompt bombing, and accounts that should be off. It is the identity layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+   "results": [
+    "204/204 planted attacks caught (held-out practice organisations)",
+    "0/100 normal fortnights with a warning (medium or high)",
+    "7/7 accounts in a real recorded spray (OTRF lab recording)",
+    "2/11 hard cases right (the limits, shown)"
+   ],
+   "limits": "A slow spray, a spray spread over 30 addresses, or a stolen password used through a proxy in the same city went unnoticed in the hard cases.",
+   "attack": [
+    "T1110.003",
+    "T1110.004",
+    "T1078",
+    "T1110.001",
+    "T1621"
+   ],
+   "stats": [
+    {
+     "value": "204/204",
+     "label": "planted attacks caught",
+     "note": "held-out practice organisations"
+    },
+    {
+     "value": "0/100",
+     "label": "normal fortnights with a warning",
+     "note": "medium or high"
+    },
+    {
+     "value": "7/7",
+     "label": "accounts in a real recorded spray",
+     "note": "OTRF lab recording"
+    },
+    {
+     "value": "2/11",
+     "label": "hard cases right",
+     "note": "the limits, shown"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Access-Audit/",
+   "code": "https://github.com/devadd2105-max/Access-Audit",
+   "cat": "detect"
+  },
+  {
+   "id": "dep-audit",
+   "name": "Dep-Audit",
+   "group": "security",
+   "tagline": "Finds package versions with known flaws, and known malicious packages, in Python and JavaScript projects",
+   "stack": "Supply chain security · PyPI and npm · Python, no dependencies",
+   "what": "Most of the code in an app comes from other people's packages, and attackers know it (MITRE ATT&CK T1195.001). Dep-Audit reads lock files and pinned requirements, checks every exact version against an offline copy of the OSV advisory database, and gives the flaws, their severity and the lowest version that fixes them. It is the dependencies layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+   "results": [
+    "221/221 npm audit advisories matched (OWASP NodeGoat)",
+    "4,735/4,735 bad pins found (held-out practice projects)",
+    "2.6M version checks agreeing with OSV (97.4% of held-out checks)",
+    "3/10 hard cases right (the limits, shown)"
+   ],
+   "limits": "It knows only what OSV knew when its copy was built, needs a lock file, and cannot tell whether your code calls the flawed function.",
+   "attack": [
+    "T1195.001"
+   ],
+   "stats": [
+    {
+     "value": "221/221",
+     "label": "npm audit advisories matched",
+     "note": "OWASP NodeGoat"
+    },
+    {
+     "value": "4,735/4,735",
+     "label": "bad pins found",
+     "note": "held-out practice projects"
+    },
+    {
+     "value": "2.6M",
+     "label": "version checks agreeing with OSV",
+     "note": "97.4% of held-out checks"
+    },
+    {
+     "value": "3/10",
+     "label": "hard cases right",
+     "note": "the limits, shown"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Dep-Audit/",
+   "code": "https://github.com/devadd2105-max/Dep-Audit",
+   "cat": "harden"
   },
   {
    "id": "clearway",
@@ -331,7 +823,8 @@ window.SITE = {
    "limits": "Left as submitted: the repository is not changed after the judging deadline.",
    "attack": [],
    "page": "",
-   "code": "https://github.com/devadd2105-max/Clearway"
+   "code": "https://github.com/devadd2105-max/Clearway",
+   "cat": "tech"
   },
   {
    "id": "noai-python",
@@ -344,7 +837,8 @@ window.SITE = {
    "limits": "",
    "attack": [],
    "page": "",
-   "code": "https://github.com/devadd2105-max/Devadarshan-s-Python"
+   "code": "https://github.com/devadd2105-max/Devadarshan-s-Python",
+   "cat": "tech"
   }
  ],
  "writeups": [],
