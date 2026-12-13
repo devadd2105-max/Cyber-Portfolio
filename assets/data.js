@@ -60,13 +60,6 @@ window.SITE = {
     "kind": "leadership"
    },
    {
-    "date": "2026-11-14",
-    "when": "14–15 Nov 2026",
-    "title": "NASA Space Apps Challenge 2026: Galactic Problem Solver",
-    "detail": "Certificate for Clearway, a launch-planning and space-debris screening app, entered solo as team DD Engineering in the CLPS Lunar Mission Browser challenge.",
-    "kind": "competition"
-   },
-   {
     "date": "2026-08-15",
     "when": "15 Aug 2026",
     "title": "Emcee, Sentinel Cyber Sports Day (JC)",
@@ -78,13 +71,6 @@ window.SITE = {
     "when": "3 Jun 2026",
     "title": "seeNTU Python for Beginners",
     "detail": "NTU College of Computing and Data Science. My team of four, from four different JCs, built a password-strength checker. Certificate.",
-    "kind": "course"
-   },
-   {
-    "date": "2026-05-15",
-    "when": "15 May 2026",
-    "title": "ICDL Big Data",
-    "detail": "National Digital Explorer, ICDL Asia.",
     "kind": "course"
    },
    {
@@ -119,11 +105,6 @@ window.SITE = {
   "certs": {
    "earned": [
     {
-     "title": "ICDL Big Data",
-     "by": "ICDL Asia",
-     "when": "15 May 2026"
-    },
-    {
      "title": "seeNTU Python for Beginners",
      "by": "NTU CCDS",
      "when": "3 Jun 2026"
@@ -132,11 +113,6 @@ window.SITE = {
      "title": "Cyberthon 2026, Certificate of Participation",
      "by": "Cyberthon",
      "when": "2 May 2026"
-    },
-    {
-     "title": "NASA Space Apps Challenge 2026, Galactic Problem Solver",
-     "by": "NASA Space Apps",
-     "when": "Nov 2026"
     }
    ],
    "planned": [
@@ -144,8 +120,6 @@ window.SITE = {
     "Cisco Ethical Hacker",
     "Google Cybersecurity Certificate",
     "CS50's Introduction to Cybersecurity",
-    "CS50's Introduction to AI with Python",
-    "CS50P: Programming with Python",
     "Fortinet network security fundamentals",
     "TryHackMe learning paths",
     "picoCTF 2027"
@@ -361,23 +335,6 @@ window.SITE = {
    "cat": "teach"
   },
   {
-   "id": "plainsign",
-   "name": "PlainSign",
-   "group": "security",
-   "tagline": "Hides personal details before any AI reads a legal document",
-   "stack": "JavaScript",
-   "what": "An AI legal document explainer that redacts NRIC/FIN, phone, card, account and passport numbers and more on your own device before the text goes to an AI. Each point it makes quotes the document, and it warns you when the quote is not found.",
-   "results": [
-    "Works in English, Chinese, Malay and Tamil.",
-    "Legal pointers come only from a fixed list of Singapore government pages."
-   ],
-   "limits": "Redaction can miss names and addresses; explanations can be wrong and are not legal advice.",
-   "attack": [],
-   "page": "",
-   "code": "https://github.com/devadd2105-max/Plain-Sign",
-   "cat": "teach"
-  },
-  {
    "id": "devsearch",
    "name": "DevSearch",
    "group": "security",
@@ -393,23 +350,6 @@ window.SITE = {
    "page": "",
    "code": "https://github.com/devadd2105-max/DevSearch",
    "cat": "analyse"
-  },
-  {
-   "id": "i-think",
-   "name": "I-Think",
-   "group": "security",
-   "tagline": "iPad-to-laptop control, designed security-first (private)",
-   "stack": "Python · private repository",
-   "what": "Uses an iPad as a touch window onto my Windows laptop through Safari. The connection uses TLS with a certificate made on the laptop, the iPad pairs by typing a short code that is never sent over the network (SRP), a second layer of AES-256-GCM sits on top, and the laptop asks me to approve every new device.",
-   "results": [
-    "Codes are single use and expire, wrong guesses are limited and messages are strictly checked.",
-    "56 automated tests, including ones that drive real browser pages."
-   ],
-   "limits": "The repository is private while I test it, so there is no public code link.",
-   "attack": [],
-   "page": "",
-   "code": "",
-   "cat": "teach"
   },
   {
    "id": "packet-trail",
@@ -811,34 +751,43 @@ window.SITE = {
    "cat": "harden"
   },
   {
-   "id": "clearway",
-   "name": "Clearway",
-   "group": "tech",
-   "tagline": "Launch planning and space-debris screening (NASA Space Apps 2026)",
-   "stack": "JavaScript",
-   "what": "My solo entry to the NASA Space Apps Challenge 2026, CLPS Lunar Mission Browser challenge: launch planning, debris screening and landing-site comparison in one mission-control view.",
+   "id": "defence-hub",
+   "name": "Defence-Hub",
+   "group": "security",
+   "tagline": "Joins alerts from 14 defensive tools into ranked incidents",
+   "stack": "Python, no dependencies",
+   "what": "Each of my tools watches one layer. Defence-Hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and draws a map of what the set covers and what it does not.",
    "results": [
-    "Galactic Problem Solver certificate, 14–15 Nov 2026."
+    "100 unseen practice weeks: 329 of 350 planted attack chains joined whole, and 307 of 350 ranked at the top.",
+    "Pair precision 0.57 and recall 0.97: incidents usually hold the whole attack plus a few unrelated alerts.",
+    "Without an asset list, only 142 of 350 chains joined whole."
    ],
-   "limits": "Left as submitted: the repository is not changed after the judging deadline.",
+   "limits": "Tested on practice weeks made by its own simulator. An analyst still has to read past unrelated alerts.",
    "attack": [],
    "page": "",
-   "code": "https://github.com/devadd2105-max/Clearway",
-   "cat": "tech"
+   "code": "",
+   "cat": "detect"
   },
   {
-   "id": "noai-python",
-   "name": "Devadarshan's Python",
-   "group": "tech",
-   "tagline": "A Duolingo-style Python course for the Infocomm Club",
-   "stack": "JavaScript",
-   "what": "A free practice course made by the Infocomm Club to prepare members for NOAI 2027: 50 questions across 10 lessons, with XP, hearts and streaks.",
-   "results": [],
-   "limits": "",
-   "attack": [],
+   "id": "web-guard",
+   "name": "Web-Guard",
+   "group": "security",
+   "tagline": "Checks a website's security headers and certificate chain from saved files",
+   "stack": "Python, no dependencies",
+   "what": "Reads saved web responses and certificates and reports weak HTTPS, HSTS, Content-Security-Policy, framing, cookie, CORS and certificate settings. It never goes online. It is the web layer of the defence-in-depth set.",
+   "results": [
+    "388 of 390 planted weaknesses found on held-out practice sites.",
+    "11 of 14 bad badssl.com certificate chains caught, with all 19 good ones left quiet (2020 root list).",
+    "3 of 10 hard cases right, which shows where it stops working."
+   ],
+   "limits": "Cannot check revocation or Certificate Transparency, which need live information.",
+   "attack": [
+    "T1557",
+    "T1553.004"
+   ],
    "page": "",
-   "code": "https://github.com/devadd2105-max/Devadarshan-s-Python",
-   "cat": "tech"
+   "code": "",
+   "cat": "harden"
   }
  ],
  "writeups": [],
@@ -950,6 +899,10 @@ window.SITE = {
      [
       "T1622",
       "Debugger Evasion"
+     ],
+     [
+      "T1553.004",
+      "Install Root Certificate"
      ]
     ]
    },
@@ -987,6 +940,10 @@ window.SITE = {
      [
       "T1621",
       "Multi-Factor Authentication Request Generation"
+     ],
+     [
+      "T1557",
+      "Adversary-in-the-Middle"
      ]
     ]
    },

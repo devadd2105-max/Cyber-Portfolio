@@ -132,7 +132,7 @@
       say(p.goal, "dim");
     } },
     projects: { about: "every project", run() {
-      const groups = [["security", SITE.projects.filter((p) => p.group === "security")], ["other tech", SITE.projects.filter((p) => p.group !== "security")]];
+      const groups = [["security", SITE.projects.filter((p) => p.group === "security")]];
       for (const [name, list] of groups) {
         say(`# ${name} (${list.length})`, "dim");
         line(list.map((p) => lnk(p.id, `project("${p.id}")`)).join("  "));
@@ -170,7 +170,7 @@
       for (const a of SITE.profile.achievements) say(`★ ${a.title} · ${a.when}`);
     } },
     writeups: { about: "CTF write-ups", run() {
-      if (!SITE.writeups.length) say("total 0  # the first write-ups are being written", "dim");
+      if (!SITE.writeups.length) say("total 0  # none published yet", "dim");
       for (const w of SITE.writeups) line(lnk(w.slug, `read("${w.slug}")`) + ` <span class="dim">${esc(w.title || "")}</span>`);
     } },
     read: { about: "open a write-up", arg: "slug", example: "slug", run(slug) {

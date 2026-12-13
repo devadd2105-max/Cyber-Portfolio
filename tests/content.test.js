@@ -14,10 +14,16 @@ test("every project has an id, a tagline and only https links", () => {
   }
 });
 
-test("I-Think stays private: no code link", () => {
-  const p = SITE.projects.find((x) => x.id === "i-think");
-  assert.strictEqual(p.code, "");
-  assert.strictEqual(p.page, "");
+test("only security projects are listed", () => {
+  for (const p of SITE.projects) assert.strictEqual(p.group, "security", p.id);
+});
+
+test("private repositories have no links", () => {
+  for (const id of ["defence-hub", "web-guard"]) {
+    const p = SITE.projects.find((x) => x.id === id);
+    assert.strictEqual(p.code, "");
+    assert.strictEqual(p.page, "");
+  }
 });
 
 test("templates and drafts are not published", () => {
