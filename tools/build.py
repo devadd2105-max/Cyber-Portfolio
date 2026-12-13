@@ -161,7 +161,7 @@ def load_posts(folder: str, include_drafts: bool) -> list[dict]:
 # the detail windows and the small Python prompt.
 
 CATS = [("detect", "detect"), ("harden", "harden"), ("analyse", "analyse"),
-        ("teach", "teach & build"), ("tech", "other tech")]
+        ("teach", "teach & build")]
 BIG = {"wire-watch", "packet-trail", "mail-trace", "access-audit"}
 
 
@@ -211,15 +211,13 @@ def static_html(site: dict) -> str:
     p = site["profile"]
     projects = site["projects"]
     sec = [x for x in projects if x["group"] == "security"]
-    other = [x for x in projects if x["group"] != "security"]
     techniques = {t for x in projects for t in x.get("attack", [])}
     tactics = site["attack"]["tactics"]
     with_limits = sum(1 for x in sec if x.get("limits"))
     boot = [
-        ("ok", "[ OK ]", f"loaded {len(sec)} security tools, {len(other)} other builds"),
+        ("ok", "[ OK ]", f"loaded {len(sec)} security tools"),
         ("ok", "[ OK ]", f"mapped {len(techniques)} ATT&CK techniques across {len(tactics)} tactics"),
         ("ok", "[ OK ]", f"{with_limits} of {len(sec)} tools list their honest limits"),
-        ("info", "[INFO]", "CTF write-ups: " + (f"{len(site['writeups'])} published" if site["writeups"] else "in progress")),
     ]
     first, last = p["name"].rsplit(" ", 1) if p["name"].endswith(p["goes_by"]) else (p["name"], p["goes_by"])
     h = []
@@ -251,7 +249,7 @@ def static_html(site: dict) -> str:
         '</div></div>')
     ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
     stats = [
-        (str(len(sec)), "security tools on GitHub", f"plus {len(other)} other builds"),
+        (str(len(sec)), "security tools on GitHub", "Python and JavaScript"),
         (str(len(techniques)), "ATT&CK techniques mapped", "across the tools"),
     ]
     if ctf:
@@ -265,7 +263,7 @@ def static_html(site: dict) -> str:
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
     h.append('<section id="projects" aria-labelledby="h-projects">'
-             f'<h2 id="h-projects">projects <span class="c"># {len(sec)} security tools · {len(other)} other builds</span></h2>'
+             f'<h2 id="h-projects">projects <span class="c"># {len(sec)} security tools</span></h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
              f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects)}</b></button>'
              + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS)
@@ -294,23 +292,17 @@ def static_html(site: dict) -> str:
     h.append('</div><p class="dim mapnote"># each technique is shown under one tactic; some belong to several. '
              'Tiles link to MITRE ATT&amp;CK.</p></div></div></section>')
 
-    # ---- write-ups and reflections
-    h.append('<section class="bento two" id="writeups" aria-label="CTF write-ups and reflections">')
-    h.append(f'<div class="term t-wu">{tb("~/writeups — bash")}<div class="body">'
-             '<h2>write-ups <span class="c"># CTF solves, in my own words</span></h2>'
-             '<p class="prompt"><b>$</b> ls writeups/</p>')
+    # ---- write-ups and reflections (the write-ups box appears once one is published)
     if site["writeups"]:
-        h.append('<ul class="posts">' + "".join(
+        h.append('<section class="bento two" id="writeups" aria-label="CTF write-ups and reflections">')
+        h.append(f'<div class="term t-wu">{tb("~/writeups — bash")}<div class="body">'
+                 '<h2>write-ups <span class="c"># CTF solves, in my own words</span></h2>'
+                 '<p class="prompt"><b>$</b> ls writeups/</p><ul class="posts">' + "".join(
             f'<li><a href="#read-{w["slug"]}" data-read="{w["slug"]}">{esc(w.get("title", w["slug"]))}</a>'
             f'<span>{esc(" · ".join(x for x in (w.get("event"), w.get("category"), w.get("difficulty")) if x))}</span></li>'
-            for w in site["writeups"]) + "</ul>")
+            for w in site["writeups"]) + "</ul></div></div>")
     else:
-        cats = [c.strip() for c in next((k for k in p["skills"]["security"] if k.startswith("CTF")), "CTF (crypto, forensics, web)").split("(", 1)[1].rstrip(")").split(",")]
-        h.append('<ul class="dirs">' + "".join(
-            f'<li><span class="perm">drwxr-xr-x</span><b>{esc(c)}/</b><span class="dim">0 files</span></li>' for c in cats)
-            + '</ul><p class="empty">total 0</p>'
-            '<p class="callout"><b>Coming soon.</b> Write-ups of CTF solves, in my own words, will appear here.</p>')
-    h.append("</div></div>")
+        h.append('<section class="bento" aria-label="Reflections">')
     h.append(f'<div class="term t-rf" id="reflections">{tb("~/reflections — bash")}<div class="body">'
              '<h2>reflections <span class="c"># what I learned</span></h2>')
     h.append('<ul class="posts">' + "".join(
@@ -378,6 +370,10 @@ def main() -> None:
 
     index = ROOT / "index.html"
     page = index.read_text(encoding="utf-8")
+    link = '<a href="#writeups">write-ups</a>'
+    page = page.replace(link, "")
+    if site["writeups"]:
+        page = page.replace('<a href="#achievements">', link + '<a href="#achievements">')
     if START in page and END in page:
         before, rest = page.split(START, 1)
         _, after = rest.split(END, 1)
