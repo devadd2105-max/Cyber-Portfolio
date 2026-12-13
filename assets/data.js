@@ -764,8 +764,8 @@ window.SITE = {
    ],
    "limits": "Tested on practice weeks made by its own simulator. An analyst still has to read past unrelated alerts.",
    "attack": [],
-   "page": "",
-   "code": "",
+   "page": "https://devadd2105-max.github.io/Defence-Hub/",
+   "code": "https://github.com/devadd2105-max/Defence-Hub",
    "cat": "detect"
   },
   {
@@ -785,8 +785,8 @@ window.SITE = {
     "T1557",
     "T1553.004"
    ],
-   "page": "",
-   "code": "",
+   "page": "https://devadd2105-max.github.io/Web-Guard/",
+   "code": "https://github.com/devadd2105-max/Web-Guard",
    "cat": "harden"
   }
  ],

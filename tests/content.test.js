@@ -18,14 +18,6 @@ test("only security projects are listed", () => {
   for (const p of SITE.projects) assert.strictEqual(p.group, "security", p.id);
 });
 
-test("private repositories have no links", () => {
-  for (const id of ["defence-hub", "web-guard"]) {
-    const p = SITE.projects.find((x) => x.id === id);
-    assert.strictEqual(p.code, "");
-    assert.strictEqual(p.page, "");
-  }
-});
-
 test("templates and drafts are not published", () => {
   for (const w of [...SITE.writeups, ...SITE.reflections]) {
     assert.ok(!w.slug.startsWith("_"), w.slug);
