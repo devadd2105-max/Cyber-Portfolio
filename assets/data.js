@@ -347,7 +347,7 @@ window.SITE = {
    ],
    "limits": "Evidence labels come from keyword rules and can be wrong.",
    "attack": [],
-   "page": "",
+   "page": "https://devadd2105-max.github.io/DevSearch/",
    "code": "https://github.com/devadd2105-max/DevSearch",
    "cat": "analyse"
   },
