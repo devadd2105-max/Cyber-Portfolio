@@ -160,9 +160,9 @@ def load_posts(folder: str, include_drafts: bool) -> list[dict]:
 # and search engines see everything. assets/site.js only adds the filters,
 # the detail windows and the small Python prompt.
 
-CATS = [("detect", "detect"), ("harden", "harden"), ("analyse", "analyse"),
-        ("teach", "teach & build")]
-BIG = {"wire-watch", "packet-trail", "mail-trace", "access-audit"}
+CATS = [("front", "front door"), ("network", "network"), ("machines", "machines & accounts"), ("data", "data & suppliers"), ("people", "email & devices"), ("response", "response & hub"), ("around", "around the hub")]
+ASKS = {"front": 'Who is trying to get in, and what is leaving?', "network": 'What is moving between machines?', "machines": 'Has a machine or an account been taken over?', "data": 'What could leak, and can it be recovered?', "people": 'Is a person or their device being targeted?', "response": 'What happens next, and does detection work?', "around": 'Awareness, teaching and research work beside Defence-Hub.'}
+BIG = {"defence-hub"}
 
 
 def tb(path: str, extra: str = "") -> str:
@@ -226,14 +226,15 @@ def static_html(site: dict) -> str:
     h.append('<section class="bento hero" id="top" aria-label="Introduction">')
     h.append(
         f'<div class="term t-intro">{tb("~/security — bash")}<div class="body">'
-        '<p class="prompt" aria-hidden="true"><b>$</b> whoami --full<span class="cursor"></span></p>'
-        f'<p class="first">{esc(first)}</p><h1>{esc(last)}</h1>'
+        '<p class="prompt" aria-hidden="true"><b>$</b> ./defence-hub --about<span class="cursor"></span></p>'
+        f'<p class="first">{esc(first)} {esc(last)}</p><h1>Defence-Hub</h1>'
         f'<p class="role">{esc(p["role"])} · {esc(p["based_in"])}</p>'
-        f'<p class="tagline">{esc(p["summary"].split(":")[0])}.</p>'
-        f'<p class="summary">{esc(p["summary"].split(": ", 1)[1][0].upper() + p["summary"].split(": ", 1)[1][1:])}</p>'
+        '<p class="tagline">My own set of cyber defences that work alone and together.</p>'
+        '<p class="summary">31 defensive tools, a drill range and a hub. Each tool watches one layer, and the hub joins their alerts into ranked incidents. Each one comes with its limits written down. It is a student project built with help from an AI assistant, and it is not impenetrable.</p>'
         f'{chips(p["focus"], "Focus")}'
-        '<div class="actions"><a class="btn pri" href="#projects">See the projects</a>'
-        f'<a class="btn sec" href="{esc(p["links"][-1]["url"])}">Main portfolio</a></div>'
+        '<div class="actions"><a class="btn pri" href="#flow">See how it works</a>'
+        '<a class="btn sec" href="reports/defence-hub-report.pdf">Read the report</a>'
+        '<a class="btn sec" href="https://github.com/devadd2105-max/Defence-Hub">Code</a></div>'
         '</div></div>')
     h.append(
         f'<div class="term t-py">{tb("~/security — python3")}<div class="body">'
@@ -249,8 +250,8 @@ def static_html(site: dict) -> str:
         '</div></div>')
     ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
     stats = [
-        (str(len(sec)), "security projects", "Python and JavaScript"),
-        (str(len(techniques)), "ATT&CK techniques mapped", "across the tools"),
+        ("33", "parts of Defence-Hub", "31 tools, a drill range, a hub"),
+        (str(len(techniques)), "ATT&CK techniques mapped", "across the projects"),
     ]
     if ctf:
         stats.append(("2nd Runner-Up", "Sentinel Cyber Sports Day CTF", "team, 2026"))
@@ -260,18 +261,31 @@ def static_html(site: dict) -> str:
         for v, l, n in stats) + "</ul>")
     h.append("</section>")
 
+    # ---- how the set fits together
+    names = {x["id"]: x["name"] for x in projects}
+    h.append('<section id="flow" aria-labelledby="h-flow">'
+             '<h2 id="h-flow">defence-hub --map <span class="c"># how one attack meets the whole set</span></h2>'
+             f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
+    for key, label in CATS[:-1]:
+        h.append(f'<div class="layer"><h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
+            f'<li><a href="#project-{x["id"]}" data-open="{x["id"]}">{esc(x["name"])}</a></li>'
+            for x in projects if x["cat"] == key and x["id"] != "defence-hub") + "</ul></div>")
+    h.append('</div><div class="core"><p><b>one shared alert format</b> · the tools report what they see</p>'
+             '<p class="hubline"><a href="#project-defence-hub" data-open="defence-hub">Defence-Hub</a></p>'
+             '<p>joins related alerts into incidents, ranks them and places them on an ATT&amp;CK timeline</p></div></div></div></section>')
+
     # ---- the full report
     h.append('<section class="bento" id="report" aria-labelledby="h-report">'
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
-             '<div><h2 id="h-report">report <span class="c"># Defence-Hub, the full write-up</span></h2>'
-             '<p>How my 33 defensive tools work, one by one and together, with test results, their limits and how they relate to Singapore data incidents. Built with help from an AI assistant.</p>'
+             '<div><h2 id="h-report">report <span class="c"># the full write-up</span></h2>'
+             '<p>How the 33 parts of Defence-Hub work, one by one and together, with test results, their limits and how they relate to Singapore data incidents. Built with help from an AI assistant.</p>'
              '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Read the report (PDF)</a></div></div></div></div></section>')
 
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
     h.append('<section id="projects" aria-labelledby="h-projects">'
-             f'<h2 id="h-projects">projects <span class="c"># {len(sec)} security projects</span></h2>'
+             f'<h2 id="h-projects">projects <span class="c"># the hub\'s tools by layer, then the work around it</span></h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
              f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects)}</b></button>'
              + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS)

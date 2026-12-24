@@ -1,6 +1,6 @@
 # Cyber-Portfolio
 
-Balamurugan **Devadarshan**'s security portfolio: projects, CTF write-ups, achievements and reflections, laid out as a bento grid of terminal windows in the navy, royal blue and yellow theme of my project pages.
+Balamurugan **Devadarshan**'s security portfolio, built around Defence-Hub: projects, CTF write-ups, achievements and reflections, laid out as a bento grid of terminal windows in the navy, royal blue and yellow theme of my project pages.
 
 Live site: https://devadd2105-max.github.io/Cyber-Portfolio/
 
