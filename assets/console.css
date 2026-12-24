@@ -441,3 +441,4 @@ h2{font-weight:800;letter-spacing:-.01em;text-transform:none}
 .shots figcaption{font-size:.78rem;color:var(--dim);margin-top:5px}
 .shots.one{grid-template-columns:minmax(0,520px)}
 @media (max-width:900px){.did{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots.one{grid-template-columns:1fr}}
+.tools-row{scroll-margin-top:100px}

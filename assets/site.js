@@ -45,6 +45,7 @@
       kind = kind === b.dataset.kind ? "" : b.dataset.kind;
       kinds.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.kind === kind)));
       apply();
+      $(".tools-row").scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
     }));
   }
 

@@ -259,12 +259,7 @@ def incidents_html(inc: list) -> str:
         f'<p class="lede">My own list of {n} incidents from 2022 to 2026, collected from public sources, and what I read from it. '
         f'{confirmed} are confirmed; the rest are only reported or claimed. It is not complete, and recent years were collected more fully, '
         'so a taller bar does not prove incidents rose.</p>'
-        '<ul class="finds">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in notes) + "</ul>"
-        '<div class="charts">'
-        + bars("How it happened (click to filter)", kinds, "kind")
-        + bars("Severity (my own score)", [(k, sev[k]) for k in ("Critical", "High", "Medium", "Low")])
-        + bars("By year", years) + bars("Top sectors", sectors)
-        + '</div><div class="tools-row">'
+        '<div class="tools-row">'
         '<input type="search" data-f="q" placeholder="Search organisation or detail" aria-label="Search incidents">'
         + options("All years", "year", [y for y, _ in reversed(years)])
         + options("All severities", "sev", ["Critical", "High", "Medium", "Low"])
@@ -273,7 +268,14 @@ def incidents_html(inc: list) -> str:
         '<a class="btn sec sm" href="reports/singapore-cyber-incidents.xlsx" download>Download spreadsheet</a></div>'
         '<div class="tablebox" tabindex="0"><table id="inc-table"><thead><tr><th>Date</th><th>Organisation</th><th>Cause</th><th>Severity</th><th>Status</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>"
-        '<p class="small">Check the linked source before relying on a row. Spotted a mistake? Tell me through GitHub and I will correct it.</p></section>')
+        '<p class="small">Check the linked source before relying on a row. Spotted a mistake? Tell me through GitHub and I will correct it.</p>'
+        '<h2 class="give">What the list shows</h2>'
+        '<ul class="finds">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in notes) + "</ul>"
+        '<div class="charts">'
+        + bars("How it happened (click to filter)", kinds, "kind")
+        + bars("Severity (my own score)", [(k, sev[k]) for k in ("Critical", "High", "Medium", "Low")])
+        + bars("By year", years) + bars("Top sectors", sectors)
+        + '</div></section>')
 
 
 def sentinel_html(has_ctf: bool) -> str:
