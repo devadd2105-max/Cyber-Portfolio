@@ -19,9 +19,34 @@
   const filterBtns = $$(".filters button");
   function filter(cat) {
     for (const b of filterBtns) b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
-    for (const c of $$(".pcard")) c.hidden = cat !== "all" && c.dataset.cat !== cat;
+    for (const c of $$("#projects .pcard")) c.hidden = cat !== "all" && c.dataset.cat !== cat;
   }
   for (const b of filterBtns) b.addEventListener("click", () => filter(b.dataset.cat));
+
+  // ------------------------------------------------- incident table filters
+  const table = $("#inc-table");
+  if (table) {
+    const rows = $$("tbody tr", table), fields = $$("[data-f]"), kinds = $$("#incidents [data-kind]:not(tr)");
+    let kind = "";
+    const apply = () => {
+      const want = Object.fromEntries(fields.map((f) => [f.dataset.f, f.value.toLowerCase().trim()]));
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!kind || r.dataset.kind === kind)
+          && ["year", "sev", "status"].every((k) => !want[k] || r.dataset[k].toLowerCase() === want[k])
+          && (!want.q || r.textContent.toLowerCase().includes(want.q));
+        r.hidden = !ok;
+        shown += ok;
+      }
+      $("#inc-count").textContent = `${shown} shown`;
+    };
+    fields.forEach((f) => f.addEventListener("input", apply));
+    kinds.forEach((b) => b.addEventListener("click", () => {
+      kind = kind === b.dataset.kind ? "" : b.dataset.kind;
+      kinds.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.kind === kind)));
+      apply();
+    }));
+  }
 
   // ------------------------------------------- ATT&CK: one tactic at a time
   const tactics = $$(".matrix .tac");
@@ -48,14 +73,13 @@
   }
 
   // ----------------------------------------------- radar of the six layers
-  const hero = $(".hero"), layers = $$(".flow .layer");
-  if (hero && layers.length) {
+  const mount = $("#flow .what"), layers = $$(".flow .layer");
+  if (mount && layers.length) {
     const cats = ["front", "network", "machines", "data", "people", "response"];
     const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)]; };
     const hex = (r) => [0, 60, 120, 180, 240, 300].map((d) => at(d, r).join(",")).join(" ");
     let svg = [80, 130, 180, 230].map((r) => `<circle class="ring" r="${r}"/>`).join("");
     svg += [0, 60, 120, 180, 240, 300].map((d) => `<line class="spoke" x2="${at(d, 230)[0]}" y2="${at(d, 230)[1]}"/>`).join("");
-    svg += `<circle class="orbit" r="243"/><circle class="orbit rev" r="80"/><circle class="ticks" r="236"/><circle class="pulse" r="70"/>`;
     svg += `<g class="sweep">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path fill="#3dffa8" opacity="${(0.13 - i * 0.015).toFixed(3)}" d="M0 0L${at(-i * 6 - 6, 230)}A230 230 0 0 1 ${at(-i * 6, 230)}Z"/>`).join("")}<line stroke="#3dffa8" y2="-230"/></g>`;
     layers.forEach((layer, i) => {
       const name = $("h3", layer).textContent;
@@ -71,13 +95,71 @@
     svg += `<a class="hub" href="#project-defence-hub" data-name="Defence-Hub, the hub that joins the alerts"><path d="M${hex(66).split(" ").join("L")}Z"/><text text-anchor="middle" y="6">Defence-Hub</text></a>`;
     const box = document.createElement("div");
     box.className = "radar";
-    const rest = "Pick a point or a layer";
-    box.innerHTML = `<svg viewBox="-420 -285 840 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout">${rest}</p>`;
-    $(".t-intro", hero).after(box);
-    const out = $(".readout", box);
-    const tell = (e) => { const a = e.target.closest("[data-name]"); out.textContent = a ? a.dataset.name : rest; };
-    for (const ev of ["pointerover", "focusin"]) box.addEventListener(ev, tell);
-    box.addEventListener("click", (e) => { const s = e.target.closest("[data-sector]"); if (s) filter(s.dataset.sector); });
+    // Sample attacks: which tools would take a part, in order. An illustration.
+    const runs = {
+      "web attack": [["front-gate", "Hostile requests are checked and known attacks refused"], ["file-sentry", "One gets through: the dropped file is noticed"], ["proc-sentry", "A suspicious program starting is reported"], ["reflex", "A temporary, reversible block can be applied"], ["data-guard", "Too many records leaving? Replies are held back"]],
+      "password attack": [["login-shield", "Guessing is spotted and the address blocked"], ["access-audit", "Spraying and stolen sign-ins show up in the logs"], ["reflex", "The alert becomes a temporary block"]],
+      "phishing": [["mail-trace", "The saved email is read and its warning signs explained"], ["scam-check", "A follow-up message is checked for scam signs"], ["access-audit", "A sign-in with the stolen password can be flagged"]],
+      "intruder inside": [["host-watch", "Signs of attack appear in Windows event logs"], ["hop-watch", "Movement from one computer to another is traced"], ["domain-sift", "Look-ups of machine-made domains are spotted"], ["packet-trail", "The traffic capture is replayed in time order"]],
+      "data leak": [["secret-sweep", "Keys left in code are found"], ["data-sweep", "NRIC and card numbers in files are found and masked"], ["leak-watch", "Breached or reused passwords are flagged"], ["data-guard", "Bulk records leaving the website are held back"]],
+    };
+    const rest = `<p class="dim">Run a sample attack, or point at a dot to see what that tool does.</p>`;
+    box.innerHTML = `<div class="runs" role="group" aria-label="Run a sample attack">${Object.keys(runs).map((k) => `<button type="button" data-run="${k}" aria-pressed="false">${k[0].toUpperCase()}${k.slice(1)}</button>`).join("")}</div>
+      <svg viewBox="-420 -285 840 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}<g class="traces"></g></svg>
+      <div class="console" aria-live="polite">${rest}</div>`;
+    mount.after(box);
+    const out = $(".console", box), traces = $(".traces", box);
+    let timers = [], saved = rest;
+    const blip = (id) => $(`[href="#project-${id}"]`, box);
+    const spot = (id) => (/translate\(([-\d.]+) ([-\d.]+)\)/.exec(blip(id).firstElementChild.getAttribute("transform")) || []).slice(1).map(Number);
+    const node = (tag, attrs) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+    function reset() {
+      timers.forEach(clearTimeout); timers = [];
+      traces.replaceChildren();
+      $$(".lit", box).forEach((e) => e.classList.remove("lit"));
+      $$("[data-run]", box).forEach((b) => b.setAttribute("aria-pressed", "false"));
+    }
+    function play(key) {
+      reset();
+      $(`[data-run="${key}"]`, box).setAttribute("aria-pressed", "true");
+      const steps = [...runs[key], ["defence-hub", "The hub joins the alerts into one ranked incident"]];
+      saved = `<p class="dim">${key} · illustration only, any layer can miss</p><ol></ol>`;
+      out.innerHTML = saved;
+      let from = null;
+      steps.forEach(([id, text], n) => {
+        const step = () => {
+          const isHub = id === "defence-hub";
+          const [x, y] = isHub ? [0, 0] : spot(id);
+          if (!from) from = [x * 1.55, y * 1.55];
+          if (!isHub) {
+            traces.append(node("line", { class: "attack", x1: from[0], y1: from[1], x2: x, y2: y, pathLength: 1 }));
+            traces.append(node("line", { class: "alert", x1: x, y1: y, x2: 0, y2: 0 }));
+            traces.append(node("circle", { class: "hitring", cx: x, cy: y, r: 13 }));
+            from = [x, y];
+          }
+          blip(id).classList.add("lit");
+          const list = $("ol", out);
+          if (!list) return;
+          list.insertAdjacentHTML("beforeend", `<li><a href="#project-${id}">${esc(projects.get(id).name)}</a> ${esc(text)}</li>`);
+          list.scrollTop = list.scrollHeight;
+          saved = out.innerHTML;
+        };
+        if (reduced) step(); else timers.push(setTimeout(step, 250 + n * 1100));
+      });
+    }
+    function tell(e) {
+      const a = e.target.closest("a.blip, a.hub");
+      if (!a) return;
+      const p = projects.get(a.getAttribute("href").slice("#project-".length));
+      out.innerHTML = `<p class="name">${esc(p.name)}</p><p>${esc(p.tagline)}.</p><p class="dim">Click for details</p>`;
+    }
+    const untell = (e) => { if (e.target.closest("a.blip, a.hub")) { out.innerHTML = saved; const l = $("ol", out); if (l) l.scrollTop = l.scrollHeight; } };
+    for (const [on, off] of [["pointerover", "pointerout"], ["focusin", "focusout"]]) { $("svg", box).addEventListener(on, tell); $("svg", box).addEventListener(off, untell); }
+    box.addEventListener("click", (e) => {
+      const r = e.target.closest("[data-run]"), sec = e.target.closest("[data-sector]");
+      if (r) play(r.dataset.run);
+      if (sec) filter(sec.dataset.sector);
+    });
   }
 
   // ------------------------------------------------------- detail window
@@ -143,18 +225,20 @@
   addEventListener("hashchange", route);
 
   // ------------------------------------------------------------- views
-  // The sidebar shows one part of the page at a time. Without JavaScript
+  // The top bar shows one part of the page at a time. Without JavaScript
   // every part stays on the page, one after another.
-  const navLinks = new Map($$(".nav a").map((a) => [a.getAttribute("href").slice(1), a]));
+  const links = $$(".nav a"), sub = $(".nav.sub");
+  const navLinks = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  const hub = new Set($$("a", sub).map((a) => a.getAttribute("href").slice(1)));
   const parts = $$("main > section").map((el) =>
     [el.id && navLinks.has(el.id) ? el.id : [...navLinks.keys()].find((k) => el.querySelector("#" + k)), el]);
-  const banner = $(".mainban");
   function show(id) {
     if (!navLinks.has(id)) return false;
     for (const [view, el] of parts) el.hidden = view !== id;
-    if (banner) banner.hidden = id !== "top";
-    for (const [k, a] of navLinks) {
-      if (k !== id) { a.removeAttribute("aria-current"); continue; }
+    sub.hidden = !hub.has(id);
+    for (const a of links) {
+      const on = a.getAttribute("href") === "#" + id || (a.dataset.group === "hub" && hub.has(id));
+      if (!on) { a.removeAttribute("aria-current"); continue; }
       a.setAttribute("aria-current", "page");
       const nav = a.parentElement;
       nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.clientWidth) / 2;
