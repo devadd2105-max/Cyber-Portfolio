@@ -23,7 +23,7 @@ def kind(t: str, w: str) -> str:
 
 
 rows = []
-for r in openpyxl.load_workbook(ROOT / "reports/singapore-cyber-incidents.xlsx").worksheets[0].iter_rows(min_row=2, values_only=True):
+for r in openpyxl.load_workbook(ROOT / "reports/singapore-cyber-incidents.xlsx").worksheets[0].iter_rows(min_row=2, max_col=16, values_only=True):
     date, org, _, _, atype, what, people, data, outcome, sector, status, a, b, c, override, src = r
     score = a + b + c
     severity = override or ("Critical" if score >= 8 else "High" if score >= 6 else "Medium" if score >= 4 else "Low")
