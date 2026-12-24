@@ -264,3 +264,48 @@ html,body{overflow-x:clip}
 .c-around{color:var(--ok)}
 @media(min-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .core p{max-width:none;margin:0 auto;text-align:center}
+
+/* ============ sidebar layout ============ */
+.side{position:fixed;inset:0 auto 0 0;width:232px;z-index:5;display:flex;flex-direction:column;gap:22px;padding:20px 14px;background:rgba(11,19,48,.96);border-right:1px solid var(--line);overflow-y:auto}
+.side .who{font-size:.8rem;padding:0 6px}
+.side .nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px}
+.side .nav a{font-size:.88rem;padding:9px 12px;border-radius:8px;border-left:3px solid transparent;white-space:nowrap}
+.side .nav a[aria-current="page"]{color:var(--y);background:rgba(18,54,214,.3);border-left-color:var(--y)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-family:var(--mono);font-size:.8rem;padding:0 6px}
+.has-side main,.has-side footer{margin-left:232px}
+.has-side main{min-height:calc(100dvh - 90px);max-width:1200px;padding-top:8px}
+.has-side footer{margin-top:28px}
+main>section[hidden],.mainban[hidden]{display:none!important}
+main>section{scroll-margin-top:0;padding-top:20px}
+.has-side .hero{margin-top:0}
+.has-side .pyout{min-height:200px}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pcard .chips,.pcard .att{display:none}
+.pcard .body{padding:14px 16px}
+.pcard .kpis{margin-top:10px}
+.pcard .links{padding-top:12px}
+.matrix .tt small{display:none}
+@media (min-width:1500px){.has-side main,.has-side footer{margin-left:max(232px,calc((100vw - 1200px)/2))}}
+@media (max-width:900px){
+  .side{position:sticky;inset:0 0 auto 0;top:0;width:auto;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+  .side .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;display:flex}
+  .side .nav a{border-left:0;border-bottom:2px solid transparent;padding:6px 10px;font-size:.8rem}
+  .side .nav a[aria-current="page"]{border-bottom-color:var(--y)}
+  .side-foot{position:absolute;top:14px;right:12px;margin:0;flex-direction:row}
+  .side-foot a:not(.mainbtn){display:none}
+  .has-side main,.has-side footer{margin-left:0}
+}
+.tac[hidden]{display:none}
+.matrix.one{display:block}
+.matrix.one .tac ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.matrix.one .tt{margin:0}
+.matrix.one .tt small{display:block}
+.has-side .mainban{margin-top:6px;padding:8px 14px;font-size:.85rem;flex-wrap:wrap}
+.has-side main>section.hero{padding-top:12px}
+.has-side .hero .term .body{padding:22px 26px}
+.has-side .hero h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.has-side .hero .summary,.has-side .hero .chips,.has-side .hero .actions{margin-top:10px}
+.has-side .hero .tagline{margin-top:6px}
+.has-side .hero .stat{padding:10px 14px}
+.has-side .hero .stat .v{font-size:1.35rem}
+.has-side .pyout{max-height:330px}
