@@ -243,7 +243,7 @@ def static_html(site: dict) -> str:
         f'<p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
         f'<p class="first">{esc(first)} {esc(last)}</p><h1>Defence-Hub</h1>'
         '<p class="tagline">31 cyber defences. One hub.</p>'
-        '<p class="summary">Student project, built with AI help. Not impenetrable.</p>'
+        '<p class="summary">Every tool lists its limits.</p>'
         '<div class="actions"><a class="btn pri" href="#flow">Explore</a>'
         '<a class="btn sec" href="reports/defence-hub-report.pdf">Report</a>'
         '<a class="btn sec" href="https://github.com/devadd2105-max/Defence-Hub">Code</a></div>'
@@ -285,7 +285,7 @@ def static_html(site: dict) -> str:
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
              '<div><h2 id="h-report">The report</h2>'
-             '<p>All 33 parts, how they were tested and where they fail. Built with AI help.</p>'
+             '<p>All 33 parts, how they were tested and where they fail.</p>'
              '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div></section>')
 
     # ---- projects
