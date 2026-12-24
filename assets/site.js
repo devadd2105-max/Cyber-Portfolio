@@ -23,6 +23,30 @@
   }
   for (const b of filterBtns) b.addEventListener("click", () => filter(b.dataset.cat));
 
+  // ------------------------------------------- ATT&CK: one tactic at a time
+  const tactics = $$(".matrix .tac");
+  if (tactics.length) {
+    const bar = document.createElement("div");
+    bar.className = "filters tacbar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Choose a tactic");
+    const names = tactics.map((t) => $("h3", t).firstChild.textContent.trim());
+    const pick = (i) => {
+      tactics.forEach((t, n) => { t.hidden = i >= 0 && n !== i; });
+      [...bar.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i + 1)));
+      $(".matrix").classList.toggle("one", i >= 0);
+    };
+    [`all`, ...names].forEach((name, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = name.toLowerCase();
+      b.addEventListener("click", () => pick(n - 1));
+      bar.append(b);
+    });
+    $("#attack h2").after(bar);
+    pick(Math.max(0, names.indexOf("Initial Access")));
+  }
+
   // ------------------------------------------------------- detail window
   const sheet = $("#sheet");
   const body = $("#sheet-body");
@@ -85,17 +109,41 @@
   });
   addEventListener("hashchange", route);
 
-  // ----------------------------------------------------- nav highlight
+  // ------------------------------------------------------------- views
+  // The sidebar shows one part of the page at a time. Without JavaScript
+  // every part stays on the page, one after another.
   const navLinks = new Map($$(".nav a").map((a) => [a.getAttribute("href").slice(1), a]));
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting && navLinks.has(e.target.id)) {
-        for (const a of navLinks.values()) a.removeAttribute("aria-current");
-        navLinks.get(e.target.id).setAttribute("aria-current", "true");
-      }
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    for (const id of navLinks.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
+  const parts = $$("main > section").map((el) =>
+    [el.id && navLinks.has(el.id) ? el.id : [...navLinks.keys()].find((k) => el.querySelector("#" + k)), el]);
+  const banner = $(".mainban");
+  function show(id) {
+    if (!navLinks.has(id)) return false;
+    for (const [view, el] of parts) el.hidden = view !== id;
+    if (banner) banner.hidden = id !== "top";
+    for (const [k, a] of navLinks) {
+      if (k !== id) { a.removeAttribute("aria-current"); continue; }
+      a.setAttribute("aria-current", "page");
+      const nav = a.parentElement;
+      nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.clientWidth) / 2;
+    }
+    scrollTo_(0);
+    return true;
   }
+  function scrollTo_(y) { window.scrollTo({ top: y, behavior: "instant" }); }
+  function viewFromHash() {
+    const h = location.hash.slice(1);
+    if (navLinks.has(h)) show(h);
+    else if (!/^(project|read|reflection)-/.test(h)) show("top");
+  }
+  addEventListener("hashchange", viewFromHash);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a && navLinks.has(a.hash.slice(1)) && a.hash === location.hash) show(a.hash.slice(1));
+  });
+  show(navLinks.has(location.hash.slice(1)) ? location.hash.slice(1)
+    : /^#project-/.test(location.hash) ? "projects"
+    : /^#reflection-/.test(location.hash) ? "reflections" : "top");
+  if (filterBtns.length) filter("front");
 
   // ------------------------------------------------------ python prompt
   const outEl = $("#pyout");
@@ -113,11 +161,6 @@
   }
   const lnk = (label, action) => `<button type="button" class="lnk" data-act="${esc(action)}">${esc(label)}</button>`;
   const say = (text, cls) => line(esc(text), cls);
-
-  function scrollTo(id) {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  }
 
   const COMMANDS = {
     help: { about: "this list", run() {
@@ -188,8 +231,9 @@
     } },
     go: { about: "jump to a section", arg: "section", example: "achievements", run(id) {
       const key = id.toLowerCase().trim();
-      if (!document.getElementById(key) || !navLinks.has(key)) throw new Py.PyError("ValueError", `no section '${id}'. Try one of: ${[...navLinks.keys()].join(", ")}`);
-      scrollTo(key);
+      if (!navLinks.has(key)) throw new Py.PyError("ValueError", `no section '${id}'. Try one of: ${[...navLinks.keys()].join(", ")}`);
+      history.pushState(null, "", `#${key}`);
+      show(key);
     } },
     clear: { about: "clear this window", run() { outEl.replaceChildren(); } },
   };
