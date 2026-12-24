@@ -65,7 +65,7 @@
     [`all`, ...names].forEach((name, n) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = name.toLowerCase();
+      b.textContent = name === "all" ? "All" : name;
       b.addEventListener("click", () => pick(n - 1));
       bar.append(b);
     });
@@ -106,7 +106,7 @@
     };
     const rest = `<p class="dim">Run a sample attack, or point at a dot to see what that tool does.</p>`;
     box.innerHTML = `<div class="runs" role="group" aria-label="Run a sample attack">${Object.keys(runs).map((k) => `<button type="button" data-run="${k}" aria-pressed="false">${k[0].toUpperCase()}${k.slice(1)}</button>`).join("")}</div>
-      <svg viewBox="-420 -285 840 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}<g class="traces"></g></svg>
+      <svg viewBox="-470 -285 940 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}<g class="traces"></g></svg>
       <div class="console" aria-live="polite">${rest}</div>`;
     mount.after(box);
     const out = $(".console", box), traces = $(".traces", box);
