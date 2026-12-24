@@ -527,3 +527,9 @@ main .t-map>.tb::before,main .t-map>.tb::after{display:none}.sheet h4::first-let
 .shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots.two img{aspect-ratio:3/2}
 @media (max-width:900px){.feature{grid-template-columns:1fr}.shots.two{grid-template-columns:1fr}.spot em{display:none}.spot img{width:72px;height:56px}}
+
+.shots.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.four img{aspect-ratio:3/2;object-fit:cover}
+.shots.one img[src*="kahoot"]{aspect-ratio:4/3}
+.workshop{color:var(--mu);margin:0 0 12px}
+@media (max-width:900px){.shots.four{grid-template-columns:1fr}}
