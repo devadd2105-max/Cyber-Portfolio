@@ -55,6 +55,7 @@
     const hex = (r) => [0, 60, 120, 180, 240, 300].map((d) => at(d, r).join(",")).join(" ");
     let svg = [80, 130, 180, 230].map((r) => `<circle class="ring" r="${r}"/>`).join("");
     svg += [0, 60, 120, 180, 240, 300].map((d) => `<line class="spoke" x2="${at(d, 230)[0]}" y2="${at(d, 230)[1]}"/>`).join("");
+    svg += `<circle class="orbit" r="243"/><circle class="orbit rev" r="80"/><circle class="ticks" r="236"/><circle class="pulse" r="70"/>`;
     svg += `<g class="sweep">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path fill="#3dffa8" opacity="${(0.13 - i * 0.015).toFixed(3)}" d="M0 0L${at(-i * 6 - 6, 230)}A230 230 0 0 1 ${at(-i * 6, 230)}Z"/>`).join("")}<line stroke="#3dffa8" y2="-230"/></g>`;
     layers.forEach((layer, i) => {
       const name = $("h3", layer).textContent;
