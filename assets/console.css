@@ -533,3 +533,8 @@ main .t-map>.tb::before,main .t-map>.tb::after{display:none}.sheet h4::first-let
 .shots.one img[src*="kahoot"]{aspect-ratio:4/3}
 .workshop{color:var(--mu);margin:0 0 12px}
 @media (max-width:900px){.shots.four{grid-template-columns:1fr}}
+
+/* ---- polish pass */
+.home .id h1 em,.home h1 em{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.home h1 span{font-weight:500}
+main{padding-top:28px}
