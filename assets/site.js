@@ -64,13 +64,13 @@
       const tools = $$("a", layer);
       tools.forEach((t, n) => {
         const [px, py] = at(i * 60 + 7 + (n + 0.5) * 46 / tools.length, [196, 122, 158][n % 3]);
-        svg += `<a class="blip" href="${esc(t.getAttribute("href"))}" data-name="${esc(t.textContent)}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})"><circle class="hit" r="13"/><rect x="-5" y="-5" width="10" height="10"/></g></a>`;
+        svg += `<a class="blip" href="${esc(t.getAttribute("href"))}" data-name="${esc(t.textContent)}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})" style="--d:${((i * 60 + 7 + (n + 0.5) * 46 / tools.length) / 360 * 7).toFixed(2)}s"><circle class="hit" r="13"/><rect x="-5" y="-5" width="10" height="10"/></g></a>`;
       });
     });
     svg += `<a class="hub" href="#project-defence-hub" data-name="Defence-Hub, the hub that joins the alerts"><path d="M${hex(66).split(" ").join("L")}Z"/><text text-anchor="middle" y="6">Defence-Hub</text></a>`;
     const box = document.createElement("div");
     box.className = "radar";
-    const rest = "Each point is a tool. Pick one, or pick a layer.";
+    const rest = "Pick a point or a layer";
     box.innerHTML = `<svg viewBox="-420 -285 840 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout">${rest}</p>`;
     $(".t-intro", hero).after(box);
     const out = $(".readout", box);

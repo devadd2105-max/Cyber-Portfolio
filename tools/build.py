@@ -161,7 +161,20 @@ def load_posts(folder: str, include_drafts: bool) -> list[dict]:
 # the detail windows and the small Python prompt.
 
 CATS = [("front", "front door"), ("network", "network"), ("machines", "machines & accounts"), ("data", "data & suppliers"), ("people", "email & devices"), ("response", "response & hub"), ("around", "around the hub")]
-ASKS = {"front": 'Who is trying to get in, and what is leaving?', "network": 'What is moving between machines?', "machines": 'Has a machine or an account been taken over?', "data": 'What could leak, and can it be recovered?', "people": 'Is a person or their device being targeted?', "response": 'What happens next, and does detection work?', "around": 'Awareness, teaching and research work beside Defence-Hub.'}
+ASKS = {"front": "Who gets in", "network": "What moves", "machines": "What is taken over", "data": "What leaks", "people": "Who is targeted", "response": "What happens next"}
+ICONS = {
+    "front": '<path d="M5 21V4h14v17M3 21h18M14 12h1"/>',
+    "network": '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M11 7 6 17M13 7l5 10M8 19h8"/>',
+    "machines": '<rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/>',
+    "data": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    "people": '<rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/>',
+    "response": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    "around": '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+}
+
+
+def icon(cat: str) -> str:
+    return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONS[cat]}</svg>'
 BIG = {"defence-hub"}
 
 
@@ -199,7 +212,7 @@ def project_card(pr: dict) -> str:
     return (
         f'<article class="pcard term{" big" if big else ""}" data-cat="{pr["cat"]}" id="p-{pid}">'
         f'{tb("~/" + pid, badge)}<div class="body">'
-        f'<h3><a href="#project-{pid}" data-open="{pid}">{esc(pr["name"])}</a></h3>'
+        f'{icon(pr["cat"])}<h3><a href="#project-{pid}" data-open="{pid}">{esc(pr["name"])}</a></h3>'
         f'<p class="tl">{esc(pr["tagline"])}.</p>'
         f'{f"<div class=kpis>{kpis}</div>" if kpis else ""}'
         f'{chips(tags, "Techniques and tools")}{att}'
@@ -227,19 +240,17 @@ def static_html(site: dict) -> str:
     h.append(
         f'<div class="term t-intro">{tb("~/security — bash")}<div class="body">'
         '<p class="prompt" aria-hidden="true"><b>$</b> ./defence-hub --about<span class="cursor"></span></p>'
+        f'<p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
         f'<p class="first">{esc(first)} {esc(last)}</p><h1>Defence-Hub</h1>'
-        f'<p class="role">{esc(p["role"])} · {esc(p["based_in"])}</p>'
-        '<p class="tagline">My own set of cyber defences that work alone and together.</p>'
-        '<p class="summary">31 defensive tools, a drill range and a hub. Each tool watches one layer, and the hub joins their alerts into ranked incidents. Each one comes with its limits written down. It is a student project built with help from an AI assistant, and it is not impenetrable.</p>'
-        f'{chips(p["focus"], "Focus")}'
-        '<div class="actions"><a class="btn pri" href="#flow">See how it works</a>'
-        '<a class="btn sec" href="reports/defence-hub-report.pdf">Read the report</a>'
+        '<p class="tagline">31 cyber defences. One hub.</p>'
+        '<p class="summary">Student project, built with AI help. Not impenetrable.</p>'
+        '<div class="actions"><a class="btn pri" href="#flow">Explore</a>'
+        '<a class="btn sec" href="reports/defence-hub-report.pdf">Report</a>'
         '<a class="btn sec" href="https://github.com/devadd2105-max/Defence-Hub">Code</a></div>'
         '</div></div>')
     h.append(
-        f'<div class="term t-py">{tb("~/security — python3")}<div class="body">'
+        '<details class="term t-py"><summary><b>&gt;_</b> open terminal</summary><div class="body">'
         '<div id="pyout" class="pyout" role="log" aria-live="polite">'
-        '<p class="dim">Python 3.12 · this site, as a prompt</p>'
         '<div class="boot" aria-label="Start-up log">'
         + "".join(f'<p style="--i:{i}"><span class="bt {c}">{t}</span> {esc(x)}</p>' for i, (c, t, x) in enumerate(boot))
         + '</div>'
@@ -247,45 +258,40 @@ def static_html(site: dict) -> str:
         '<form id="pyform" class="pyline" autocomplete="off"><label for="pyin">&gt;&gt;&gt;</label>'
         '<input id="pyin" name="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" '
         'aria-label="Python prompt" placeholder="help()" disabled></form>'
-        '</div></div>')
+        '</div></details>')
     ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
-    stats = [
-        ("33", "parts of Defence-Hub", "31 tools, a drill range, a hub"),
-        (str(len(techniques)), "ATT&CK techniques mapped", "across the projects"),
-    ]
+    stats = [("33", "parts"), (str(len(techniques)), "ATT&CK techniques")]
     if ctf:
-        stats.append(("2nd Runner-Up", "Sentinel Cyber Sports Day CTF", "team, 2026"))
-    stats.append(("100%", "Sentinel Programme coursework", "Python 1 and 2, networks"))
+        stats.append(("2nd Runner-Up", "Sentinel CTF, team"))
+    stats.append(("100%", "Sentinel coursework"))
     h.append('<ul class="stats" aria-label="At a glance">' + "".join(
-        f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div><div class="n">{esc(n)}</div></li>'
-        for v, l, n in stats) + "</ul>")
+        f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     h.append("</section>")
 
     # ---- how the set fits together
     names = {x["id"]: x["name"] for x in projects}
     h.append('<section id="flow" aria-labelledby="h-flow">'
-             '<h2 id="h-flow">defence-hub --map <span class="c"># how one attack meets the whole set</span></h2>'
+             '<h2 id="h-flow">Defence map</h2>'
              f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
     for key, label in CATS[:-1]:
-        h.append(f'<div class="layer"><h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
+        h.append(f'<div class="layer">{icon(key)}<h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
             f'<li><a href="#project-{x["id"]}" data-open="{x["id"]}">{esc(x["name"])}</a></li>'
             for x in projects if x["cat"] == key and x["id"] != "defence-hub") + "</ul></div>")
-    h.append('</div><div class="core"><p><b>one shared alert format</b> · the tools report what they see</p>'
-             '<p class="hubline"><a href="#project-defence-hub" data-open="defence-hub">Defence-Hub</a></p>'
-             '<p>joins related alerts into incidents, ranks them and places them on an ATT&amp;CK timeline</p></div></div></div></section>')
+    h.append('</div><div class="core"><p class="hubline"><a href="#project-defence-hub" data-open="defence-hub">Defence-Hub</a></p>'
+             '<p>Joins alerts into ranked incidents</p></div></div></div></section>')
 
     # ---- the full report
     h.append('<section class="bento" id="report" aria-labelledby="h-report">'
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
-             '<div><h2 id="h-report">report <span class="c"># the full write-up</span></h2>'
-             '<p>How the 33 parts of Defence-Hub work, one by one and together, with test results, their limits and how they relate to Singapore data incidents. Built with help from an AI assistant.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Read the report (PDF)</a></div></div></div></div></section>')
+             '<div><h2 id="h-report">The report</h2>'
+             '<p>All 33 parts, how they were tested and where they fail. Built with AI help.</p>'
+             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div></section>')
 
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
     h.append('<section id="projects" aria-labelledby="h-projects">'
-             f'<h2 id="h-projects">projects <span class="c"># the hub\'s tools by layer, then the work around it</span></h2>'
+             f'<h2 id="h-projects">Tools</h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
              f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects)}</b></button>'
              + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS)
@@ -300,7 +306,7 @@ def static_html(site: dict) -> str:
         for t in x.get("attack", []):
             by_tech.setdefault(t, []).append(x["name"])
     h.append('<section id="attack" aria-labelledby="h-attack">'
-             f'<h2 id="h-attack">attack --coverage <span class="c"># {len(techniques)} techniques my tools detect, by tactic</span></h2>'
+             f'<h2 id="h-attack">ATT&amp;CK coverage</h2>'
              f'<div class="term t-map">{tb("~/security/attack-map", '<em class="legend"><i class="l1"></i>1 tool <i class="l2"></i>2 <i class="l3"></i>3</em>')}'
              '<div class="body"><div class="matrix">')
     for tac in tactics:
@@ -311,14 +317,14 @@ def static_html(site: dict) -> str:
             h.append(f'<li class="tt n{min(len(tools), 3)}"><a href="{esc(url)}" title="{esc(name)}: {esc(", ".join(tools))}">'
                      f'<code>{esc(tid)}</code><span>{esc(name)}</span><small>{esc(", ".join(tools))}</small></a></li>')
         h.append("</ul></div>")
-    h.append('</div><p class="dim mapnote"># each technique is shown under one tactic; some belong to several. '
-             'Tiles link to MITRE ATT&amp;CK.</p></div></div></section>')
+    h.append('</div><p class="dim mapnote">Tiles link to MITRE ATT&amp;CK. '
+             'Some techniques fit more than one tactic.</p></div></div></section>')
 
     # ---- write-ups and reflections (the write-ups box appears once one is published)
     if site["writeups"]:
         h.append('<section class="bento two" id="writeups" aria-label="CTF write-ups and reflections">')
         h.append(f'<div class="term t-wu">{tb("~/writeups — bash")}<div class="body">'
-                 '<h2>write-ups <span class="c"># CTF solves, in my own words</span></h2>'
+                 '<h2>write-ups</h2>'
                  '<p class="prompt"><b>$</b> ls writeups/</p><ul class="posts">' + "".join(
             f'<li><a href="#read-{w["slug"]}" data-read="{w["slug"]}">{esc(w.get("title", w["slug"]))}</a>'
             f'<span>{esc(" · ".join(x for x in (w.get("event"), w.get("category"), w.get("difficulty")) if x))}</span></li>'
@@ -326,7 +332,7 @@ def static_html(site: dict) -> str:
     else:
         h.append('<section class="bento" aria-label="Reflections">')
     h.append(f'<div class="term t-rf" id="reflections">{tb("~/reflections — bash")}<div class="body">'
-             '<h2>reflections <span class="c"># what I learned</span></h2>')
+             '<h2>Reflections</h2>')
     h.append('<ul class="posts">' + "".join(
         f'<li><a href="#reflection-{r["slug"]}" data-reflect="{r["slug"]}">{esc(r.get("title", r["slug"]))}</a>'
         f'<span>{esc(r.get("about", r.get("date", "")))}</span><em>{esc(r.get("summary", ""))}</em></li>'
@@ -335,21 +341,21 @@ def static_html(site: dict) -> str:
 
     # ---- achievements
     h.append('<section id="achievements" aria-labelledby="h-ach">'
-             '<h2 id="h-ach">git log --achievements <span class="c"># competitions, programmes, leadership</span></h2>'
+             '<h2 id="h-ach">Achievements</h2>'
              f'<div class="term t-log">{tb("~/achievements — git log")}<div class="body"><ol class="tl-log">')
     for a in p["achievements"]:
         top = " top" if "Runner-Up" in a["title"] else ""
         h.append(f'<li class="k-{esc(a["kind"])}{top}"><div class="meta"><span class="when">{esc(a["when"])}</span>'
-                 f'<span class="kind">{esc(a["kind"])}</span></div>'
-                 f'<div class="msg"><b>{esc(a["title"])}</b><p>{esc(a["detail"])}</p></div></li>')
+                 '</div>'
+                 f'<details class="msg"><summary><b>{esc(a["title"])}</b></summary><p>{esc(a["detail"])}</p></details></li>')
     h.append("</ol></div></div></section>")
 
     # ---- certifications
     h.append('<section class="bento two" id="certs" aria-label="Certifications">')
-    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>certs <span class="c"># earned</span></h2><ul class="checks">'
+    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>certs</h2><ul class="checks">'
              + "".join(f'<li><span class="box on" aria-hidden="true">[x]</span><span><strong>{esc(c["title"])}</strong><br><small>{esc(c["by"])}, {esc(c["when"])}</small></span></li>'
                        for c in p["certs"]["earned"]) + "</ul></div></div>")
-    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>next <span class="c"># planned, not yet earned</span></h2><ul class="checks">'
+    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>next</h2><ul class="checks">'
              + "".join(f'<li><span class="box" aria-hidden="true">[ ]</span><span>{esc(c)}</span></li>' for c in p["certs"]["planned"])
              + "</ul></div></div></section>")
 
@@ -358,8 +364,7 @@ def static_html(site: dict) -> str:
     h.append('<section class="bento three" id="about" aria-label="About">')
     h.append(f'<div class="term">{tb("~/about.txt")}<div class="body"><h2>about</h2>'
              f'<p><strong>Balamurugan {esc(p["goes_by"])}</strong>, {esc(p["role"])}, {esc(p["based_in"])}.</p>'
-             f'<p>{esc(p["goal"])}</p>'
-             + "".join(f"<p class=\"dim\">{esc(x)}</p>" for x in p["programmes"]) + "</div></div>")
+             f'<p>{esc(p["goal"])}</p></div></div>')
     h.append(f'<div class="term">{tb("~/skills")}<div class="body"><h2>skills</h2>'
              + "".join(f'<h3>{esc(k)}</h3>{chips(v, k)}' for k, v in sk.items()) + "</div></div>")
     h.append(f'<div class="term">{tb("~/contact")}<div class="body"><h2>contact</h2><ul class="log">'
