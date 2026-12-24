@@ -301,7 +301,7 @@ def sentinel_html(has_ctf: bool) -> str:
         '<p class="lede">Where I build my programming and networking foundation, as a learner and a youth volunteer.</p>'
         '<div class="feature"><img src="assets/photos/sentinel-dis-feature.webp" alt="Helping three lower secondary participants at their laptops at a Sentinel event; their faces are blurred" width="983" height="862" loading="lazy">'
         '<div><span class="flag">Featured by the DIS</span><h3>In the first photo of the DIS\u2019s Instagram post</h3>'
-        '<p>On 27 Nov 2026 I volunteered at both Sentinel lower secondary events at the School of Science and Technology: the Year 1 Cyber Sports Day in the morning and the Year 2 Sentinel Challenge in the afternoon.</p>'
+        '<p>On 27 Nov 2026 I was a volunteer facilitator at both Sentinel lower secondary events at the School of Science and Technology: the Year 1 Cyber Sports Day in the morning and the Year 2 Sentinel Challenge in the afternoon.</p>'
         '<p>The Digital and Intelligence Service posted about it on 30 Nov, and I am in the first photo.</p>'
         '<a class="btn pri" href="https://www.instagram.com/thesingaporedis/p/DgWe0xema4w/" rel="noopener" target="_blank">See the post on Instagram</a>'
         '<small>Participants\u2019 faces are blurred here.</small></div></div>'
@@ -310,7 +310,8 @@ def sentinel_html(has_ctf: bool) -> str:
         + fig("emcee-stage-2", "Two emcees on stage at the Cyber Sports Day", "On stage")
         + fig("emcee-stage-3", "Emceeing in front of the event schedule on the big screen", "Walking through the programme")
         + fig("ctf-team", "Three teammates at the capture-the-flag with laptops open", "At the CTF with teammates")
-        + '</div><h2 class="give">Sentinel@BrainHack, 11 Jun 2026</h2><div class="shots two">'
+        + '</div><h2 class="give">Facilitating the lower secondary events</h2><div class="shots four"><figure><img src="assets/photos/facilitators-1.webp" alt="Group of Sentinel youth volunteers cheering in front of the Sentinel backdrop" width="1400" height="763" loading="lazy"><figcaption>With the other facilitators</figcaption></figure><figure><img src="assets/photos/facilitators-2.webp" alt="Sentinel youth volunteers seated and standing on the stage with fists raised" width="1400" height="959" loading="lazy"><figcaption>The facilitator team</figcaption></figure><figure><img src="assets/photos/facilitate-desk.webp" alt="My desk in the hall with participants at work; their faces are blurred" width="1400" height="647" loading="lazy"><figcaption>My station in the hall</figcaption></figure><figure><img src="assets/photos/facilitate-hall.webp" alt="A Sentinel 2026 pass held up over a hall full of participants at laptops" width="1600" height="739" loading="lazy"><figcaption>The hall from where I stood</figcaption></figure></div><h2 class="give">Year 5 Workshop 2: Network Forensics</h2><p class="workshop">At the December holiday workshop, my team came first in the Kahoot quiz.</p><div class="shots one"><figure><img src="assets/photos/kahoot-first.webp" alt="My team holding the 1st Place envelope after the Kahoot quiz" width="1100" height="825" loading="lazy"><figcaption>My team, first place in the Kahoot quiz</figcaption></figure></div>'
+        '<h2 class="give">Sentinel@BrainHack, 11 Jun 2026</h2><div class="shots two">'
         + fig("brainhack-team", "Four students with laptops at Sentinel@BrainHack", "At our table")
         + fig("brainhack-group", "Group photo of everyone at Sentinel@BrainHack", "Everyone at Sentinel@BrainHack")
         + '</div><h2 class="give">What I have contributed to cybersecurity</h2>'

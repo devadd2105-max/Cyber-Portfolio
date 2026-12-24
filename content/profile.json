@@ -102,8 +102,8 @@
     {
       "date": "2026-11-27",
       "when": "27 Nov 2026",
-      "title": "Volunteer, Sentinel lower secondary events (featured by the DIS)",
-      "detail": "Volunteered at both the Year 1 Cyber Sports Day and the Year 2 Sentinel Challenge. I am in the first photo of the DIS's Instagram post about it.",
+      "title": "Volunteer facilitator, Sentinel lower secondary events (featured by the DIS)",
+      "detail": "Facilitated at both the Year 1 Cyber Sports Day and the Year 2 Sentinel Challenge. I am in the first photo of the DIS's Instagram post about it.",
       "kind": "service"
     },
     {
@@ -111,6 +111,13 @@
       "when": "11 Jun 2026",
       "title": "Sentinel@BrainHack",
       "detail": "Took part in Sentinel@BrainHack.",
+      "kind": "competition"
+    },
+    {
+      "date": "2026-12-01",
+      "when": "Dec 2026",
+      "title": "1st place, Kahoot quiz (team), Network Forensics workshop",
+      "detail": "Year 5 (JC) Workshop 2: Network Forensics, December holidays.",
       "kind": "competition"
     }
   ],
