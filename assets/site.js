@@ -47,6 +47,38 @@
     pick(Math.max(0, names.indexOf("Initial Access")));
   }
 
+  // ----------------------------------------------- radar of the six layers
+  const hero = $(".hero"), layers = $$(".flow .layer");
+  if (hero && layers.length) {
+    const cats = ["front", "network", "machines", "data", "people", "response"];
+    const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [(Math.cos(a) * r).toFixed(1), (Math.sin(a) * r).toFixed(1)]; };
+    const hex = (r) => [0, 60, 120, 180, 240, 300].map((d) => at(d, r).join(",")).join(" ");
+    let svg = [80, 130, 180, 230].map((r) => `<circle class="ring" r="${r}"/>`).join("");
+    svg += [0, 60, 120, 180, 240, 300].map((d) => `<line class="spoke" x2="${at(d, 230)[0]}" y2="${at(d, 230)[1]}"/>`).join("");
+    svg += `<g class="sweep">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path fill="#3dffa8" opacity="${(0.13 - i * 0.015).toFixed(3)}" d="M0 0L${at(-i * 6 - 6, 230)}A230 230 0 0 1 ${at(-i * 6, 230)}Z"/>`).join("")}<line stroke="#3dffa8" y2="-230"/></g>`;
+    layers.forEach((layer, i) => {
+      const name = $("h3", layer).textContent;
+      const [x, y] = at(i * 60 + 30, 256);
+      const anchor = i < 3 ? "start" : "end";
+      svg += `<a class="sec" href="#projects" data-sector="${cats[i]}"><text x="${x}" y="${y}" text-anchor="${anchor}">${esc(name)}</text></a>`;
+      const tools = $$("a", layer);
+      tools.forEach((t, n) => {
+        const [px, py] = at(i * 60 + 7 + (n + 0.5) * 46 / tools.length, [196, 122, 158][n % 3]);
+        svg += `<a class="blip" href="${esc(t.getAttribute("href"))}" data-name="${esc(t.textContent)}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})"><circle class="hit" r="13"/><rect x="-5" y="-5" width="10" height="10"/></g></a>`;
+      });
+    });
+    svg += `<a class="hub" href="#project-defence-hub" data-name="Defence-Hub, the hub that joins the alerts"><path d="M${hex(66).split(" ").join("L")}Z"/><text text-anchor="middle" y="6">Defence-Hub</text></a>`;
+    const box = document.createElement("div");
+    box.className = "radar";
+    const rest = "Each point is a tool. Pick one, or pick a layer.";
+    box.innerHTML = `<svg viewBox="-420 -285 840 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout">${rest}</p>`;
+    $(".t-intro", hero).after(box);
+    const out = $(".readout", box);
+    const tell = (e) => { const a = e.target.closest("[data-name]"); out.textContent = a ? a.dataset.name : rest; };
+    for (const ev of ["pointerover", "focusin"]) box.addEventListener(ev, tell);
+    box.addEventListener("click", (e) => { const s = e.target.closest("[data-sector]"); if (s) filter(s.dataset.sector); });
+  }
+
   // ------------------------------------------------------- detail window
   const sheet = $("#sheet");
   const body = $("#sheet-body");
@@ -138,7 +170,8 @@
   addEventListener("hashchange", viewFromHash);
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a && navLinks.has(a.hash.slice(1)) && a.hash === location.hash) show(a.hash.slice(1));
+    const href = a && a.getAttribute("href"); // radar links are SVG and have no .hash
+    if (href && navLinks.has(href.slice(1)) && href === location.hash) show(href.slice(1));
   });
   show(navLinks.has(location.hash.slice(1)) ? location.hash.slice(1)
     : /^#project-/.test(location.hash) ? "projects"
