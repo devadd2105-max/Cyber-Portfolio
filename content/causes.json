@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Stolen or weak password",
+  "level": 0,
+  "tools": [
+   "login-shield",
+   "access-audit",
+   "leak-watch",
+   "log-lens"
+  ],
+  "can": "Block repeated guessing, flag odd sign-ins, find breached or reused passwords.",
+  "cannot": "A correct password used once from a normal-looking place can pass."
+ },
+ {
+  "name": "Web or software flaw",
+  "level": 0,
+  "tools": [
+   "front-gate",
+   "dep-audit",
+   "web-guard",
+   "data-guard",
+   "log-lens"
+  ],
+  "can": "Refuse known attack patterns, flag flawed packages, limit records leaving.",
+  "cannot": "Flaws in custom logic and unknown attacks can pass."
+ },
+ {
+  "name": "Phishing and email fraud",
+  "level": 0,
+  "tools": [
+   "mail-trace",
+   "scam-check",
+   "access-audit"
+  ],
+  "can": "Explain warning signs in a saved email or pasted message.",
+  "cannot": "Nothing stops the message arriving or the person replying."
+ },
+ {
+  "name": "Ransomware",
+  "level": 1,
+  "tools": [
+   "file-sentry",
+   "proc-sentry",
+   "host-watch",
+   "harden-check",
+   "backup-check",
+   "reflex"
+  ],
+  "can": "Notice early signs and encryption, and check that a backup restores.",
+  "cannot": "They do not undo encryption or recover taken data."
+ },
+ {
+  "name": "Supplier or vendor",
+  "level": 1,
+  "tools": [
+   "vendor-watch",
+   "data-sweep"
+  ],
+  "can": "Track what each supplier holds and cut data you do not need.",
+  "cannot": "Nothing here can see inside a supplier."
+ },
+ {
+  "name": "Cloud or storage",
+  "level": 1,
+  "tools": [
+   "cloud-lint",
+   "data-sweep"
+  ],
+  "can": "Find risky settings in exported AWS files.",
+  "cannot": "No live monitoring and no other cloud providers. Some of these records do not say which provider was used or whether a setting was wrong."
+ },
+ {
+  "name": "Human error or insider",
+  "level": 1,
+  "tools": [
+   "data-sweep",
+   "access-audit",
+   "vendor-watch"
+  ],
+  "can": "Find stray personal data and accounts left open.",
+  "cannot": "A wrong recipient or misuse of allowed access is not seen."
+ },
+ {
+  "name": "State-linked intrusion",
+  "level": 1,
+  "tools": [
+   "hop-watch",
+   "packet-trail",
+   "wire-watch",
+   "domain-sift",
+   "host-watch"
+  ],
+  "can": "Show unusual movement and traffic in saved logs.",
+  "cannot": "A careful attacker can stay under every threshold."
+ },
+ {
+  "name": "Request flood (DDoS)",
+  "level": 1,
+  "tools": [
+   "flood-watch"
+  ],
+  "can": "Report the flood from the web log.",
+  "cannot": "It cannot absorb or block the traffic."
+ },
+ {
+  "name": "Method not public",
+  "level": 2,
+  "tools": [],
+  "can": "Nothing can be claimed, because how it happened is not recorded.",
+  "cannot": "Do not suggest a tool would have helped."
+ }
+]
