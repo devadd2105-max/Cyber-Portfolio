@@ -49,7 +49,7 @@
   box.className = "radar";
   box.innerHTML = `<div class="modes" role="group" aria-label="What the radar shows">${MODES.map(([k, n]) => `<button type="button" data-mode="${k}">${n}</button>`).join("")}</div>
     <div class="controls"></div>
-    <div class="scope"><svg viewBox="-390 -285 780 570" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout" aria-live="polite"></p></div>
+    <div class="scope"><svg viewBox="${matchMedia("(max-width: 600px)").matches ? "-485 -285 970 570" : "-390 -285 780 570"}" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout" aria-live="polite"></p></div>
     <div class="console" aria-live="polite"></div>`;
   mount.after(box);
   const controls = $(".controls", box), out = $(".console", box), traces = $(".traces", box), readout = $(".readout", box);
