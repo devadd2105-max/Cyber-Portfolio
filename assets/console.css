@@ -442,3 +442,26 @@ h2{font-weight:800;letter-spacing:-.01em;text-transform:none}
 .shots.one{grid-template-columns:minmax(0,520px)}
 @media (max-width:900px){.did{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}.shots.one{grid-template-columns:1fr}}
 .tools-row{scroll-margin-top:100px}
+
+/* ---- tidy-up: no window bars, one corner style, readable popup */
+main .term>.tb{display:none}
+main .t-map>.tb{display:flex;justify-content:flex-end;background:none;border:0;padding:12px 16px 0}
+main .t-map>.tb>:not(em){display:none}
+.term{overflow:hidden}
+.filters button,.chips li,.tt a,.layer li a,.sv,.tools-row input,.tools-row select,.mainbtn,.console,.tag{border-radius:999px}
+.tt a,.console{border-radius:12px}
+.chips li,.layer li a{border-radius:8px}
+.filters button{padding-inline:14px}
+.sheet{border-radius:18px}
+.sheet .summary{font:400 .95rem/1.65 var(--sans);color:var(--mu);max-width:70ch}
+.sheet .prompt{color:var(--dim)}
+.sheet .tagline{font-size:1.15rem;line-height:1.45}
+.sheet h4{font-family:var(--head)}
+.shots.one{grid-template-columns:minmax(0,640px);justify-content:center}
+.shots.one figcaption{text-align:center}
+@media (max-width:900px){
+  .shots.one{grid-template-columns:1fr}
+  #inc-table tr:not([data-status="Confirmed"]) td:nth-child(2)::after{content:"Not confirmed";display:inline-block;font:600 .7rem var(--mono);color:var(--amber);margin-top:3px}
+  .sheet .tagline{font-size:1rem}
+}
+main .t-map>.tb::before,main .t-map>.tb::after{display:none}.sheet h4::first-letter{text-transform:uppercase}

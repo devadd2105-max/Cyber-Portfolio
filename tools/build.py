@@ -161,7 +161,7 @@ def load_posts(folder: str, include_drafts: bool) -> list[dict]:
 # and search engines see everything. assets/site.js only adds the filters,
 # the detail windows and the small Python prompt.
 
-CATS = [("front", "front door"), ("network", "network"), ("machines", "machines & accounts"), ("data", "data & suppliers"), ("people", "email & devices"), ("response", "response & hub"), ("around", "around the hub")]
+CATS = [("front", "Front door"), ("network", "Network"), ("machines", "Machines & accounts"), ("data", "Data & suppliers"), ("people", "Email & devices"), ("response", "Response & hub"), ("around", "Around the hub")]
 ASKS = {"front": "Who gets in", "network": "What moves", "machines": "What is taken over", "data": "What leaks", "people": "Who is targeted", "response": "What happens next"}
 ICONS = {
     "front": '<path d="M5 21V4h14v17M3 21h18M14 12h1"/>',
@@ -243,7 +243,7 @@ def incidents_html(inc: list) -> str:
     notes = [
         (f"{unknown} of {n}", "never said how it happened. For a third of cases there is nothing to learn from yet."),
         (f"{ransom} of {n - unknown}", "incidents with a known cause were ransomware, the biggest single cause. Tested backups matter."),
-        (f"{supplier} rows", "came through a supplier. Your security is partly someone else's."),
+        (f"{supplier} of {n}", "came through a supplier. Your security is partly someone else's."),
         ("S$315,000", "fine for Marina Bay Sands, the largest in the sheet. Rajah &amp; Tann was fined S$247,000, and its alerts were not acted on."),
     ]
     options = lambda label, key, values: (f'<select data-f="{key}" aria-label="{label}"><option value="">{label}</option>'
@@ -398,7 +398,7 @@ def static_html(site: dict) -> str:
     h.append('<section id="projects" aria-labelledby="h-projects">'
              f'<h2 id="h-projects">Tools</h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
-             f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects) - len(others)}</b></button>'
+             f'<button type="button" data-cat="all" aria-pressed="true">All <b>{len(projects) - len(others)}</b></button>'
              + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS if c != "around")
              + '</div><div class="pgrid">')
     order = sorted((x for x in projects if x["cat"] != "around"), key=lambda x: [c for c, _ in CATS].index(x["cat"]))
@@ -463,22 +463,22 @@ def static_html(site: dict) -> str:
 
     # ---- certifications
     h.append('<section class="bento two" id="certs" aria-label="Certifications">')
-    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>certs</h2><ul class="checks">'
+    h.append(f'<div class="term">{tb("~/certs/earned")}<div class="body"><h2>Certifications</h2><ul class="checks">'
              + "".join(f'<li><span class="box on" aria-hidden="true">[x]</span><span><strong>{esc(c["title"])}</strong><br><small>{esc(c["by"])}, {esc(c["when"])}</small></span></li>'
                        for c in p["certs"]["earned"]) + "</ul></div></div>")
-    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>next</h2><ul class="checks">'
+    h.append(f'<div class="term">{tb("~/certs/planned")}<div class="body"><h2>Planned next</h2><ul class="checks">'
              + "".join(f'<li><span class="box" aria-hidden="true">[ ]</span><span>{esc(c)}</span></li>' for c in p["certs"]["planned"])
              + "</ul></div></div></section>")
 
     # ---- about
     sk = p["skills"]
     h.append('<section class="bento three" id="about" aria-label="About">')
-    h.append(f'<div class="term">{tb("~/about.txt")}<div class="body"><h2>about</h2>'
+    h.append(f'<div class="term">{tb("~/about.txt")}<div class="body"><h2>About me</h2>'
              f'<p><strong>Balamurugan {esc(p["goes_by"])}</strong>, {esc(p["role"])}, {esc(p["based_in"])}.</p>'
              f'<p>{esc(p["goal"])}</p></div></div>')
-    h.append(f'<div class="term">{tb("~/skills")}<div class="body"><h2>skills</h2>'
-             + "".join(f'<h3>{esc(k)}</h3>{chips(v, k)}' for k, v in sk.items()) + "</div></div>")
-    h.append(f'<div class="term">{tb("~/contact")}<div class="body"><h2>contact</h2><ul class="log">'
+    h.append(f'<div class="term">{tb("~/skills")}<div class="body"><h2>Skills</h2>'
+             + "".join(f'<h3>{esc(k[0].upper() + k[1:])}</h3>{chips(v, k)}' for k, v in sk.items()) + "</div></div>")
+    h.append(f'<div class="term">{tb("~/contact")}<div class="body"><h2>Contact</h2><ul class="log">'
              + "".join(f'<li><span class="tag info">LINK</span><a href="{esc(l["url"])}">{esc(l["label"])}</a></li>' for l in p["links"])
              + "</ul></div></div></section>")
     return "\n".join(h)
