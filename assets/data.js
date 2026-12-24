@@ -1439,5 +1439,1181 @@ window.SITE = {
     ]
    }
   ]
- }
+ },
+ "causes": [
+  {
+   "name": "Stolen or weak password",
+   "level": 0,
+   "tools": [
+    "login-shield",
+    "access-audit",
+    "leak-watch",
+    "log-lens"
+   ],
+   "can": "Block repeated guessing, flag odd sign-ins, find breached or reused passwords.",
+   "cannot": "A correct password used once from a normal-looking place can pass."
+  },
+  {
+   "name": "Web or software flaw",
+   "level": 0,
+   "tools": [
+    "front-gate",
+    "dep-audit",
+    "web-guard",
+    "data-guard",
+    "log-lens"
+   ],
+   "can": "Refuse known attack patterns, flag flawed packages, limit records leaving.",
+   "cannot": "Flaws in custom logic and unknown attacks can pass."
+  },
+  {
+   "name": "Phishing and email fraud",
+   "level": 0,
+   "tools": [
+    "mail-trace",
+    "scam-check",
+    "access-audit"
+   ],
+   "can": "Explain warning signs in a saved email or pasted message.",
+   "cannot": "Nothing stops the message arriving or the person replying."
+  },
+  {
+   "name": "Ransomware",
+   "level": 1,
+   "tools": [
+    "file-sentry",
+    "proc-sentry",
+    "host-watch",
+    "harden-check",
+    "backup-check",
+    "reflex"
+   ],
+   "can": "Notice early signs and encryption, and check that a backup restores.",
+   "cannot": "They do not undo encryption or recover taken data."
+  },
+  {
+   "name": "Supplier or vendor",
+   "level": 1,
+   "tools": [
+    "vendor-watch",
+    "data-sweep"
+   ],
+   "can": "Track what each supplier holds and cut data you do not need.",
+   "cannot": "Nothing here can see inside a supplier."
+  },
+  {
+   "name": "Cloud or storage",
+   "level": 1,
+   "tools": [
+    "cloud-lint",
+    "data-sweep"
+   ],
+   "can": "Find risky settings in exported AWS files.",
+   "cannot": "No live monitoring and no other cloud providers. Some of these records do not say which provider was used or whether a setting was wrong."
+  },
+  {
+   "name": "Human error or insider",
+   "level": 1,
+   "tools": [
+    "data-sweep",
+    "access-audit",
+    "vendor-watch"
+   ],
+   "can": "Find stray personal data and accounts left open.",
+   "cannot": "A wrong recipient or misuse of allowed access is not seen."
+  },
+  {
+   "name": "State-linked intrusion",
+   "level": 1,
+   "tools": [
+    "hop-watch",
+    "packet-trail",
+    "wire-watch",
+    "domain-sift",
+    "host-watch"
+   ],
+   "can": "Show unusual movement and traffic in saved logs.",
+   "cannot": "A careful attacker can stay under every threshold."
+  },
+  {
+   "name": "Request flood (DDoS)",
+   "level": 1,
+   "tools": [
+    "flood-watch"
+   ],
+   "can": "Report the flood from the web log.",
+   "cannot": "It cannot absorb or block the traffic."
+  },
+  {
+   "name": "Method not public",
+   "level": 2,
+   "tools": [],
+   "can": "Nothing can be claimed, because how it happened is not recorded.",
+   "cannot": "Do not suggest a tool would have helped."
+  }
+ ],
+ "cases": [
+  {
+   "d": "2026-12-20",
+   "o": "IKEA Singapore (via Yotpo)",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Review provider breached",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-19",
+   "o": "Angra Wine & Spirit",
+   "k": "Phishing and email fraud",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Listed by tracker",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-12-18",
+   "o": "Beyond The Vines (via Yotpo)",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Loyalty provider incident",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-18",
+   "o": "Rolex",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Listed by tracker",
+   "u": "https://ransomnews.com/rolex-customer-data-breach-2026/"
+  },
+  {
+   "d": "2026-12-17",
+   "o": "Asia Pacific Breweries (Drinkies.sg)",
+   "k": "Cloud or storage",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Cloud storage environment breached",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-16",
+   "o": "Harvey Norman (online store)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Listed by tracker",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-12-16",
+   "o": "MoneyMax",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Listed by tracker",
+   "u": "https://recordowl.com/news/aspial-lifestyle-moneymax-cyber-intrusions-dec-2026"
+  },
+  {
+   "d": "2026-12-15",
+   "o": "Koufu (EAT app)",
+   "k": "Supplier or vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Archived backup at a former IT vendor",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-15",
+   "o": "Seedly",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Some users affected",
+   "u": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident"
+  },
+  {
+   "d": "2026-12-14",
+   "o": "MyRepublic",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Customer support systems attacked",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-12",
+   "o": "Parking.sg",
+   "k": "Web or software flaw",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Flaw in government parking service",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-12-12",
+   "o": "Aspial Lifestyle",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "App user information extracted",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-11",
+   "o": "Swee Lee",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Data downloaded from a service provider",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-11",
+   "o": "Robinsons (via Yotpo)",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Loyalty provider incident",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-10",
+   "o": "Chan Brothers",
+   "k": "Supplier or vendor",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Booking server run by a third party",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-06",
+   "o": "Changi Airport Group",
+   "k": "Cloud or storage",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Cloud environment for support systems accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-05",
+   "o": "Sgcarmart / MyCarForum",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Part of systems accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-05",
+   "o": "Standard Chartered (unconfirmed)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Claimed",
+   "w": "Tracker marks it not confirmed",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-12-04",
+   "o": "The Assembly Place (student hostel)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Campus website database accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-04",
+   "o": "iChange",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Database environments accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-12-03",
+   "o": "Ng Teng Fong General Hospital",
+   "k": "Human error or insider",
+   "s": "Medium",
+   "st": "Reported",
+   "w": "Listed by tracker as insider incident",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-11-30",
+   "o": "UOB Kay Hian",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Account opening and e-statement systems",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-27",
+   "o": "Atlas Kitchen",
+   "k": "Stolen or weak password",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Restaurant system accessed 27-28 Nov",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-26",
+   "o": "Azalea Investment Management",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Some systems accessed; MAS raised sector alert afterwards",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-25",
+   "o": "Zero1",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Method not stated",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-24",
+   "o": "James Cook University Singapore",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Automated database queries across systems",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-12",
+   "o": "Agency for Integrated Care",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Advance Care Planning IT system",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-11",
+   "o": "Minmed Group",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Limited to one standalone teleconsultation system",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-11",
+   "o": "Dementia Singapore (CARA app)",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Unauthorised notifications sent to members",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-10",
+   "o": "SPH Media",
+   "k": "Web or software flaw",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Five systems hit via software bugs and configuration",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-10",
+   "o": "SATS (Tappee school meal app)",
+   "k": "Supplier or vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Flaw in Tappee platform exploited",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-09",
+   "o": "Fullerton Health",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Migrant Worker Primary Care Plan server accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-08",
+   "o": "Our Second Nature",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Method not disclosed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-06",
+   "o": "M1",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Breach on 30 Oct; method not disclosed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-06",
+   "o": "Doctor Anywhere",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Unknown third party",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-03",
+   "o": "Singapore Airlines (via Amadeus)",
+   "k": "Supplier or vendor",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Reservation supplier accessed",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-11-03",
+   "o": "MoneySmart",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Customer data copied from internal systems",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-10-24",
+   "o": "Alliance Medinet",
+   "k": "Method not public",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Membership database accessed; customers of six insurers",
+   "u": "https://reinasia.com/customers-of-at-least-six-singapore-insurers-caught-in-alliance-medinet-data-breach/"
+  },
+  {
+   "d": "2026-10-19",
+   "o": "YMCA (Youth For Causes portal)",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Portal and linked database breached",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-09-24",
+   "o": "Simba",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Method not disclosed",
+   "u": "https://www.malaymail.com/news/singapore/2026/09/28/data-breach-affects-23549-customers-of-singapore-telco-simba-personal-data-protection-commission-investigating/236820"
+  },
+  {
+   "d": "2026-09-24",
+   "o": "Charles & Keith",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Claimed",
+   "w": "Breach listed",
+   "u": "https://www.dexpose.io/thegentlemen-ransomware-attack-on-charles-keith-pte-ltd/"
+  },
+  {
+   "d": "2026-09-21",
+   "o": "Bee Cheng Hiang",
+   "k": "Human error or insider",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Marketing email showed recipients; came from AI-written code",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-09-18",
+   "o": "Boustead Singapore (overseas unit)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Method not disclosed",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-08-30",
+   "o": "Avelogic",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Clients include 48 mosques and 4 madrasahs",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-08-25",
+   "o": "National Youth Council",
+   "k": "Human error or insider",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Email with participant details sent to the wrong recipients",
+   "u": "https://www.mccy.gov.sg/about-us/news-and-resources/follow-up-on-data-incident-involving-sg-youth-forum-participants/"
+  },
+  {
+   "d": "2026-07-30",
+   "o": "Love, Bonito",
+   "k": "Web or software flaw",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Flaw in website or app",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-07-03",
+   "o": "Singapore Land Authority (via IBM)",
+   "k": "Supplier or vendor",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Test environment held real, unanonymised data",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2026-06-10",
+   "o": "Global Schools Group",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Attacker named by one tracker",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-06-05",
+   "o": "Olam Group",
+   "k": "Stolen or weak password",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Stolen or weak password (date is PDPC publication)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-06-01",
+   "o": "PCF Sparkletots (via LittleLives)",
+   "k": "Supplier or vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Compromised user account; method not disclosed",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-05-17",
+   "o": "Kintetsu World Express Singapore",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Method not disclosed",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-05-08",
+   "o": "Universities including NUS (via Canvas)",
+   "k": "Supplier or vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Learning platform breach",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-05-08",
+   "o": "ISCA",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Breach at a vendor",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-05-07",
+   "o": "MCST 4869",
+   "k": "Human error or insider",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Weak security by managing agent",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-04-27",
+   "o": "Shanghai Tunnel Engineering (Singapore)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Breach listed",
+   "u": "https://theonlinecitizen.com/2026/04/27/cybersecurity-incident-at-mrt-contractor-prompts-probe-systems-access-suspended"
+  },
+  {
+   "d": "2026-04-16",
+   "o": "BELFOR Asia",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Attack attributed to INC Ransom",
+   "u": "https://www.belfor.com/tw/en/?p=2545"
+  },
+  {
+   "d": "2026-04-09",
+   "o": "Asia Properties",
+   "k": "Human error or insider",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Privacy lapse (date is PDPC publication)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-03-30",
+   "o": "GMP Recruitment",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-03-20",
+   "o": "Trio-Tech International",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-03-04",
+   "o": "LHT Holdings",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-02-26",
+   "o": "Lian Beng",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Date is PDPC publication; incident earlier",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-02-26",
+   "o": "St Francis Methodist School",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Date is PDPC publication; incident earlier",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-02-19",
+   "o": "DCS Card Centre",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Card issuer data breach",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-02-09",
+   "o": "Singtel, StarHub, M1, Simba (UNC3886)",
+   "k": "State-linked intrusion",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "2025 campaign disclosed; Operation Cyber Guardian; no sensitive customer data found taken",
+   "u": "https://theonlinecitizen.com/2026/02/09/singapore-says-unc-3886-cyberattack-hit-four-major-telcos-in-2025-but-no-customer-data-stolen"
+  },
+  {
+   "d": "2026-01-26",
+   "o": "Enviro-Hub",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2026-01-08",
+   "o": "People Central",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Flaw in cloud HR system (date is disclosure)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2026-01-08",
+   "o": "Bridgetek",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Date is disclosure",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-12-29",
+   "o": "SESAMi",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Date is first disclosure",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-12-04",
+   "o": "Delugs",
+   "k": "Stolen or weak password",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Stolen or weak password",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-11-09",
+   "o": "X Star Financial",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Loan applicant data exposed",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-10-31",
+   "o": "Air Sino-Euro",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Data breach (date is disclosure)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-10-27",
+   "o": "Bud Studio",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-10-23",
+   "o": "Meinhardt Singapore",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Some data found on dark web",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-09-08",
+   "o": "Meisei International",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-09-04",
+   "o": "Grace Orchard School",
+   "k": "Web or software flaw",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Unpatched software",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-08-10",
+   "o": "Ascentis",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-07-15",
+   "o": "D'League",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Data taken and encrypted",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-07-14",
+   "o": "Cycle & Carriage",
+   "k": "Stolen or weak password",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Customer reports exported with stolen or weak password",
+   "u": "https://www.malaymail.com/news/singapore/2025/08/01/in-singapore-147000-customer-records-exposed-in-cycle-carriage-data-breach/186124"
+  },
+  {
+   "d": "2025-07-03",
+   "o": "Ezynetic",
+   "k": "Ransomware",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Weak or stolen password",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-06-26",
+   "o": "PSGourmet (PS.Cafe)",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Stolen or weak password",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-06-23",
+   "o": "Prosegur Singapore",
+   "k": "Stolen or weak password",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Staff data accessed",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-06-20",
+   "o": "Goldheart",
+   "k": "Web or software flaw",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Magento flaw exploited; customer database published (date is disclosure)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-06-07",
+   "o": "Stepup (Sup)",
+   "k": "Cloud or storage",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Database tables readable and data posted on Discord",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-06-03",
+   "o": "Rotary Engineering",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-05-06",
+   "o": "Megachem",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-04-26",
+   "o": "Kingsmen Creatives",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Encrypted several servers",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-04-15",
+   "o": "Algas Engineering",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-04-07",
+   "o": "Singapore Data Hub",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Flaw in a POS and CRM system (date is first disclosure)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-04-05",
+   "o": "Toppan Next Tech (DBS, Bank of China)",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Bank statements and letters taken; some Traffic Police records later published",
+   "u": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+  },
+  {
+   "d": "2025-03-06",
+   "o": "Kleen-Pak Products",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-02-13",
+   "o": "KLP LLP",
+   "k": "Ransomware",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Ransomware attack (date is first disclosure)",
+   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  },
+  {
+   "d": "2025-02-13",
+   "o": "Noel Gifts",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Breach of personal data",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2025-02-06",
+   "o": "Aerospec Supplies and Jobsite.com",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware attack",
+   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  },
+  {
+   "d": "2024-08-04",
+   "o": "Mobile Guardian (device wipe)",
+   "k": "Supplier or vendor",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Student devices wiped remotely; MOE ended the contract",
+   "u": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach"
+  },
+  {
+   "d": "2024-07-23",
+   "o": "Moneylenders Credit Bureau (claim)",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Claimed",
+   "w": "GhostR claimed 54.6 GB including 324,362 credit reports; unverified",
+   "u": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations"
+  },
+  {
+   "d": "2024-07-21",
+   "o": "Ministry of Finance database (claim)",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Claimed",
+   "w": "Actor offered a database on a forum; unverified",
+   "u": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations"
+  },
+  {
+   "d": "2024-06",
+   "o": "Absolute Telecom",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Claimed",
+   "w": "Hacker GhostR claimed 34 GB including logins and subscriber data",
+   "u": "https://www.govinfosecurity.com/hackers-claim-they-breached-telecom-firm-in-singapore-a-25461"
+  },
+  {
+   "d": "2024-06",
+   "o": "Singtel (Volt Typhoon)",
+   "k": "State-linked intrusion",
+   "s": "High",
+   "st": "Reported",
+   "w": "Bloomberg reported a China-linked breach",
+   "u": "https://www.itiger.com/hant/news/1110203256"
+  },
+  {
+   "d": "2024-05",
+   "o": "Jumbo Group",
+   "k": "Ransomware",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "No evidence of data removal at time of filing",
+   "u": "https://sg.finance.yahoo.com/news/brief-jumbo-group-says-became-011802227.html"
+  },
+  {
+   "d": "2024-05",
+   "o": "Mustafa",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Reported",
+   "w": "Reported alongside Jumbo",
+   "u": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/"
+  },
+  {
+   "d": "2024-04-09",
+   "o": "Shook Lin & Bok",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransom payment reported by media; not confirmed by the firm",
+   "u": "https://en.wikipedia.org/wiki/Shook_Lin_%26_Bok"
+  },
+  {
+   "d": "2024-04",
+   "o": "Mobile Guardian (portal access)",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Parent and school staff emails accessed",
+   "u": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach"
+  },
+  {
+   "d": "2024-02-13",
+   "o": "Aztech Global",
+   "k": "Ransomware",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Company announced an incident",
+   "u": "https://sg.finance.yahoo.com/news/aztech-global-reports-ransomware-attack-051212083.html"
+  },
+  {
+   "d": "2023-11-01",
+   "o": "Public healthcare clusters (Synapxe)",
+   "k": "Request flood (DDoS)",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Internet access down for about 7 hours; no data compromise found",
+   "u": "https://therecord.media/singapore-public-health-services-ddos-attack"
+  },
+  {
+   "d": "2023-10-19",
+   "o": "Marina Bay Sands",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Weakness from a March 2023 software migration",
+   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+  },
+  {
+   "d": "2023-07",
+   "o": "Rajah & Tann",
+   "k": "Method not public",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Hacker stole data; alerts were not acted on",
+   "u": "https://news.theonlinecitizen.com/2026/11/27/pdpc-fines-rajah-and-tann-s-247-000-over-data-breach-affecting-up-to-143-756-people"
+  },
+  {
+   "d": "2023-06",
+   "o": "Consumers Association (CASE)",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Second incident involving consumer data",
+   "u": "https://www.marketing-interactive.com/case-fined-pdpa-breach"
+  },
+  {
+   "d": "2022-12",
+   "o": "Century Evergreen",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Over 96,880 document images downloaded from website",
+   "u": "https://www.asiaone.com/singapore/9000-fine-manpower-service-firm-which-leaked-data-23950-people"
+  },
+  {
+   "d": "2022-10",
+   "o": "Carousell (API flaw)",
+   "k": "Web or software flaw",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Bug from a system migration exploited; data put up for sale",
+   "u": "https://mothership.sg/2024/02/carousell-fined-58k-data-leak/"
+  },
+  {
+   "d": "2022-10",
+   "o": "Consumers Association (CASE)",
+   "k": "Phishing and email fraud",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Email accounts accessed and used to send phishing",
+   "u": "https://www.marketing-interactive.com/case-fined-pdpa-breach"
+  },
+  {
+   "d": "2022-09",
+   "o": "Starbucks Singapore (via Ascentis)",
+   "k": "Supplier or vendor",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Former contractor's admin account used; data offered for sale",
+   "u": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/GD_Ascentis_12092023.pdf"
+  },
+  {
+   "d": "2022-09",
+   "o": "Courts Singapore",
+   "k": "Ransomware",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Entry through unpatched internet-facing recovery servers",
+   "u": "https://www.centreforcybersecurity.com/blog/courts-pdpc-fine-ransomware-singapore"
+  },
+  {
+   "d": "2022-08",
+   "o": "Meiji Seika Singapore",
+   "k": "Ransomware",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Ransomware infection confirmed",
+   "u": "https://www.thetechoutlook.com/news/security/lockbit-3-0-has-a-new-target-the-singapore-subsidiary-of-meiji/"
+  },
+  {
+   "d": "2022-08",
+   "o": "Sembcorp Marine",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Information on employees and operations compromised",
+   "u": "https://icsstrive.com/country/singapore/"
+  },
+  {
+   "d": "2022-07",
+   "o": "Carousell (chat bug)",
+   "k": "Human error or insider",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Chat feature change exposed personal data (human error)",
+   "u": "https://theindependent.sg/carousell-fined-s58000-over-2-data-breaches-in-2022-that-affected-millions-across-southeast-asia/"
+  },
+  {
+   "d": "2022-06-01",
+   "o": "Tokyo Century Leasing",
+   "k": "Ransomware",
+   "s": "Critical",
+   "st": "Confirmed",
+   "w": "Unpatched FortiOS VPN exploited",
+   "u": "https://pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_tokyo_century_leasing_040923.pdf"
+  },
+  {
+   "d": "2022-01-06",
+   "o": "OG department store",
+   "k": "Supplier or vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Membership database held by a third party was breached",
+   "u": "https://cybersecasia.net/news/another-singapore-company-suffers-third-party-data-breach/"
+  },
+  {
+   "d": "2022-01",
+   "o": "OCBC customers",
+   "k": "Phishing and email fraud",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Fake bank SMS links captured logins; began Dec 2021",
+   "u": "https://sg.news.yahoo.com/phishing-scams-singapore-5020-cases-2021-from-16-in-2017-desmond-tan-084615863.html"
+  }
+ ]
 };
