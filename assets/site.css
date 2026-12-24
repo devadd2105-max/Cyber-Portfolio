@@ -247,3 +247,20 @@ html,body{overflow-x:clip}
 .t-report img{width:150px;height:auto;border:1px solid var(--line);border-radius:8px}
 .t-report .body>div{flex:1;min-width:240px}
 .t-rf{grid-column:1/-1}
+
+/* Defence-Hub at the centre */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.layer{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--bg3)}
+.layer h3{font-family:var(--mono);font-size:.86rem;color:var(--y);margin:0 0 4px}
+.layer p{font-size:.78rem;color:var(--mu);line-height:1.45;margin:0 0 8px}
+.layer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.layer li a{display:block;font-family:var(--mono);font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:2px 7px;text-decoration:none;color:var(--tx)}
+.layer li a:hover{border-color:var(--y);color:var(--y)}
+.core{margin-top:14px;text-align:center;border:1px solid var(--y);border-radius:var(--r);padding:16px;background:linear-gradient(135deg,rgba(18,54,214,.35),rgba(253,197,0,.08))}
+.core p{font-size:.84rem;color:var(--mu)}
+.core .hubline a{font-family:var(--mono);font-size:1.7rem;font-weight:800;color:var(--y);text-decoration:none}
+.c-front,.c-network,.c-machines,.c-data,.c-people{color:var(--blue2)}
+.c-response{color:var(--y)}
+.c-around{color:var(--ok)}
+@media(min-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.core p{max-width:none;margin:0 auto;text-align:center}
