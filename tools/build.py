@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import html
 import json
+from collections import Counter
 import re
 import sys
 from pathlib import Path
@@ -220,6 +221,93 @@ def project_card(pr: dict) -> str:
         f'</div></article>')
 
 
+def bars(title: str, pairs: list, pick: str = "") -> str:
+    top = max(v for _, v in pairs)
+    rows = "".join(
+        (f'<button type="button" class="bar" data-{pick}="{esc(k)}" aria-pressed="false">' if pick else '<div class="bar">')
+        + f'<span>{esc(k)}</span><i style="--w:{100 * v / top:.0f}%"></i><b>{v}</b>' + ("</button>" if pick else "</div>")
+        for k, v in pairs)
+    return f'<div class="chart"><h3>{esc(title)}</h3>{rows}</div>'
+
+
+def incidents_html(inc: list) -> str:
+    n = len(inc)
+    kinds = Counter(x["kind"] for x in inc).most_common()
+    sev = Counter(x["severity"] for x in inc)
+    years = sorted(Counter(x["date"][:4] for x in inc).items())
+    sectors = Counter(x["sector"] for x in inc).most_common(8)
+    unknown = dict(kinds).get("Method not public", 0)
+    ransom = dict(kinds).get("Ransomware", 0)
+    supplier = dict(kinds).get("Supplier or vendor", 0)
+    confirmed = sum(1 for x in inc if x["status"] == "Confirmed")
+    notes = [
+        (f"{unknown} of {n}", "never said how it happened. For a third of cases there is nothing to learn from yet."),
+        (f"{ransom} of {n - unknown}", "incidents with a known cause were ransomware, the biggest single cause. Tested backups matter."),
+        (f"{supplier} rows", "came through a supplier. Your security is partly someone else's."),
+        ("S$315,000", "fine for Marina Bay Sands, the largest in the sheet. Rajah &amp; Tann was fined S$247,000, and its alerts were not acted on."),
+    ]
+    options = lambda label, key, values: (f'<select data-f="{key}" aria-label="{label}"><option value="">{label}</option>'
+                                          + "".join(f"<option>{esc(v)}</option>" for v in values) + "</select>")
+    rows = "".join(
+        f'<tr data-year="{x["date"][:4]}" data-sev="{x["severity"]}" data-kind="{esc(x["kind"])}" data-status="{x["status"]}">'
+        f'<td>{esc(x["date"])}</td><td><a href="{esc(x["source"])}" rel="noopener" target="_blank">{esc(x["org"])}</a>'
+        f'<small>{esc(x["what"])}</small></td><td>{esc(x["kind"])}</td>'
+        f'<td><span class="sv {x["severity"].lower()}">{x["severity"]}</span></td><td>{x["status"]}</td></tr>'
+        for x in inc)
+    return (
+        '<section id="incidents" aria-labelledby="h-inc"><h2 id="h-inc">Singapore cyber incidents</h2>'
+        f'<p class="lede">My own list of {n} incidents from 2022 to 2026, collected from public sources, and what I read from it. '
+        f'{confirmed} are confirmed; the rest are only reported or claimed. It is not complete, and recent years were collected more fully, '
+        'so a taller bar does not prove incidents rose.</p>'
+        '<ul class="finds">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in notes) + "</ul>"
+        '<div class="charts">'
+        + bars("How it happened (click to filter)", kinds, "kind")
+        + bars("Severity (my own score)", [(k, sev[k]) for k in ("Critical", "High", "Medium", "Low")])
+        + bars("By year", years) + bars("Top sectors", sectors)
+        + '</div><div class="tools-row">'
+        '<input type="search" data-f="q" placeholder="Search organisation or detail" aria-label="Search incidents">'
+        + options("All years", "year", [y for y, _ in reversed(years)])
+        + options("All severities", "sev", ["Critical", "High", "Medium", "Low"])
+        + options("All statuses", "status", ["Confirmed", "Reported", "Claimed"])
+        + f'<output id="inc-count">{n} shown</output>'
+        '<a class="btn sec sm" href="reports/singapore-cyber-incidents.xlsx" download>Download spreadsheet</a></div>'
+        '<div class="tablebox" tabindex="0"><table id="inc-table"><thead><tr><th>Date</th><th>Organisation</th><th>Cause</th><th>Severity</th><th>Status</th></tr></thead>'
+        f"<tbody>{rows}</tbody></table></div>"
+        '<p class="small">Check the linked source before relying on a row. Spotted a mistake? Tell me through GitHub and I will correct it.</p></section>')
+
+
+def sentinel_html(has_ctf: bool) -> str:
+    fig = lambda name, alt, cap: (f'<figure><img src="assets/photos/{name}.webp" alt="{esc(alt)}" width="1400" height="1050" loading="lazy">'
+                                  f"<figcaption>{esc(cap)}</figcaption></figure>")
+    did = [
+        ("Emcee, Cyber Sports Day (JC)", "15 Aug 2026", "Hosted the day at Raffles Institution as a Sentinel youth volunteer, with a co-emcee.", ""),
+        ("2nd Runner-Up, CTF Challenge", "2026", "Team result at the Sentinel Cyber Sports Day capture-the-flag.", ""),
+        ("Coursework, 100% complete", "Sentinel", "Python Programming 1, Python Programming 2 and Introduction to Computer Networks.", ""),
+    ]
+    give = [
+        ("Led a Python and cybersecurity session", "As Overall Lead of Discovery Fortnight, I planned and ran 90 minutes where students built a password checker.", ""),
+        ("Built a CTF practice kit", "Flag Lab, written for the Infocomm Club after Cyber Sports Day.", "#work"),
+        ("Made password risk visible", "Crack the Password, a demo built for my session.", "#work"),
+        ("Explained breaches to the public", "Follow Mei's Path, a story of how Singapore data breaches touch one person.", "#work"),
+        ("Compiled the incident list", "Singapore incidents from 2022 to 2026, with sources anyone can check.", "#incidents"),
+        ("Published my defence tools", "Defence-Hub, with what each tool cannot do written beside what it can.", "#flow"),
+    ]
+    cards = "".join(f'<li><h3>{esc(t)}</h3><span>{esc(w)}</span><p>{esc(d)}</p></li>' for t, w, d, _ in did)
+    gives = "".join(f'<li><h3>{f"<a href={chr(34)}{u}{chr(34)}>{esc(t)}</a>" if u else esc(t)}</h3><p>{esc(d)}</p></li>' for t, d, u in give)
+    return (
+        '<section id="sentinel" aria-labelledby="h-sent"><h2 id="h-sent">Sentinel Programme</h2>'
+        '<p class="lede">Where I build my programming and networking foundation, as a learner and a youth volunteer.</p>'
+        f'<ul class="did">{cards}</ul><div class="shots">'
+        + fig("emcee-stage-1", "Emceeing at the microphone with a co-emcee", "Emceeing with my co-emcee")
+        + fig("emcee-stage-2", "Two emcees on stage at the Cyber Sports Day", "On stage")
+        + fig("emcee-stage-3", "Emceeing in front of the event schedule on the big screen", "Walking through the programme")
+        + fig("ctf-team", "Three teammates at the capture-the-flag with laptops open", "At the CTF with teammates")
+        + '</div><h2 class="give">What I have contributed to cybersecurity</h2>'
+        f'<ul class="did gives">{gives}</ul><div class="shots one">'
+        + fig("df-present-1", "Presenting the password checker build at the front of a computer lab", "Leading the Discovery Fortnight session, 24 Nov 2026")
+        + "</div></section>")
+
+
 def static_html(site: dict) -> str:
     p = site["profile"]
     projects = site["projects"]
@@ -235,19 +323,33 @@ def static_html(site: dict) -> str:
     first, last = p["name"].rsplit(" ", 1) if p["name"].endswith(p["goes_by"]) else (p["name"], p["goes_by"])
     h = []
 
-    # ---- hero bento
-    h.append('<section class="bento hero" id="top" aria-label="Introduction">')
+    # ---- overview: who I am and the kinds of cybersecurity work
+    ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
+    others = [x for x in projects if x["cat"] == "around"]
+    inc = site["incidents"]
+    h.append('<section class="home" id="top" aria-label="Introduction">')
     h.append(
-        f'<div class="term t-intro">{tb("~/security — bash")}<div class="body">'
-        '<p class="prompt" aria-hidden="true"><b>$</b> ./defence-hub --about<span class="cursor"></span></p>'
-        f'<p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
-        f'<p class="first">{esc(first)} {esc(last)}</p><h1>Defence-Hub</h1>'
-        '<p class="tagline">31 cyber defences. One hub.</p>'
-        '<p class="summary">Every tool lists its limits.</p>'
-        '<div class="actions"><a class="btn pri" href="#flow">Explore</a>'
-        '<a class="btn sec" href="reports/defence-hub-report.pdf">Report</a>'
-        '<a class="btn sec" href="https://github.com/devadd2105-max/Defence-Hub">Code</a></div>'
-        '</div></div>')
+        '<div class="id"><p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
+        f'<h1><span>{esc(first)}</span> <em>{esc(last)}</em></h1>'
+        f'<p class="role">{esc(p["role"])}</p>'
+        '<div class="actions"><a class="btn pri" href="#flow">See what I built</a>'
+        '<a class="btn sec" href="#incidents">Read my research</a></div></div>')
+    stats = []
+    if ctf:
+        stats.append(("2nd Runner-Up", "Sentinel CTF, team"))
+    stats += [("100%", "Sentinel coursework"), (str(len(inc)), "incidents studied"), (str(len(techniques)), "ATT&CK techniques mapped")]
+    h.append('<ul class="stats" aria-label="At a glance">' + "".join(
+        f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
+    pillars = [
+        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", "33 parts"),
+        ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
+        ("share", "#work", "Teach and explore", "Beyond the hub", "An awareness story, a CTF practice kit for my club, a password demo and a research search tool.", f"{len(others)} projects"),
+        ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "see what I did"),
+    ]
+    h.append('<ul class="pillars">' + "".join(
+        f'<li class="pillar {k}"><a href="{u}"><span class="kind">{esc(a)}</span><h2>{esc(t)}</h2><p>{esc(d)}</p><span class="go">{esc(g)} <i aria-hidden="true">&rarr;</i></span></a></li>'
+        for k, u, a, t, d, g in pillars) + "</ul>")
+    h.append(f'<p class="goal"><b>Where I am heading.</b> {esc(p["goal"])}</p>')
     h.append(
         '<details class="term t-py"><summary><b>&gt;_</b> open terminal</summary><div class="body">'
         '<div id="pyout" class="pyout" role="log" aria-live="polite">'
@@ -259,19 +361,20 @@ def static_html(site: dict) -> str:
         '<input id="pyin" name="cmd" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" '
         'aria-label="Python prompt" placeholder="help()" disabled></form>'
         '</div></details>')
-    ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
-    stats = [("33", "parts"), (str(len(techniques)), "ATT&CK techniques")]
-    if ctf:
-        stats.append(("2nd Runner-Up", "Sentinel CTF, team"))
-    stats.append(("100%", "Sentinel coursework"))
-    h.append('<ul class="stats" aria-label="At a glance">' + "".join(
-        f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     h.append("</section>")
+
+    h.append(sentinel_html(ctf is not None))
 
     # ---- how the set fits together
     names = {x["id"]: x["name"] for x in projects}
     h.append('<section id="flow" aria-labelledby="h-flow">'
-             '<h2 id="h-flow">Defence map</h2>'
+             '<h2 id="h-flow">Defence-Hub</h2>'
+             '<div class="what"><p class="lead"><b>Defence-Hub is my own cyber defence system.</b> '
+             'It is a set of small tools that each watch one thing, such as sign-ins, web requests or files, plus a hub that reads what they report and connects the clues.</p>'
+             '<ol class="steps"><li><b>Watch</b><span>Each tool raises an alert when something looks wrong.</span></li>'
+             '<li><b>Join</b><span>The hub links alerts that share a machine, account or address.</span></li>'
+             '<li><b>Rank</b><span>The worst incident comes first, shown as a timeline of the attack.</span></li></ol>'
+             '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p></div>'
              f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
     for key, label in CATS[:-1]:
         h.append(f'<div class="layer">{icon(key)}<h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
@@ -293,11 +396,15 @@ def static_html(site: dict) -> str:
     h.append('<section id="projects" aria-labelledby="h-projects">'
              f'<h2 id="h-projects">Tools</h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
-             f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects)}</b></button>'
-             + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS)
+             f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects) - len(others)}</b></button>'
+             + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS if c != "around")
              + '</div><div class="pgrid">')
-    order = sorted(projects, key=lambda x: [c for c, _ in CATS].index(x["cat"]))
+    order = sorted((x for x in projects if x["cat"] != "around"), key=lambda x: [c for c, _ in CATS].index(x["cat"]))
     h.extend(project_card(x) for x in order)
+    h.append("</div></section>")
+
+    h.append('<section id="work" aria-labelledby="h-work"><h2 id="h-work">Beyond the hub</h2><div class="pgrid">')
+    h.extend(project_card(x).replace('id="p-', 'id="w-') for x in others)
     h.append("</div></section>")
 
     # ---- ATT&CK coverage map
@@ -319,6 +426,8 @@ def static_html(site: dict) -> str:
         h.append("</ul></div>")
     h.append('</div><p class="dim mapnote">Tiles link to MITRE ATT&amp;CK. '
              'Some techniques fit more than one tactic.</p></div></div></section>')
+
+    h.append(incidents_html(site["incidents"]))
 
     # ---- write-ups and reflections (the write-ups box appears once one is published)
     if site["writeups"]:
@@ -381,6 +490,7 @@ def main() -> None:
         "writeups": load_posts("writeups", include_drafts),
         "reflections": load_posts("reflections", include_drafts),
         "attack": json.loads((ROOT / "content/attack.json").read_text(encoding="utf-8")),
+        "incidents": json.loads((ROOT / "content/incidents.json").read_text(encoding="utf-8")),
     }
     named = {t[0] for tac in site["attack"]["tactics"] for t in tac["techniques"]}
     missing = {t for x in site["projects"] for t in x.get("attack", [])} - named
@@ -388,7 +498,7 @@ def main() -> None:
         sys.exit(f"content/attack.json has no name for: {', '.join(sorted(missing))}")
     site["profile"]["achievements"].sort(key=lambda a: a["date"], reverse=True)
 
-    data = json.dumps(site, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    data = json.dumps({k: v for k, v in site.items() if k != "incidents"}, ensure_ascii=False, indent=1).replace("</", "<\\/")
     (ROOT / "assets/data.js").write_text(
         "// Generated by tools/build.py. Edit content/, writeups/ or reflections/ and rebuild.\n"
         f"window.SITE = {data};\n",
