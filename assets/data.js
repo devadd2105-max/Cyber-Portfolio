@@ -53,6 +53,13 @@ window.SITE = {
   ],
   "achievements": [
    {
+    "date": "2026-11-27",
+    "when": "27 Nov 2026",
+    "title": "Volunteer, Sentinel lower secondary events (featured by the DIS)",
+    "detail": "Volunteered at both the Year 1 Cyber Sports Day and the Year 2 Sentinel Challenge. I am in the first photo of the DIS's Instagram post about it.",
+    "kind": "service"
+   },
+   {
     "date": "2026-11-24",
     "when": "24 Nov 2026",
     "title": "Overall Lead, Discovery Fortnight",
@@ -65,6 +72,13 @@ window.SITE = {
     "title": "Emcee, Sentinel Cyber Sports Day (JC)",
     "detail": "Emceed the JC Cyber Sports Day at Raffles Institution as a Sentinel youth volunteer.",
     "kind": "service"
+   },
+   {
+    "date": "2026-06-11",
+    "when": "11 Jun 2026",
+    "title": "Sentinel@BrainHack",
+    "detail": "Took part in Sentinel@BrainHack.",
+    "kind": "competition"
    },
    {
     "date": "2026-06-03",

@@ -299,11 +299,20 @@ def sentinel_html(has_ctf: bool) -> str:
     return (
         '<section id="sentinel" aria-labelledby="h-sent"><h2 id="h-sent">Sentinel Programme</h2>'
         '<p class="lede">Where I build my programming and networking foundation, as a learner and a youth volunteer.</p>'
+        '<div class="feature"><img src="assets/photos/sentinel-dis-feature.webp" alt="Helping three lower secondary participants at their laptops at a Sentinel event; their faces are blurred" width="983" height="862" loading="lazy">'
+        '<div><span class="flag">Featured by the DIS</span><h3>In the first photo of the DIS\u2019s Instagram post</h3>'
+        '<p>On 27 Nov 2026 I volunteered at both Sentinel lower secondary events at the School of Science and Technology: the Year 1 Cyber Sports Day in the morning and the Year 2 Sentinel Challenge in the afternoon.</p>'
+        '<p>The Digital and Intelligence Service posted about it on 30 Nov, and I am in the first photo.</p>'
+        '<a class="btn pri" href="https://www.instagram.com/thesingaporedis/p/DgWe0xema4w/" rel="noopener" target="_blank">See the post on Instagram</a>'
+        '<small>Participants\u2019 faces are blurred here.</small></div></div>'
         f'<ul class="did">{cards}</ul><div class="shots">'
         + fig("emcee-stage-1", "Emceeing at the microphone with a co-emcee", "Emceeing with my co-emcee")
         + fig("emcee-stage-2", "Two emcees on stage at the Cyber Sports Day", "On stage")
         + fig("emcee-stage-3", "Emceeing in front of the event schedule on the big screen", "Walking through the programme")
         + fig("ctf-team", "Three teammates at the capture-the-flag with laptops open", "At the CTF with teammates")
+        + '</div><h2 class="give">Sentinel@BrainHack, 11 Jun 2026</h2><div class="shots two">'
+        + fig("brainhack-team", "Four students with laptops at Sentinel@BrainHack", "At our table")
+        + fig("brainhack-group", "Group photo of everyone at Sentinel@BrainHack", "Everyone at Sentinel@BrainHack")
         + '</div><h2 class="give">What I have contributed to cybersecurity</h2>'
         f'<ul class="did gives">{gives}</ul><div class="shots one">'
         + fig("df-present-1", "Presenting the password checker build at the front of a computer lab", "Leading the Discovery Fortnight session, 24 Nov 2026")
@@ -351,6 +360,8 @@ def static_html(site: dict) -> str:
     h.append('<ul class="pillars">' + "".join(
         f'<li class="pillar {k}"><a href="{u}"><span class="kind">{esc(a)}</span><h2>{esc(t)}</h2><p>{esc(d)}</p><span class="go">{esc(g)} <i aria-hidden="true">&rarr;</i></span></a></li>'
         for k, u, a, t, d, g in pillars) + "</ul>")
+    h.insert(len(h) - 3, '<a class="spot" href="#sentinel"><img src="assets/photos/sentinel-dis-feature.webp" alt="" width="983" height="862">'
+             '<span><b>Featured in the DIS\u2019s Instagram post</b>First photo, volunteering at the Sentinel lower secondary events, 27 Nov 2026</span><em>See more &rarr;</em></a>')
     h.append(f'<p class="goal"><b>Where I am heading.</b> {esc(p["goal"])}</p>')
     h.append(
         '<details class="term t-py"><summary><b>&gt;_</b> open terminal</summary><div class="body">'

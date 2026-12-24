@@ -510,3 +510,20 @@ main .t-map>.tb::before,main .t-map>.tb::after{display:none}.sheet h4::first-let
 @media (max-width:980px){#flow .radar{grid-template-columns:1fr}#flow .console{min-height:0;max-height:420px}}
 @media (max-width:640px){#flow .radar{grid-template-columns:minmax(0,1fr)}.radar .chips button{padding:4px 9px;font-size:.74rem}.radar .controls>*{max-width:100%;min-width:0}.radar input{min-width:0;width:100%}.radar .case{width:100%}.radar .case select{width:auto;flex:1}.radar .sec text{font-size:28px}.radar .blip .lbl{font-size:24px}.radar.labels .blip.lit .lbl{opacity:0}}
 .console .back,.console .level{width:fit-content}
+
+/* ---- the DIS feature */
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--panel);border:2px solid var(--amber);border-radius:20px;padding:16px;margin:0 0 14px}
+.feature img{display:block;width:100%;height:auto;border-radius:14px}
+.feature h3{font:800 1.6rem/1.2 var(--head);margin:10px 0;color:var(--tx)}
+.feature p{color:var(--mu);margin:0 0 10px;line-height:1.55}
+.feature .btn{display:inline-block;margin:4px 0 10px}
+.feature small{display:block;color:var(--dim);font-size:.76rem}
+.flag{display:inline-block;background:var(--amber);color:var(--ink);font:800 .8rem var(--sans);border-radius:999px;padding:4px 12px}
+.spot{grid-column:1/-1;display:flex;align-items:center;gap:16px;background:var(--amber);color:var(--ink);border-radius:18px;padding:10px 18px 10px 10px;text-decoration:none}
+.spot img{width:96px;height:64px;object-fit:cover;object-position:30% 35%;border-radius:10px;flex:none}
+.spot b{display:block;font:800 1.05rem var(--head)}
+.spot span{font-size:.86rem;font-weight:600}
+.spot em{margin-left:auto;font:800 .9rem var(--sans);font-style:normal;white-space:nowrap}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.two img{aspect-ratio:3/2}
+@media (max-width:900px){.feature{grid-template-columns:1fr}.shots.two{grid-template-columns:1fr}.spot em{display:none}.spot img{width:72px;height:56px}}
