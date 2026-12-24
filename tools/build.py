@@ -215,9 +215,9 @@ def static_html(site: dict) -> str:
     tactics = site["attack"]["tactics"]
     with_limits = sum(1 for x in sec if x.get("limits"))
     boot = [
-        ("ok", "[ OK ]", f"loaded {len(sec)} security tools"),
+        ("ok", "[ OK ]", f"loaded {len(sec)} security projects"),
         ("ok", "[ OK ]", f"mapped {len(techniques)} ATT&CK techniques across {len(tactics)} tactics"),
-        ("ok", "[ OK ]", f"{with_limits} of {len(sec)} tools list their honest limits"),
+        ("ok", "[ OK ]", f"{with_limits} of {len(sec)} projects list their honest limits"),
     ]
     first, last = p["name"].rsplit(" ", 1) if p["name"].endswith(p["goes_by"]) else (p["name"], p["goes_by"])
     h = []
@@ -249,7 +249,7 @@ def static_html(site: dict) -> str:
         '</div></div>')
     ctf = next((a for a in p["achievements"] if "CTF" in a["title"]), None)
     stats = [
-        (str(len(sec)), "security tools on GitHub", "Python and JavaScript"),
+        (str(len(sec)), "security projects", "Python and JavaScript"),
         (str(len(techniques)), "ATT&CK techniques mapped", "across the tools"),
     ]
     if ctf:
@@ -260,10 +260,18 @@ def static_html(site: dict) -> str:
         for v, l, n in stats) + "</ul>")
     h.append("</section>")
 
+    # ---- the full report
+    h.append('<section class="bento" id="report" aria-labelledby="h-report">'
+             f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
+             '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
+             '<div><h2 id="h-report">report <span class="c"># Defence-Hub, the full write-up</span></h2>'
+             '<p>How my 33 defensive tools work, one by one and together, with test results, their limits and how they relate to Singapore data incidents. Built with help from an AI assistant.</p>'
+             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Read the report (PDF)</a></div></div></div></div></section>')
+
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
     h.append('<section id="projects" aria-labelledby="h-projects">'
-             f'<h2 id="h-projects">projects <span class="c"># {len(sec)} security tools</span></h2>'
+             f'<h2 id="h-projects">projects <span class="c"># {len(sec)} security projects</span></h2>'
              '<div class="filters" role="group" aria-label="Filter projects">'
              f'<button type="button" data-cat="all" aria-pressed="true">all <b>{len(projects)}</b></button>'
              + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS)

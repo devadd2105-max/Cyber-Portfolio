@@ -7,7 +7,7 @@
   "stack": "Python · scikit-learn",
   "what": "Reads connection logs, groups each computer's behaviour into 5-minute windows and flags attacks three ways: hand-written rules, an anomaly detector (Isolation Forest) and a classifier (Random Forest). Every alert names a MITRE ATT&CK technique, says why it fired and suggests what an analyst should check next.",
   "results": [
-   "Tested on 2 unseen simulated days (5,759 host windows, 107 with attacks): rules F1 0.89, classifier F1 0.90, anomaly detector F1 0.37.",
+   "On 2 simulated days (5,759 host windows, 107 with attacks): rules F1 0.96, classifier F1 0.98, no false alarms from either. A fix was made after seeing these days, so they are no longer fully unseen.",
    "With DNS tunnelling left out of training, the classifier's recall on it fell to 0.08 while the anomaly detector still caught 0.92.",
    "A 'steady clock' beacon rule raised over a thousand false alarms from a normal updater; counting how many hosts share a destination brought them to zero."
   ],
@@ -23,9 +23,9 @@
   "code": "https://github.com/devadd2105-max/Wire-Watch",
   "stats": [
    {
-    "value": "0.90",
+    "value": "0.98",
     "label": "F1 for the classifier",
-    "note": "2 unseen test days"
+    "note": "2 simulated test days"
    },
    {
     "value": "0",
@@ -630,9 +630,9 @@
   "stack": "Python, no dependencies",
   "what": "Each of my tools watches one layer. Defence-Hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and draws a map of what the set covers and what it does not.",
   "results": [
-   "100 unseen practice weeks: 329 of 350 planted attack chains joined whole, and 307 of 350 ranked at the top.",
-   "Pair precision 0.57 and recall 0.97: incidents usually hold the whole attack plus a few unrelated alerts.",
-   "Without an asset list, only 142 of 350 chains joined whole."
+   "100 unseen practice weeks: 328 of 345 planted attack chains joined whole, and 333 ranked at the top.",
+   "Pair precision 0.74 and recall 0.99: incidents usually hold the whole attack plus some unrelated alerts.",
+   "Without an asset list, only 136 of 350 chains joined whole."
   ],
   "limits": "Tested on practice weeks made by its own simulator. An analyst still has to read past unrelated alerts.",
   "attack": [],
@@ -660,5 +660,312 @@
   "page": "https://devadd2105-max.github.io/Web-Guard/",
   "code": "https://github.com/devadd2105-max/Web-Guard",
   "cat": "harden"
+ },
+ {
+  "id": "front-gate",
+  "name": "Front-Gate",
+  "group": "security",
+  "tagline": "A web firewall that checks every request and blocks known attacks before they reach the website",
+  "stack": "Python",
+  "what": "Front-Gate is a reverse proxy, which means a program that receives visitors' requests and passes the good ones to the real website. For each request it first checks whether the sender is banned or sending too many requests. Next it checks size and format limits, and unpacks gzip or deflate compressed bodies. The website is sent the unpacked bytes, so it reads exactly what was checked. A request that fails any of these checks is refused before the pattern rules run.",
+  "results": [],
+  "limits": "It matches known patterns and learned habits, so new attacks can get through; the site still needs safe database queries, output encoding and updates. It judges an internal address only as written after http://, so a domain name that points back inside, such as localtest.me, is not flagged.",
+  "attack": [
+   "T1190"
+  ],
+  "cat": "harden"
+ },
+ {
+  "id": "login-shield",
+  "name": "Login-Shield",
+  "group": "security",
+  "tagline": "Reads sign-in logs as they are written and blocks addresses that are guessing passwords",
+  "stack": "Python",
+  "what": "Login-Shield follows log files as they grow. It understands Linux sign-in lines, Windows security events and website logins, and turns each into a small event: time, address, user and whether it failed. A detector keeps a sliding window for each address and account. A sliding window is a list of only the recent events, such as the last ten minutes, with older ones thrown away.",
+  "results": [],
+  "limits": "Attempts spread thinly over many addresses stay under the limits and cannot be stopped by blocking addresses. It reacts after a line is logged, so the try that crosses the limit still reaches the server.",
+  "attack": [
+   "T1078",
+   "T1110",
+   "T1110.001",
+   "T1110.003"
+  ],
+  "cat": "harden"
+ },
+ {
+  "id": "flood-watch",
+  "name": "Flood-Watch",
+  "group": "security",
+  "tagline": "Finds request floods in web server logs, from one loud address or many at once",
+  "stack": "Python",
+  "what": "Flood-Watch reads an access log in the common format used by the Nginx and Apache web servers. A regular expression, which is a text pattern, picks out the sender's address, the time and the status code from each line. Lines that do not fit are skipped. Each time is converted to UTC and rounded down to the minute. It needs no extra packages.",
+  "results": [],
+  "limits": "It reads the log after the fact and blocks nothing; a flood that fills the network connection must be absorbed by the provider. The limits are fixed, with no command-line option to change them, so a flood just under them, or split across two minutes, can be missed.",
+  "attack": [
+   "T1498",
+   "T1499"
+  ],
+  "cat": "detect",
+  "code": "https://github.com/devadd2105-max/Flood-Watch"
+ },
+ {
+  "id": "data-guard",
+  "name": "Data-Guard",
+  "group": "security",
+  "tagline": "Counts personal records leaving a website and holds replies back when too many would go",
+  "stack": "Python",
+  "what": "Data-Guard is a reverse proxy: it sits in front of a website and passes requests through. When the site answers, Data-Guard reads the whole reply before sending it on. It unpacks gzip or deflate compression, then searches the text and headers for email addresses, Singapore NRIC or FIN style numbers and 16-digit card numbers. A reply it cannot read is held back.",
+  "results": [],
+  "limits": "An attacker who stays under the limits, or changes address within the site-wide limit, still receives those records. It recognises only emails, capital-letter NRIC style numbers and 16-digit numbers, so names, lowercase IDs, 15-digit cards and encoded text pass unnoticed.",
+  "attack": [
+   "T1213"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Defence-Hub/tree/main/modules/data-guard"
+ },
+ {
+  "id": "hop-watch",
+  "name": "Hop-Watch",
+  "group": "security",
+  "tagline": "Reads logs to find an attacker moving from one computer to another inside a network",
+  "stack": "Python",
+  "what": "Hop-Watch reads saved Windows event logs, Linux sign-in logs and Zeek connection logs, and turns them into one list of events in time order. It first learns which address belongs to which machine. It then notes remote sign-ins, so that a later action on the same machine can be traced back to where the sign-in came from. It reads files only and never connects to anything.",
+  "results": [],
+  "limits": "It reads saved logs afterwards and stops nothing. It can only see what was logged, so missing audit settings hide actions.",
+  "attack": [
+   "T1003.001",
+   "T1021",
+   "T1047",
+   "T1053.005",
+   "T1550.002",
+   "T1569.002",
+   "T1570"
+  ],
+  "cat": "detect"
+ },
+ {
+  "id": "host-watch",
+  "name": "Host-Watch",
+  "group": "security",
+  "tagline": "Reads Windows event logs and flags signs that someone is attacking the machine",
+  "stack": "Python",
+  "what": "Input is a file of Windows events, saved as JSON (a plain text data format). The events.py file turns both common layouts into one simple shape, with the event number, the log channel, the machine name and the time. Before a finding is stored, passwords it recognises on command lines are replaced with stars, so the report is less likely to leak them again. Lines that are not valid JSON are noted as problems.",
+  "results": [],
+  "limits": "It reads logs after the fact and does not block anything. Its own hard-case script catches 6 of 10 disguises. A renamed program, a command split with quotes or built from a variable, and the same job done through WMI get past.",
+  "attack": [
+   "T1003.001",
+   "T1547.001",
+   "T1685.005"
+  ],
+  "cat": "detect",
+  "code": "https://github.com/devadd2105-max/Host-Watch"
+ },
+ {
+  "id": "proc-sentry",
+  "name": "Proc-Sentry",
+  "group": "security",
+  "tagline": "Watches Linux programs start and connect, and reports the suspicious ones",
+  "stack": "Python",
+  "what": "It reads details about each process from /proc, a folder where Linux describes what is running. It collects the program file, the full command line, the user, and the parent, meaning the program that started it. When run as root (the administrator account), it learns of new programs from netlink, a kernel channel that announces each program start. The kernel is the core of the operating system. Very short programs can still end before their details are read.",
+  "results": [],
+  "limits": "Without root it checks /proc repeatedly, and can miss programs that live only briefly. It reports only. It does not stop or kill anything.",
+  "attack": [
+   "T1059.004",
+   "T1070.003",
+   "T1071.001",
+   "T1105",
+   "T1505.003",
+   "T1571",
+   "T1620",
+   "T1685.006"
+  ],
+  "cat": "detect",
+  "code": "https://github.com/devadd2105-max/Proc-Sentry"
+ },
+ {
+  "id": "data-sweep",
+  "name": "Data-Sweep",
+  "group": "security",
+  "tagline": "Finds NRIC/FIN and payment card numbers left in text files, and masks them",
+  "stack": "Python",
+  "what": "The program walks through every file in the folders you give it. It skips folders such as .git and node_modules, shortcuts to other files (symbolic links), files over 5,000,000 bytes, and files whose first 4,096 bytes contain a zero byte. A zero byte usually means the file is not plain text. Everything left is read as text. Regular expressions, which are text patterns, pick out strings shaped like an NRIC/FIN, and runs of digits that may hold a card number.",
+  "results": [],
+  "limits": "It reads text files up to 5 MB only; it does not unpack PDFs, Office files, images, archives or databases. It does not look for names, addresses, email addresses or phone numbers.",
+  "attack": [
+   "T1005"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Data-Sweep"
+ },
+ {
+  "id": "backup-check",
+  "name": "Backup-Check",
+  "group": "security",
+  "tagline": "Tests whether your newest backup would actually restore, without writing anything to disk",
+  "stack": "Python",
+  "what": "The program picks the newest archive in the backup folder. An archive is one file holding many files, such as a .zip or .tar.gz. If there is none, or it is older than the limit (26 hours by default), it raises an alert. It also alerts if the source folder cannot be found. It then lists what is inside the archive. It never unpacks anything onto the disk; each chosen file is read straight into memory.",
+  "results": [],
+  "limits": "It reads .tar, .tar.gz, .tgz, .tar.xz, .tar.bz2 and .zip only, not disk images or cloud backup services. It compares a random sample, so a few bad files can be missed, and it cannot tell whether a copy is kept offline.",
+  "attack": [
+   "T1486",
+   "T1490"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Backup-Check"
+ },
+ {
+  "id": "cloud-lint",
+  "name": "Cloud-Lint",
+  "group": "security",
+  "tagline": "Reads exported AWS settings and points out the risky ones, without needing any keys",
+  "stack": "Python",
+  "what": "A linter is a program that reads settings or code and points out likely mistakes. Cloud-Lint reads files you export using the AWS command line. It never connects to the account and needs no password or access key, so it cannot change anything. It handles JSON files for policies, public access blocks and firewall groups, and a CSV file (a table saved as text) called the credential report.",
+  "results": [],
+  "limits": "It covers AWS only, has been tried only on small practice files, and cannot work out what several policies allow together. Some layouts it does not know, such as a get-role-policy reply, are only reported as not checked.",
+  "attack": [
+   "T1078.004",
+   "T1133",
+   "T1530"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Cloud-Lint"
+ },
+ {
+  "id": "vendor-watch",
+  "name": "Vendor-Watch",
+  "group": "security",
+  "tagline": "Checks your supplier list and account list for risky gaps and leftover access",
+  "stack": "Python",
+  "what": "The input is two CSV files, which are tables saved as plain text. The first is the vendor register: supplier name, what personal data they hold, whether they use multi-factor authentication (MFA, a second login check), whether the contract requires them to report breaches, the last review date, the contract end and whether your data was deleted. The second is the account register. A broken row is skipped, so it does not hide the others.",
+  "results": [],
+  "limits": "It is only as true as the registers you keep; it cannot discover unknown accounts or suppliers. It cannot look inside a supplier's systems or stop a supplier being breached.",
+  "attack": [
+   "T1078",
+   "T1199"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Vendor-Watch"
+ },
+ {
+  "id": "leak-watch",
+  "name": "Leak-Watch",
+  "group": "security",
+  "tagline": "Checks whether passwords are in known breaches, reused or too short, without sending them",
+  "stack": "Python",
+  "what": "You either type one password, which is not shown on screen, or give it a password manager's CSV export, a text table of your logins. The program refuses to guess: if it cannot find a password column or cannot read the file, it stops with an error. That way nothing is marked safe just because it was skipped. A file with no passwords is also treated as an error.",
+  "results": [],
+  "limits": "It only checks passwords, not whether your email address or personal details are for sale. A password that is not on the list can still be stolen or guessed.",
+  "attack": [
+   "T1110",
+   "T1110.004"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Leak-Watch"
+ },
+ {
+  "id": "scam-check",
+  "name": "Scam-Check",
+  "group": "security",
+  "tagline": "Reads a suspicious message and lists the scam signs found in it",
+  "stack": "Python",
+  "what": "The program holds a list of brands often copied in Singapore, such as banks, Singpass and SingPost, with each one's real web domains (the site name in an address). It also holds a list of signs. Each sign is a regular expression, meaning a text pattern, with a severity and advice. Examples are asking for a code, asking to move money to a safe account, and hurrying you.",
+  "results": [],
+  "limits": "It has not been measured on real scam messages. The 15 test messages were invented while writing the rules. A polite message with no link and no request yet, often how a long con starts, passes, and words like 'never' before a real request in one clause can still hide it.",
+  "attack": [
+   "T1566"
+  ],
+  "cat": "analyse",
+  "code": "https://github.com/devadd2105-max/Scam-Check"
+ },
+ {
+  "id": "lock-check",
+  "name": "Lock-Check",
+  "group": "security",
+  "tagline": "Checks what a finder could get if your laptop were lost or stolen",
+  "stack": "Python",
+  "what": "The program first works out whether it is on Windows, macOS or Linux, then runs that system's own commands. On Windows it uses PowerShell to read BitLocker (disk encryption), automatic sign-in, lock timers and the firewall. On macOS it reads FileVault, automatic sign-in and the firewall. On Linux it looks for an encrypted layer under the system disk, and reads the screen lock only in GNOME. Each command has a sixty-second time limit.",
+  "results": [],
+  "limits": "It cannot stop a theft, find the device or wipe it. Screen lock on macOS, and automatic sign-in and firewall on Linux, are not read yet.",
+  "attack": [],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Lock-Check"
+ },
+ {
+  "id": "phone-check",
+  "name": "Phone-Check",
+  "group": "security",
+  "tagline": "Reads an Android phone's safety settings and shows what could let someone spy",
+  "stack": "Python",
+  "what": "The tool talks to the phone using adb (Android Debug Bridge), a program that lets a computer ask an Android phone questions over USB. It sends a fixed list of read commands, covering the security update date, apps and their installers, accessibility services, notification listeners, device administrators, wireless debugging, screen lock type and encryption. You can also check saved readings from a file.",
+  "results": [],
+  "limits": "Android only. iPhones cannot be checked this way. It does not scan for malware, and an app from a store can still be harmful.",
+  "attack": [
+   "T1056"
+  ],
+  "cat": "harden",
+  "code": "https://github.com/devadd2105-max/Phone-Check"
+ },
+ {
+  "id": "reflex",
+  "name": "Reflex",
+  "group": "security",
+  "tagline": "Turns security alerts into temporary, reversible blocks, behind a strict safety guard",
+  "stack": "Python",
+  "what": "Reflex reads defence-alert/1 lines and matches them against a playbook, a file of rules written in JSON. A rule says which alerts it matches and what action to take: block an address, sinkhole a domain (point its name nowhere), lock an account, isolate a machine, stop a process or quarantine a file. Some rules also need a second piece of evidence before acting.",
+  "results": [],
+  "limits": "It is only as fast and as accurate as the alerts it receives. Its practice weeks were written by the same person as the playbook.",
+  "attack": [
+   "T1071",
+   "T1078",
+   "T1110",
+   "T1190"
+  ],
+  "cat": "harden"
+ },
+ {
+  "id": "live-watch",
+  "name": "Live-Watch",
+  "group": "security",
+  "tagline": "Receives signed alerts from machines as they happen and shows them as incidents",
+  "stack": "Python",
+  "what": "First you create a secret key for each agent. An agent is the small sender on a machine. It follows alert files and sends only new complete lines. It remembers how far it got and moves forward only after the server has accepted them, so a network failure does not lose alerts. It can also start again after being stopped.",
+  "results": [],
+  "limits": "It is one process and one SQLite file, meant for a lab or a few machines. It re-joins only the latest 5,000 alerts.",
+  "attack": [],
+  "cat": "detect",
+  "code": "https://github.com/devadd2105-max/Live-Watch"
+ },
+ {
+  "id": "drill-range",
+  "name": "Drill-Range",
+  "group": "security",
+  "tagline": "Performs harmless imitations of attacks, then scores which tools noticed them",
+  "stack": "Python",
+  "what": "The script imports four neighbouring modules: Proc-Sentry, Backup-Check, Cloud-Lint and Live-Watch. It starts Proc-Sentry's watcher in a background thread, a second line of work running at the same time. It then carries out eight actions, such as running a copied program from a temporary folder, or having a program named like a web server start a shell, the program that runs typed commands.",
+  "results": [],
+  "limits": "The same author wrote the drills and the tools, so passing is not independent proof. It tests only four tools and a small number of behaviours.",
+  "attack": [
+   "T1071.001",
+   "T1105",
+   "T1204.002",
+   "T1486",
+   "T1505.003",
+   "T1571"
+  ],
+  "cat": "teach",
+  "code": "https://github.com/devadd2105-max/Drill-Range"
+ },
+ {
+  "id": "follow-mei",
+  "name": "Follow Mei's Path",
+  "group": "security",
+  "tagline": "An awareness story showing how Singapore data breaches touch one person",
+  "stack": "JavaScript · runs in the browser",
+  "what": "A walk through a map of Singapore with a made-up character, Mei. At each stop it shows what she does there and a real data incident linked to that organisation, while a side panel fills with the details about her that could be exposed.",
+  "results": [],
+  "limits": "Mei is fictional. The story imagines she was caught in every breach, which no one person was.",
+  "attack": [],
+  "code": "https://github.com/devadd2105-max/Follow-Mei-s-Path",
+  "cat": "teach"
  }
 ]
