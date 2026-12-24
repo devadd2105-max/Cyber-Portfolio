@@ -41,7 +41,7 @@ Files that start with `_` are templates and are never published. Drafts are left
 
 Run `python3 tools/build.py` after any change. It writes `assets/data.js` and the page itself inside `index.html`, so everything reads without JavaScript.
 
-The look comes from `assets/theme.css`, a copy of the shared stylesheet in [Cyber-Terminal-Theme](https://github.com/devadd2105-max/Cyber-Terminal-Theme); `assets/site.css` adds the bento layout.
+The look comes from `assets/console.css`, a security-console theme.
 
 ## Tests
 
