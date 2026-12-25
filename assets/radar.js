@@ -22,7 +22,9 @@
     };
 
   // ------------------------------------------------------------ drawing
+  const icon = (id) => `<path class="ic" transform="translate(-12.6 -12.6) scale(1.05)" d="${(window.ICONS || {})[id] || "M7 7h10v10H7z"}"/>`;
   const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [+(Math.cos(a) * r).toFixed(1), +(Math.sin(a) * r).toFixed(1)]; };
+  const narrow = matchMedia("(max-width: 600px)").matches;
   const spot = new Map([[HUB, [0, 0]]]), layerOf = new Map();
   let svg = [80, 130, 180, 230].map((r) => `<circle class="ring" r="${r}"/>`).join("");
   svg += [0, 60, 120, 180, 240, 300].map((d) => `<line class="spoke" x2="${at(d, 230)[0]}" y2="${at(d, 230)[1]}"/>`).join("");
@@ -31,14 +33,16 @@
   layers.forEach((layer, i) => {
     const name = $("h3", layer).textContent;
     const [x, y] = at(i * 60 + 30, 256);
-    svg += `<g class="sec" role="button" tabindex="0" data-sector="${i}" aria-label="Show the ${esc(name)} layer"><text x="${x}" y="${y}" text-anchor="${i < 3 ? "start" : "end"}">${esc(name)}</text></g>`;
+    // on a phone, break "Data & suppliers" after the "&" so the circle can be drawn larger
+    const words = narrow && name.includes("& ") ? [name.slice(0, name.indexOf("& ") + 1), name.slice(name.indexOf("& ") + 2)] : [name];
+    svg += `<g class="sec" role="button" tabindex="0" data-sector="${i}" aria-label="Show the ${esc(name)} layer"><text y="${y - (words.length - 1) * 13}" text-anchor="${i < 3 ? "start" : "end"}">${words.map((w, k) => `<tspan x="${x}" dy="${k ? 27 : 0}">${esc(w)}</tspan>`).join("")}</text></g>`;
     const tools = $$("a", layer);
     tools.forEach((t, n) => {
       const id = t.getAttribute("href").slice("#project-".length);
-      const [px, py] = at(i * 60 + 7 + (n + 0.5) * 46 / tools.length, [196, 122, 158][n % 3]);
+      const [px, py] = at(i * 60 + 7 + (n + 0.5) * 46 / tools.length, [206, 116, 161][n % 3]);
       spot.set(id, [px, py]);
       layerOf.set(id, name);
-      svg += `<a class="blip" href="#project-${id}" data-id="${id}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})"><circle class="hit" r="15"/><rect x="-5" y="-5" width="10" height="10"/><text class="lbl" y="${py < 0 ? -12 : 20}" text-anchor="middle">${esc(t.textContent)}</text></g></a>`;
+      svg += `<a class="blip" href="#project-${id}" data-id="${id}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})"><circle class="hit" r="23"/><circle class="badge" r="19"/>${icon(id)}<text class="lbl" y="${py < 0 ? -26 : 34}" text-anchor="middle">${esc(t.textContent)}</text></g></a>`;
     });
   });
   const hex = [0, 60, 120, 180, 240, 300].map((d) => at(d, 66).join(",")).join(" L");
@@ -49,7 +53,7 @@
   box.className = "radar";
   box.innerHTML = `<div class="modes" role="group" aria-label="What the radar shows">${MODES.map(([k, n]) => `<button type="button" data-mode="${k}">${n}</button>`).join("")}</div>
     <div class="controls"></div>
-    <div class="scope"><svg viewBox="${matchMedia("(max-width: 600px)").matches ? "-485 -285 970 570" : "-390 -285 780 570"}" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout" aria-live="polite"></p></div>
+    <div class="scope"><svg viewBox="${narrow ? "-368 -285 736 570" : "-390 -285 780 570"}" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout" aria-live="polite"></p></div>
     <div class="console" aria-live="polite"></div>`;
   mount.after(box);
   const controls = $(".controls", box), out = $(".console", box), traces = $(".traces", box), readout = $(".readout", box);
@@ -74,18 +78,19 @@
 
   // Keep the names of lit tools from landing on top of each other.
   function spread() {
-    const placed = [];
+    // lit badges count as taken space too
+    const placed = $$(".blip.lit", box).map((b) => { const [x, y] = spot.get(b.dataset.id); return { x, y, w: 38, badge: true }; });
     const lit = $$(".blip.lit", box).map((b) => ({ text: $(".lbl", b), id: b.dataset.id }))
       .sort((p, q) => spot.get(p.id)[1] - spot.get(q.id)[1]);
     for (const { text, id } of lit) {
-      const [x, y] = spot.get(id), w = text.textContent.length * 7.6, home = y < 0 ? -12 : 20;
+      const [x, y] = spot.get(id), w = text.textContent.length * 7.6, home = y < 0 ? -26 : 34;
       let dy = home;
       for (const tryDy of [home, -home + 8, home - 15, home + 15, home - 30, home + 30]) {
         dy = tryDy;
-        if (!placed.some((p) => Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - (y + dy)) < 14)) break;
+        if (!placed.some((p) => Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - (y + dy - 4)) < (p.badge ? 25 : 14))) break;
       }
       text.setAttribute("y", dy);
-      placed.push({ x, y: y + dy, w });
+      placed.push({ x, y: y + dy - 4, w });
     }
   }
 
@@ -179,7 +184,7 @@
     const related = SITE.causes.filter((c) => c.tools.includes(id));
     clear();
     light([id]);
-    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${esc(p.name)}</p>
+    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${(window.ICONS || {})[id] ? `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="${window.ICONS[id]}"/></svg>` : ""}${esc(p.name)}</p>
       <p class="dim">${esc(layerOf.get(id) || "The hub")}</p><p>${esc(p.tagline)}.</p>
       ${p.limits ? `<h4>Limit</h4><p>${esc(p.limits)}</p>` : ""}
       ${related.length ? `<h4>Incident causes it relates to</h4><p>${related.map((c) => `<button type="button" class="pick" data-goto="${esc(c.name)}">${esc(c.name)} ${casesFor(c.name).length}</button>`).join(" ")}</p>` : ""}
