@@ -728,3 +728,5 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 .reveal:hover{background:var(--sig);color:var(--ink)}
 /* the four number boxes on the front page are the same size */
 @media (min-width:981px){.home .stats{grid-auto-rows:1fr}}
+
+#about .portrait{display:block;width:min(200px,60%);height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px}

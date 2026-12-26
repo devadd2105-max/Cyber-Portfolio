@@ -497,6 +497,7 @@ def static_html(site: dict) -> str:
     sk = p["skills"]
     h.append('<section class="bento three" id="about" aria-label="About">')
     h.append(f'<div class="term">{tb("~/about.txt")}<div class="body"><h2>About me</h2>'
+             f'<img class="portrait" src="assets/photos/portrait.webp" width="405" height="523" loading="lazy" alt="Portrait of Balamurugan Devadarshan">'
              f'<p><strong>Balamurugan {esc(p["goes_by"])}</strong>, {esc(p["role"])}, {esc(p["based_in"])}.</p>'
              f'<p>{esc(p["goal"])}</p></div></div>')
     h.append(f'<div class="term">{tb("~/skills")}<div class="body"><h2>Skills</h2>'
