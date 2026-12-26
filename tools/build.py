@@ -320,6 +320,16 @@ def sentinel_html(has_ctf: bool) -> str:
         + "</div></section>")
 
 
+def contact_item(link: dict) -> str:
+    """An address is stored backwards and only put together when the visitor asks, to keep it from spam bots."""
+    if link.get("mail"):
+        user, domain = link["mail"][::-1].split("@")
+        spelled = f'{user} [at] {domain.replace(".", " [dot] ")}'
+        return (f'<li><span class="tag info">MAIL</span><button type="button" class="reveal" data-mail="{esc(link["mail"])}">Reveal email</button>'
+                f'<noscript>{esc(spelled)}</noscript></li>')
+    return f'<li><span class="tag info">LINK</span><a href="{esc(link["url"])}">{esc(link["label"])}</a></li>'
+
+
 def static_html(site: dict) -> str:
     p = site["profile"]
     projects = site["projects"]
@@ -492,7 +502,7 @@ def static_html(site: dict) -> str:
     h.append(f'<div class="term">{tb("~/skills")}<div class="body"><h2>Skills</h2>'
              + "".join(f'<h3>{esc(k[0].upper() + k[1:])}</h3>{chips(v, k)}' for k, v in sk.items()) + "</div></div>")
     h.append(f'<div class="term">{tb("~/contact")}<div class="body"><h2>Contact</h2><ul class="log">'
-             + "".join(f'<li><span class="tag info">LINK</span><a href="{esc(l["url"])}">{esc(l["label"])}</a></li>' for l in p["links"])
+             + "".join(contact_item(l) for l in p["links"])
              + "</ul></div></div></section>")
     return "\n".join(h)
 

@@ -43,8 +43,8 @@ window.SITE = {
   },
   "links": [
    {
-    "label": "balamurugandevadarshan@gmail.com",
-    "url": "mailto:balamurugandevadarshan@gmail.com"
+    "label": "Email",
+    "mail": "moc.liamg@nahsradavednagurumalab"
    },
    {
     "label": "GitHub",
