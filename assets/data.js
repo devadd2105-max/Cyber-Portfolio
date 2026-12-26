@@ -1593,6 +1593,15 @@ window.SITE = {
    "u": "https://mothership.sg/2026/12/mt-alvernia-cybersecurity/"
   },
   {
+   "d": "2026-12-24",
+   "o": "NHG Health",
+   "k": "Method not public",
+   "s": "Critical",
+   "st": "Reported",
+   "w": "Singapore's NHG Health reports data breach affecting 1.1 million individuals",
+   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5"
+  },
+  {
    "d": "2026-12-20",
    "o": "IKEA Singapore (via Yotpo)",
    "k": "Supplier or vendor",
@@ -1600,6 +1609,15 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Review provider breached",
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo"
+  },
+  {
+   "d": "2026-12-20",
+   "o": "Australia's home affairs department",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Australia's home affairs department hit by cyberattack",
+   "u": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZ01WV2JJdTlpaDBGdW9FZ1ZSbDJwUXZLZ0poS2hBZzFhenkyMGh6emZ1Nk55ZzZGR29faUVHWWhzUVkzcnJ6R2tKa0lpNmpjUi16M2tSX1VKZUhLLVVSalZidGVXMFVKWFBtdTA0RUxuMks2VUZ2aHNpMG5pWlk0bVlHZTVuUQ?oc=5"
   },
   {
    "d": "2026-12-18",
@@ -1636,6 +1654,15 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Cloud storage environment breached",
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/personal-data-of-about-38000-drinkiessg-customers-possibly-exposed-after-data-breach"
+  },
+  {
+   "d": "2026-12-17",
+   "o": "Thredd",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Data Breach at Thredd Exposes Bybit Cardholders' Personal Data",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QY1dnLVN6YWJISW92QzdiQ1AzYVp5SFFzOWY1M2ppMkFmUmVsWWhKRFJfbl94SmpNUlhXWHE0b0xiUU5IY1dCY1V4Sm4yT2xfc2dyQ3J3ZktlRDVXdkJLcFBsVm5rVFpuSkFBcU10dXhCWWJmZHE3aWNLMWhhcUE?oc=5"
   },
   {
    "d": "2026-12-16",
