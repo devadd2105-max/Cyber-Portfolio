@@ -17,9 +17,10 @@ IGNORE = ROOT / "content/watch-ignore.txt"
 NOTES = ROOT / "watch-report.md"
 RANSOM = "https://api.ransomware.live/v2/countryvictims/SG"
 NEWS = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-    {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
+    {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak" OR "IT security incident" OR "cybersecurity incident") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
 DAYS = 30  # how far back a run looks
-EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident)"
+EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident|(?:IT |data )?security incident)"
+LOCAL = re.compile(r"straits times|\bcna\b|channel ?news ?asia|mothership|business times|today|asiaone|singapore|ms news", re.I)
 NOT_WORDS = {"becomes", "retailer", "local", "third", "second", "another", "latest", "after", "says", "customers", "data", "over"}
 NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new", "the", "a", "an", "global", "asia", "it", "more"}
 
@@ -121,7 +122,7 @@ def from_ransomware(raw: bytes):
 
 
 def org_from_headline(title: str):
-    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating) [^:]*{EVENT}",
+    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|experiencing|managing|dealing with) [^:]*{EVENT}",
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)
         if m:
@@ -136,13 +137,14 @@ def from_news(raw: bytes):
     rows, unsure = [], []
     for item in ET.fromstring(raw).iter("item"):
         title = clean(item.findtext("title"), 200)
+        publisher = item.findtext("source") or ""
         title = re.sub(r"\s[-–]\s[^-–]{2,40}$", "", title)  # drop the publisher's name
         link = item.findtext("link") or ""
         try:
             when = parsedate_to_datetime(item.findtext("pubDate")).date()
         except (TypeError, ValueError):
             continue
-        if not link.startswith("https://") or not re.search(EVENT, title, re.I) or "singapore" not in title.lower():
+        if not link.startswith("https://") or not re.search(EVENT, title, re.I) or not ("singapore" in title.lower() or LOCAL.search(publisher)):
             continue
         org = org_from_headline(title)
         if org:

@@ -1,7 +1,7 @@
 name: Find new incidents
 on:
   schedule:
-    - cron: "17 23 * * *" # 07:17 in Singapore
+    - cron: "17 */3 * * *" # every three hours
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,11 +22,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Wait if an update is still unreviewed
+      - name: Wait if someone has edited the pending update
         id: pending
         run: |
-          if git rev-parse -q --verify "origin/$BRANCH" >/dev/null && ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
-            echo "An update is waiting on $BRANCH. Merge it or delete the branch."
+          # an untouched update is rebuilt with anything newer; one edited by hand is left alone
+          if git rev-parse -q --verify "origin/$BRANCH" >/dev/null && ! git merge-base --is-ancestor "origin/$BRANCH" HEAD \
+             && [ "$(git log -1 --format=%s "origin/$BRANCH")" != "Add newly found incidents" ]; then
             echo "yes=1" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
@@ -52,4 +53,6 @@ jobs:
           gh pr create --base main --head "$BRANCH" --title "New incidents to review" --body-file "$RUNNER_TEMP/report.md" && exit 0
           # GitHub blocks workflows from opening pull requests unless the repo allows it, so open an issue instead
           { echo "[Review the changes and merge](${{ github.server_url }}/${{ github.repository }}/compare/main...$BRANCH?expand=1)"; echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/issue.md"
-          gh issue create --title "New incidents to review" --body-file "$RUNNER_TEMP/issue.md"
+          open=$(gh issue list --state open --search "New incidents to review in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue edit "$open" --body-file "$RUNNER_TEMP/issue.md"
+          else gh issue create --title "New incidents to review" --body-file "$RUNNER_TEMP/issue.md"; fi

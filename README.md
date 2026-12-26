@@ -54,4 +54,4 @@ Plain HTML, CSS and JavaScript. No framework, no tracking. The only outside file
 
 ## New incidents
 
-`tools/watch.py` runs each morning (`.github/workflows/incidents.yml`). It reads ransomware.live and Google News, scores new rows with the rules on the spreadsheet's "Scoring and notes" sheet, rebuilds the site, and puts the change up for review. Nothing goes live until it is merged. To block a name, add it to `content/watch-ignore.txt`.
+`tools/watch.py` runs every three hours (`.github/workflows/incidents.yml`). It reads ransomware.live and Google News, scores new rows with the rules on the spreadsheet's "Scoring and notes" sheet, rebuilds the site, and puts the change up for review. Nothing goes live until it is merged. To block a name, add it to `content/watch-ignore.txt`.

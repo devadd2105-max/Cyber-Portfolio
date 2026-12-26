@@ -28,6 +28,11 @@ class Watch(unittest.TestCase):
         self.assertIsNone(watch.org_from_headline("Ikea Singapore becomes third local retailer hit by data breach"))
         self.assertEqual(watch.org_from_headline(watch.clean("Singapore\u2019s NHG Health reports data breach")), "NHG Health")
 
+    def test_local_report_without_singapore_in_the_headline(self):
+        feed = (b"<rss><channel><item><title>Mount Alvernia Hospital investigating 'IT security incident' - CNA</title>"
+                b"<link>https://news.google.com/x</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate><source>CNA</source></item></channel></rss>")
+        self.assertEqual([r["org"] for r in watch.from_news(feed)[0]], ["Mount Alvernia Hospital"])
+
     def test_known_and_old_rows_are_skipped(self):
         c = lambda org, d: watch.candidate(org, d, "data breach", "https://x", "Reported", False)
         got = watch.fresh([c("Acme Pte Ltd", TODAY), c("Old Co", datetime.date(2026, 1, 1)), c("New Co", TODAY)],

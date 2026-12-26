@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-26",
+  "org": "Mount Alvernia Hospital",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Undisclosed",
+  "what": "IT security incident; method not disclosed",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Not stated",
+  "sector": "Healthcare",
+  "status": "Confirmed",
+  "source": "https://mothership.sg/2026/12/mt-alvernia-cybersecurity/",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-20",
   "org": "IKEA Singapore (via Yotpo)",
   "severity": "Low",
