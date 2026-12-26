@@ -20,6 +20,7 @@ NEWS = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
     {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
 DAYS = 30  # how far back a run looks
 EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident)"
+NOT_WORDS = {"becomes", "retailer", "local", "third", "second", "another", "latest", "after", "says", "customers", "data", "over"}
 NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new", "the", "a", "an", "global", "asia", "it", "more"}
 
 
@@ -31,7 +32,7 @@ def fetch(url: str) -> bytes:
 
 def clean(text, limit=120) -> str:
     """Outside text becomes plain, short, and can never be read as a spreadsheet formula or a mention."""
-    t = re.sub(r"[\x00-\x1f<>\[\]`|@]+", " ", html.unescape(str(text or "")))
+    t = re.sub(r"[\x00-\x1f<>\[\]`|@]+", " ", html.unescape(str(text or "")).replace("\u2019", "'"))
     return re.sub(r"\s+", " ", t).strip().lstrip("=+-").strip()[:limit]
 
 
@@ -124,8 +125,8 @@ def org_from_headline(title: str):
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)
         if m:
-            name = m[1].strip(" .,'-")
-            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES:
+            name = re.sub(r"^Singapore(?:'s|-based)?\s+", "", m[1].strip(" .,'-"))
+            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES and not NOT_WORDS & set(name.lower().split()):
                 return name
     return None
 
@@ -151,13 +152,18 @@ def from_news(raw: bytes):
     return rows, unsure
 
 
+def same(a: str, b: str) -> bool:
+    """One name, or one containing the other (NHG and NHG Health)."""
+    return a == b or (min(len(a), len(b)) >= 4 and (a.startswith(b) or b.startswith(a)))
+
+
 def fresh(found, known, ignored, today):
     """Recent, not already listed, not ignored, one row per organisation."""
     out, seen = [], set(ignored)
     for c in sorted(found, key=lambda c: (c["status"] == "Claimed", c["date"])):
         k = key(c["org"])
-        old = any(k == other and abs((c["date"] - d).days) < 120 for other, d in known)
-        if k and k not in seen and not old and 0 <= (today - c["date"]).days <= DAYS:
+        old = any(same(k, other) and abs((c["date"] - d).days) < 120 for other, d in known)
+        if k and not any(same(k, s) for s in seen) and not old and 0 <= (today - c["date"]).days <= DAYS:
             out.append(c)
             seen.add(k)
     return out

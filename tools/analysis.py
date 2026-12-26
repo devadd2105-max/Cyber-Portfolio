@@ -15,8 +15,8 @@ DATA_TYPES = [("Names or contact details", r"name|contact|email|phone|mobile|add
               ("NRIC, passport or other ID", r"nric|passport|\bfin\b|ic numbers|id numbers|identity|id documents"),
               ("Bank, card, pay or loan details", r"bank|card (digit|number)|cards|financ|salary|payroll|income|loan|transaction|credit"),
               ("Date of birth", r"birth"), ("Passwords or credentials", r"password|credential")]
-PERSON = ('<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="person" viewBox="0 0 12 20">'
-          '<circle cx="6" cy="3.6" r="3.4"/><path d="M1 20v-8.5Q1 8 4.5 8h3Q11 8 11 11.500V20H8.200v-6H7.500v6h-3v-6h-.7v6z"/></symbol></svg>')
+PERSON = ('<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="person" viewBox="0 0 24 18">'
+          '<path fill-rule="evenodd" d="M3 2a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11H3zM5.5 2.500v8h13v-8zM0 14.500h24v1a2.500 2.500 0 0 1-2.500 2.500h-19A2.500 2.500 0 0 1 0 15.500z"/></symbol></svg>')
 
 
 def pct(a: int, b: int) -> int:
@@ -119,6 +119,12 @@ def counted(inc: list) -> list:
     return sorted(out, key=lambda t: -t[0])
 
 
+def sizes(inc: list) -> list:
+    n = [v for v, _ in counted(inc)]
+    bands = [("Under 1,000", 0, 1_000), ("1,000 to 9,999", 1_000, 10_000), ("10,000 to 99,999", 10_000, 100_000), ("100,000 or more", 100_000, float("inf"))]
+    return [(label, sum(lo <= v < hi for v in n)) for label, lo, hi in bands] + [("No usable figure", len(inc) - len(n))]
+
+
 def fines(inc: list) -> list:
     out, seen = [], {}
     for x in inc:
@@ -146,7 +152,7 @@ def outcome(x: dict) -> str:
     return "Other action or investigation"
 
 
-ABOUT = {"Overview": "The whole list as people", "Causes": "How attackers got in, by year", "Sectors": "Who gets hit, and how badly",
+ABOUT = {"Overview": "Every incident as a system", "Causes": "How attackers got in, by year", "Sectors": "Who gets hit, and how badly",
          "Data and penalties": "What leaked and what it cost", "How far to trust it": "Sources, figures and limits"}
 
 
@@ -173,7 +179,7 @@ def analysis_html(inc: list) -> str:
     g = Counter(grouped_kind(x) for x in inc)
     everyone = sorted(inc, key=lambda x: order.index(grouped_kind(x)))
     overview = (
-        card("Every figure is one incident, coloured by cause",
+        card("Every laptop is one incident, coloured by cause",
              people([(KIND_COLOUR[grouped_kind(x)], f"{x['org']}: {x['kind']}") for x in everyone], f"{n} incidents by cause")
              + legend([(k, g[k], KIND_COLOUR[k]) for k in KINDS], n), wide=True)
         + card("In every ten", in_ten(kinds["Method not public"], n, "never said how it happened")
@@ -207,9 +213,13 @@ def analysis_html(inc: list) -> str:
                ["Fine", "Undertaking to the privacy regulator", "Other action or investigation", "Nothing public yet"],
                ["#e76624", "#338ced", "#00a888", "#56678f"])], str(out["Fine"]), "rows with a fine"),
                "A recent case with nothing public may still be under investigation.")
+        + '<div class="an-col">'
         + card("Largest reported counts", hbars([(re.sub(r" \(.*\)", "", x["org"]) + f", {x['date'][:4]}", v,
                f"{'about ' if x['figq'].startswith('Approx') else ''}{v:,.0f}") for v, x in counted(inc)[:10]], colour="#338ced"),
                "People or records, as reported. Claims and figures given only in words are left out.")
+        + card("How big each incident was", hbars([(label, c, f"{c}") for label, c in sizes(inc)], colour="#00a888"),
+               "People or records per incident. The last bar is claims and incidents with no comparable figure.")
+        + '</div>'
         + card("Fines recorded", hbars([(k, v, f"S${v:,}") for k, v in money], colour="#e76624"),
                f"S${total:,} in total. Fines are often decided years after the incident."))
 

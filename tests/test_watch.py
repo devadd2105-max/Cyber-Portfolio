@@ -25,6 +25,8 @@ class Watch(unittest.TestCase):
     def test_headlines(self):
         self.assertEqual(watch.org_from_headline("Acme Foods hit by ransomware attack in Singapore"), "Acme Foods")
         self.assertIsNone(watch.org_from_headline("Singapore sees more ransomware"))
+        self.assertIsNone(watch.org_from_headline("Ikea Singapore becomes third local retailer hit by data breach"))
+        self.assertEqual(watch.org_from_headline(watch.clean("Singapore\u2019s NHG Health reports data breach")), "NHG Health")
 
     def test_known_and_old_rows_are_skipped(self):
         c = lambda org, d: watch.candidate(org, d, "data breach", "https://x", "Reported", False)
