@@ -203,6 +203,18 @@
   });
   addEventListener("hashchange", route);
 
+  // ------------------------------------------------------ email reveal
+  for (const b of $$(".reveal[data-mail]")) {
+    b.addEventListener("click", () => {
+      const address = [...b.dataset.mail].reverse().join("");
+      const a = document.createElement("a");
+      a.href = "mailto:" + address;
+      a.textContent = address;
+      b.replaceWith(a);
+      a.focus();
+    });
+  }
+
   // ------------------------------------------------------- phone menu
   const cmd = $(".cmd"), menu = $(".menubtn");
   const setMenu = (open) => {
