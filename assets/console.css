@@ -533,7 +533,6 @@ main .t-map>.tb::before,main .t-map>.tb::after{display:none}.sheet h4::first-let
 .home h1 span{font-weight:500}
 main{padding-top:28px}
 
-/
 
 
 
@@ -583,3 +582,24 @@ main{padding-top:28px}
 .web text{fill:var(--tx);font:600 11px var(--sans);text-anchor:middle}.web .thing.shared text{fill:var(--ink)}
 @media (max-width:980px){#flow .radar{grid-template-columns:minmax(0,1fr)}#flow .console{position:static;max-height:460px}}
 @media (max-width:640px){#flow .radar{padding:12px 8px}.map{gap:26px 12px}.zone{padding:8px 6px}.zone.hit-zone{padding:7px 5px}.radar .tool{padding:4px 6px;gap:4px;font-size:.7rem}.map .ic{width:13px;height:13px}}
+
+/* ---- the map takes the full width; details sit under it, only when there is something to say */
+#flow .radar{grid-template-columns:minmax(0,1fr)}
+#flow .console{position:static;align-self:stretch;min-height:0;max-height:none;overflow:visible;scroll-margin:80px 0 12px}
+#flow .radar+.term{display:none}
+#flow .what .lead{margin-bottom:8px}
+#flow .what .steps li{padding:8px 14px}
+@media (min-width:900px){
+  .map{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+  .zone.web{grid-area:1/2;padding:5px 24px}
+  .z-mail{grid-area:2/1}.z-front{grid-area:2/2}.z-net{grid-area:2/3}
+  .z-desk{grid-area:3/1}.z-data{grid-area:3/2}.z-mach{grid-area:3/3}
+  .radar .tool{padding:4px 7px}
+  .radar .hubcore{padding:5px}.hubcore small{display:none}
+  .radar .readout{min-height:0;margin:0 0 6px}
+  #flow .console.replay{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 26px;align-items:start}
+  .console.replay>p{grid-column:1/-1}
+  .console.replay>h4{grid-column:1;grid-row:3;margin-top:0}
+  .console.replay>svg.web{grid-column:1;grid-row:4}
+  .console.replay>ol{grid-column:2;grid-row:3/5}
+}
