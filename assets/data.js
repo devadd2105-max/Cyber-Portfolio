@@ -1590,7 +1590,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Review provider breached",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo"
   },
   {
    "d": "2026-12-19",
@@ -1599,7 +1599,7 @@ window.SITE = {
    "s": "Low",
    "st": "Reported",
    "w": "Listed by tracker",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
   },
   {
    "d": "2026-12-18",
@@ -1608,7 +1608,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Loyalty provider incident",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.misslobang.com/article/beyond-the-vines-data-breach-yotpo-customers-dec-2026"
   },
   {
    "d": "2026-12-18",
@@ -1626,7 +1626,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Cloud storage environment breached",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/personal-data-of-about-38000-drinkiessg-customers-possibly-exposed-after-data-breach"
   },
   {
    "d": "2026-12-16",
@@ -1634,7 +1634,7 @@ window.SITE = {
    "k": "Method not public",
    "s": "Low",
    "st": "Reported",
-   "w": "Listed by tracker",
+   "w": "Listed by tracker (only a roundup link found)",
    "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
   },
   {
@@ -1653,7 +1653,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Archived backup at a former IT vendor",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.malaymail.com/news/singapore/2026/12/16/more-than-six-months-later-singapores-koufu-confirms-eat-app-data-breach/247351"
   },
   {
    "d": "2026-12-15",
@@ -1671,7 +1671,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Customer support systems attacked",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://sg.news.yahoo.com/personal-myrepublic-customers-accessed-cybersecurity-162600888.html"
   },
   {
    "d": "2026-12-12",
@@ -1680,7 +1680,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Flaw in government parking service",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://ask.gov.sg/parkingsg/questions/f5xntzbeejaqqt7oajqgqltm"
   },
   {
    "d": "2026-12-12",
@@ -1689,7 +1689,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "App user information extracted",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://technode.global/2026/12/21/singapore-jewellery-and-pawnbroking-group-aspial-lifestyle-confirms-data-extracted-in-cyber-incident/"
   },
   {
    "d": "2026-12-11",
@@ -1698,7 +1698,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Data downloaded from a service provider",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://sg.news.yahoo.com/swee-lee-hit-data-breach-040537379.html"
   },
   {
    "d": "2026-12-11",
@@ -1707,7 +1707,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Loyalty provider incident",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/data-breach-at-singapore039s-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected"
   },
   {
    "d": "2026-12-10",
@@ -1716,7 +1716,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Booking server run by a third party",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://asianews.network/personal-data-of-about-80000-clients-of-singapore-based-chan-brothers-group-exposed-after-data-breach/"
   },
   {
    "d": "2026-12-06",
@@ -1725,7 +1725,7 @@ window.SITE = {
    "s": "Critical",
    "st": "Confirmed",
    "w": "Cloud environment for support systems accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://asianews.network/passport-data-of-1-7m-passengers-exposed-in-cyberattack-on-singapores-changi-airport-group/"
   },
   {
    "d": "2026-12-05",
@@ -1734,7 +1734,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Part of systems accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://goodyfeed.com/sgcarmart-mycarforum-membership-database-breached-addresses-vehicle-numbers-potentially-exposed/"
   },
   {
    "d": "2026-12-05",
@@ -1743,7 +1743,7 @@ window.SITE = {
    "s": "Low",
    "st": "Claimed",
    "w": "Tracker marks it not confirmed",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.ransomware.live/id/U3RhbmRhcmQgQ2hhcnRlcmVkIFBMQ0BOMG4"
   },
   {
    "d": "2026-12-04",
@@ -1752,7 +1752,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Campus website database accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://sg.news.yahoo.com/unauthorised-party-accessed-assembly-places-063449923.html"
   },
   {
    "d": "2026-12-04",
@@ -1761,7 +1761,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Database environments accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://longbridge.com/news/307860222"
   },
   {
    "d": "2026-12-03",
@@ -1770,7 +1770,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Reported",
    "w": "Listed by tracker as insider incident",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/03/ex-singapore-hospital-staff-jailed-over-2341-unauthorised-computer-searches-for-patients-info"
   },
   {
    "d": "2026-11-30",
@@ -1779,7 +1779,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Account opening and e-statement systems",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://theedgemalaysia.com/node/830751"
   },
   {
    "d": "2026-11-27",
@@ -1788,7 +1788,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Restaurant system accessed 27-28 Nov",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/11/data-of-340000-diners-in-singapore-exposed-in-november-cyberattack-on-restaurant-platform-atlas"
   },
   {
    "d": "2026-11-26",
@@ -1797,7 +1797,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Some systems accessed; MAS raised sector alert afterwards",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis"
   },
   {
    "d": "2026-11-25",
@@ -1806,7 +1806,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Method not stated",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.channelnewsasia.com/singapore/zero1-cybersecurity-incident-customer-data-affected-6604231"
   },
   {
    "d": "2026-11-24",
@@ -1815,7 +1815,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Automated database queries across systems",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.asiaone.com/singapore/jcu-singapore-cyber-incident-data-breach-students"
   },
   {
    "d": "2026-11-12",
@@ -1824,7 +1824,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Advance Care Planning IT system",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/12/data-breaches-patient-care-not-affected-says-singapore039s-health-ministry-agency-for-integrated-care-latest-to-report-cybersecurity-incident"
   },
   {
    "d": "2026-11-11",
@@ -1833,7 +1833,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Limited to one standalone teleconsultation system",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.asiaone.com/singapore/minmed-cybersecurity-incident"
   },
   {
    "d": "2026-11-11",
@@ -1842,7 +1842,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Unauthorised notifications sent to members",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/12/personal-data-of-dementia-singapores-app-users-potentially-exposed-unauthorised-notifications-sent"
   },
   {
    "d": "2026-11-10",
@@ -1851,7 +1851,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Five systems hit via software bugs and configuration",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://mothership.sg/2026/11/sph-media-hit-by-ai-enabled-cyberattacks-subscribers-names-phone-numbers-accessed/"
   },
   {
    "d": "2026-11-10",
@@ -1860,7 +1860,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Flaw in Tappee platform exploited",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.malaymail.com/news/singapore/2026/11/11/cyberattack-on-singapore-school-meal-app-exposes-childrens-personal-data-across-four-schools/242811"
   },
   {
    "d": "2026-11-09",
@@ -1869,7 +1869,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Migrant Worker Primary Care Plan server accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.businesstoday.com.my/2026/11/14/singapores-fullerton-health-cybersecurity-incident-exposed-140000-migrant-workers-health-data/"
   },
   {
    "d": "2026-11-08",
@@ -1878,7 +1878,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Method not disclosed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://sg.news.yahoo.com/local-clothing-brand-second-nature-005723486.html"
   },
   {
    "d": "2026-11-06",
@@ -1887,7 +1887,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Breach on 30 Oct; method not disclosed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://mustsharenews.com/m1-data-breach/"
   },
   {
    "d": "2026-11-06",
@@ -1896,7 +1896,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Unknown third party",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://malaymail.com/news/singapore/2026/11/07/doctor-anywhere-with-over-three-million-users-in-south-east-asia-reports-personal-data-leak-in-singapore/242293"
   },
   {
    "d": "2026-11-03",
@@ -1905,7 +1905,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Reservation supplier accessed",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.thestar.com.my/tech/tech-news/2026/11/04/singapore-airlines-says-46000-booking-records-affected-by-amadeus-breach"
   },
   {
    "d": "2026-11-03",
@@ -1914,7 +1914,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Customer data copied from internal systems",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.marketing-interactive.com/moneysmart-confirms-data-breach-affecting-customers-in-sg-and-hk"
   },
   {
    "d": "2026-10-24",
@@ -1932,7 +1932,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Portal and linked database breached",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.malaymail.com/news/singapore/2026/11/22/ymca-singapore-data-breach-may-have-exposed-details-of-over-13000-youth-programme-participants/244286"
   },
   {
    "d": "2026-09-24",
@@ -1959,7 +1959,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Marketing email showed recipients; came from AI-written code",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://mothership.sg/2026/10/bee-cheng-hiang-members-data-breach-ai/"
   },
   {
    "d": "2026-09-18",
@@ -1968,7 +1968,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Method not disclosed",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://recordowl.com/news/boustead-singapore-overseas-unit-cybersecurity-incident"
   },
   {
    "d": "2026-08-30",
@@ -1977,7 +1977,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Clients include 48 mosques and 4 madrasahs",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://mothership.sg/2026/09/cybersecurity-incident-muis-hr-system/"
   },
   {
    "d": "2026-08-25",
@@ -1995,7 +1995,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Flaw in website or app",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://mothership.sg/2026/07/love-bonito-website-experienced-security-vulnerability-some-customers-personal-info-possibly-exposed/"
   },
   {
    "d": "2026-07-03",
@@ -2004,7 +2004,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Test environment held real, unanonymised data",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.sla.gov.sg/news/press-release/security-incident-involving-an-ibm-managed-cloud-environment-/"
   },
   {
    "d": "2026-06-10",
@@ -2013,7 +2013,7 @@ window.SITE = {
    "s": "Low",
    "st": "Reported",
    "w": "Attacker named by one tracker",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.dpexnetwork.org/news/view/FqVRQaZXYFK8DsQRPFZrGC"
   },
   {
    "d": "2026-06-05",
@@ -2022,7 +2022,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Stolen or weak password (date is PDPC publication)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-olam-group-limited"
   },
   {
    "d": "2026-06-01",
@@ -2031,7 +2031,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Compromised user account; method not disclosed",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.dpexnetwork.org/news/view/cF4izL432th76dqk37wT3S"
   },
   {
    "d": "2026-05-17",
@@ -2040,7 +2040,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Method not disclosed",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://scan.netsecurity.ne.jp/article/2026/05/28/55371.html"
   },
   {
    "d": "2026-05-08",
@@ -2049,7 +2049,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Learning platform breach",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://mustsharenews.com/nus-canvas-global-cyberattack/"
   },
   {
    "d": "2026-05-08",
@@ -2058,7 +2058,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Breach at a vendor",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/08/nus-sim-among-top-singapore-institutions-named-in-global-data-breach-list"
   },
   {
    "d": "2026-05-07",
@@ -2067,7 +2067,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Weak security by managing agent",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.bakermckenzie.com/en/insight/publications/2026/05/singapore-pdpc-decision-emphasises-management-corporations-obligations"
   },
   {
    "d": "2026-04-27",
@@ -2094,7 +2094,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Privacy lapse (date is PDPC publication)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-asia-properties-assets-consultancy-pte-ltd"
   },
   {
    "d": "2026-03-30",
@@ -2103,7 +2103,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd"
   },
   {
    "d": "2026-03-20",
@@ -2112,7 +2112,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.securityweek.com/chip-services-firm-trio-tech-says-subsidiary-hit-by-ransomware/"
   },
   {
    "d": "2026-03-04",
@@ -2121,7 +2121,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.itiger.com/news/2616312585"
   },
   {
    "d": "2026-02-26",
@@ -2130,7 +2130,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Date is PDPC publication; incident earlier",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries"
   },
   {
    "d": "2026-02-26",
@@ -2139,7 +2139,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Date is PDPC publication; incident earlier",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/undertakings/voluntary-undertaking-by-st-francis-methodist-school-international-ltd"
   },
   {
    "d": "2026-02-19",
@@ -2148,7 +2148,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Card issuer data breach",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dcs-card-centre-pte-ltd"
   },
   {
    "d": "2026-02-09",
@@ -2166,7 +2166,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www-web.itiger.com/news/2606216323"
   },
   {
    "d": "2026-01-08",
@@ -2175,7 +2175,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Flaw in cloud HR system (date is disclosure)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-people-central-pte-ltd"
   },
   {
    "d": "2026-01-08",
@@ -2184,7 +2184,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Date is disclosure",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/undertakings/voluntary-undertaking-by-bridgetek-pte-ltd"
   },
   {
    "d": "2025-12-29",
@@ -2193,7 +2193,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Date is first disclosure",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd"
   },
   {
    "d": "2025-12-04",
@@ -2202,7 +2202,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Stolen or weak password",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-delugs-pte-ltd"
   },
   {
    "d": "2025-11-09",
@@ -2211,7 +2211,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Loan applicant data exposed",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-x-star-financial-services-pte-ltd"
   },
   {
    "d": "2025-10-31",
@@ -2220,7 +2220,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Data breach (date is disclosure)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd"
   },
   {
    "d": "2025-10-27",
@@ -2229,7 +2229,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-bud-studio-pte-ltd"
   },
   {
    "d": "2025-10-23",
@@ -2238,7 +2238,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Some data found on dark web",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meinhardt-singapore-pte-ltd"
   },
   {
    "d": "2025-09-08",
@@ -2247,7 +2247,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd"
   },
   {
    "d": "2025-09-04",
@@ -2256,7 +2256,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Unpatched software",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-grace-orchard-school"
   },
   {
    "d": "2025-08-10",
@@ -2265,7 +2265,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-ascentis-pte-ltd"
   },
   {
    "d": "2025-07-15",
@@ -2274,7 +2274,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Data taken and encrypted",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-dleague-pte-ltd-and-subsidiaries"
   },
   {
    "d": "2025-07-14",
@@ -2292,7 +2292,7 @@ window.SITE = {
    "s": "Critical",
    "st": "Confirmed",
    "w": "Weak or stolen password",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://pdpc.gov.sg/all-commissions-decisions/2025/06/breach-of-the-protection-obligation-by-ezynetic"
   },
   {
    "d": "2025-06-26",
@@ -2301,7 +2301,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Stolen or weak password",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-psgourmet-pte-ltd"
   },
   {
    "d": "2025-06-23",
@@ -2310,7 +2310,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Staff data accessed",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-prosegur-singapore-pte-ltd"
   },
   {
    "d": "2025-06-20",
@@ -2319,7 +2319,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Magento flaw exploited; customer database published (date is disclosure)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-goldheart-jewelry-pte-ltd"
   },
   {
    "d": "2025-06-07",
@@ -2328,7 +2328,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Database tables readable and data posted on Discord",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-stepup-sup-pte-ltd"
   },
   {
    "d": "2025-06-03",
@@ -2337,7 +2337,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-rotary-engineering-pte-ltd"
   },
   {
    "d": "2025-05-06",
@@ -2346,7 +2346,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/undertakings/voluntary-undertaking-by-megachem-ltd"
   },
   {
    "d": "2025-04-26",
@@ -2355,7 +2355,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Encrypted several servers",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-kingsmen-creatives-ltd"
   },
   {
    "d": "2025-04-15",
@@ -2364,7 +2364,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-algas-engineering-pte-ltd"
   },
   {
    "d": "2025-04-07",
@@ -2373,7 +2373,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Flaw in a POS and CRM system (date is first disclosure)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
   },
   {
    "d": "2025-04-05",
@@ -2391,7 +2391,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/undertakings/undertaking-by-kleen-pak-products-pte-ltd"
   },
   {
    "d": "2025-02-13",
@@ -2400,7 +2400,7 @@ window.SITE = {
    "s": "Critical",
    "st": "Confirmed",
    "w": "Ransomware attack (date is first disclosure)",
-   "u": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-and-accountability-obligations-by-klp-llp"
   },
   {
    "d": "2025-02-13",
@@ -2409,7 +2409,7 @@ window.SITE = {
    "s": "Low",
    "st": "Confirmed",
    "w": "Breach of personal data",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
   },
   {
    "d": "2025-02-06",
@@ -2418,7 +2418,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Ransomware attack",
-   "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+   "u": "https://www.pdpc.gov.sg/undertakings/undertaking-by-aerospec-supplies-pte-ltd-jobsite-com-pte-ltd"
   },
   {
    "d": "2024-08-04",
@@ -2526,7 +2526,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Weakness from a March 2023 software migration",
-   "u": "https://www.centreforcybersecurity.com/breach-alerts"
+   "u": "https://www.pdpc.gov.sg/news-and-events/press-room/2025/10/pdpc-imposes-financial-penalty-on-marina-bay-sands-for-data-breach"
   },
   {
    "d": "2023-07",
@@ -2607,7 +2607,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Confirmed",
    "w": "Information on employees and operations compromised",
-   "u": "https://icsstrive.com/country/singapore/"
+   "u": "https://links.sgx.com/1.0.0/corporate-announcements/I8LABLP3ZTUR7OJV/730539_Announcement.pdf"
   },
   {
    "d": "2022-07",

@@ -1,0 +1,37 @@
+import datetime, json, sys, unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import watch  # noqa: E402
+
+TODAY = datetime.date(2026, 12, 26)
+
+
+class Watch(unittest.TestCase):
+    def test_scoring_follows_the_sheet(self):
+        scale, sens, disruption, n, _ = watch.score("NRIC numbers of 150,000 customers exposed in ransomware attack", True)
+        self.assertEqual((scale, sens, disruption, n), (3, 3, 2, 150000))
+        self.assertEqual(watch.score("Something happened", False)[:3], (1, 1, 1))
+
+    def test_outside_text_cannot_be_a_formula(self):
+        self.assertFalse(watch.clean('=HYPERLINK("x")').startswith("="))
+
+    def test_leak_site_links_are_refused(self):
+        rows = watch.from_ransomware(json.dumps([
+            {"victim": "Acme", "attackdate": "2026-12-20", "url": "http://abc.onion/x"},
+            {"victim": "Beta", "attackdate": "2026-12-20", "url": "https://www.ransomware.live/id/abc"}]).encode())
+        self.assertEqual([r["org"] for r in rows], ["Beta"])
+
+    def test_headlines(self):
+        self.assertEqual(watch.org_from_headline("Acme Foods hit by ransomware attack in Singapore"), "Acme Foods")
+        self.assertIsNone(watch.org_from_headline("Singapore sees more ransomware"))
+
+    def test_known_and_old_rows_are_skipped(self):
+        c = lambda org, d: watch.candidate(org, d, "data breach", "https://x", "Reported", False)
+        got = watch.fresh([c("Acme Pte Ltd", TODAY), c("Old Co", datetime.date(2026, 1, 1)), c("New Co", TODAY)],
+                          [(watch.key("Acme"), TODAY)], set(), TODAY)
+        self.assertEqual([r["org"] for r in got], ["New Co"])
+
+
+if __name__ == "__main__":
+    unittest.main()

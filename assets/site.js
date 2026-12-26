@@ -53,17 +53,34 @@
   const views = $$(".an-view");
   if (views.length) {
     const bar = $(".an-tabs");
+    let shown = 0;
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "an-next";
     const choose = (i) => {
+      shown = i;
+      next.textContent = i + 1 < views.length ? "Next: " + views[i + 1].dataset.name + " →" : "Back to " + views[0].dataset.name;
       views.forEach((v, n) => { v.hidden = n !== i; });
       [...bar.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
     };
     views.forEach((v, n) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = v.dataset.name;
+      const count = v.querySelectorAll(".an-card").length;
+      [["n", String(n + 1)], ["t", v.dataset.name], ["d", v.dataset.about], ["c", count + (count > 1 ? " charts" : " chart")]].forEach(([cls, text]) => {
+        const s = document.createElement("span");
+        s.className = cls;
+        s.textContent = text;
+        b.append(s);
+      });
       b.addEventListener("click", () => choose(n));
       bar.append(b);
     });
+    next.addEventListener("click", () => {
+      choose((shown + 1) % views.length);
+      bar.scrollIntoView({ block: "start" });
+    });
+    views[views.length - 1].after(next);
     choose(0);
   }
 

@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""Look for new Singapore cyber incidents, score them with the spreadsheet's own rules, and add them.
+
+Sources: ransomware.live (leak-site claims, marked Claimed) and Google News headlines (marked Reported).
+Nothing is published by this script: the GitHub workflow puts its changes on a branch for review.
+    python3 tools/watch.py            # fetch, add rows, rebuild the site
+    python3 tools/watch.py --dry-run  # only show what it would add
+Names in content/watch-ignore.txt (one per line) are never added."""
+import argparse, copy, datetime, html, json, re, subprocess, sys, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SHEET = ROOT / "reports/singapore-cyber-incidents.xlsx"
+IGNORE = ROOT / "content/watch-ignore.txt"
+NOTES = ROOT / "watch-report.md"
+RANSOM = "https://api.ransomware.live/v2/countryvictims/SG"
+NEWS = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+    {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
+DAYS = 30  # how far back a run looks
+EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident)"
+NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new", "the", "a", "an", "global", "asia", "it", "more"}
+
+
+def fetch(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "incident-watch (personal research, one request a day)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read(5_000_000)
+
+
+def clean(text, limit=120) -> str:
+    """Outside text becomes plain, short, and can never be read as a spreadsheet formula or a mention."""
+    t = re.sub(r"[\x00-\x1f<>\[\]`|@]+", " ", html.unescape(str(text or "")))
+    return re.sub(r"\s+", " ", t).strip().lstrip("=+-").strip()[:limit]
+
+
+def key(name: str) -> str:
+    n = re.sub(r"\(.*?\)", " ", name.lower())
+    n = re.sub(r"\.(com|net|org|sg)\b|\b(pte|ltd|limited|llp|inc|group|holdings|singapore|sg)\b", " ", n)
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+# ---------------------------------------------------------------- my analysis, as rules
+def people_count(text: str):
+    m = re.search(r"([\d][\d,.]*)\s*(million|m\b|k\b)?\s*(?:\w+\s){0,2}?(?:people|customers|users|records|accounts|individuals|members|patients|employees)", text, re.I)
+    if not m:
+        return None
+    try:
+        n = float(m[1].replace(",", ""))
+    except ValueError:
+        return None
+    return int(n * {"million": 1e6, "m": 1e6, "k": 1e3}.get((m[2] or "").lower(), 1))
+
+
+def score(text: str, ransomware: bool):
+    """Scale 0-4, data sensitivity 0-3, disruption 0-3: the thresholds on the 'Scoring and notes' sheet."""
+    t, n = text.lower(), people_count(text)
+    scale = 1 if n is None else 4 if n >= 500_000 else 3 if n >= 100_000 else 2 if n >= 10_000 else 1
+    if re.search(r"\b(nric|passport|health|medical|patient|bank|credit card|financial)", t): sens, data = 3, "ID, health or financial details"
+    elif re.search(r"\b(birth|address|employee|salary|payroll)", t): sens, data = 2, "Birth date, address or staff data"
+    elif re.search(r"\b(email|phone|contact|names?)\b", t): sens, data = 1, "Names or contact details"
+    else: sens, data = 1, "Not stated"
+    if re.search(r"nationwide|critical infrastructure|mass outage|power grid|national", t): disruption = 3
+    elif ransomware or re.search(r"disrupt|outage|shut ?down|halted", t): disruption = 2
+    else: disruption = 1
+    return scale, sens, disruption, n, data
+
+
+def attack_type(text: str) -> str:
+    t = text.lower()
+    for pattern, label in ((r"ransom", "Ransomware"), (r"phishing|email compromise", "Phishing"), (r"ddos|denial of service", "DDoS"),
+                           (r"password|credential", "Stolen credentials"), (r"vendor|third[- ]party|supplier", "Vendor breach"),
+                           (r"cloud|bucket|s3\b", "Cloud breach"), (r"state[- ]backed|\bapt\b|unc\d+", "State-linked APT"),
+                           (r"unpatched|vulnerabilit|flaw", "Software flaw")):
+        if re.search(pattern, t):
+            return label
+    return "Data breach"
+
+
+def sector(text: str) -> str:
+    t = text.lower()
+    for pattern, label in ((r"bank|insur|financ|capital|invest|lending|credit", "Finance"), (r"health|clinic|medic|hospital|dental|pharma", "Healthcare"),
+                           (r"school|educat|universit|college|tuition", "Education"), (r"telco|telecom|broadband", "Telecoms"),
+                           (r"retail|shop|store|commerce|fashion|jewel", "Retail"), (r"food|restaurant|beverage|cafe", "Food and beverage"),
+                           (r"software|technology|\btech\b|\bit\b|digital|data cent", "Technology"),
+                           (r"engineer|manufactur|construct|marine|industr", "Industrial"), (r"government|ministry|statutory", "Government")):
+        if re.search(pattern, t):
+            return label
+    return "Other"
+
+
+def candidate(org, when, text, source, status, ransomware, sector_hint=""):
+    scale, sens, disruption, n, data = score(text, ransomware)
+    kind = "Ransomware" if ransomware else attack_type(text)
+    what = "Ransomware group claim, not verified" if status == "Claimed" else clean(text)
+    return {"date": when, "org": org, "type": kind, "what": what, "people": n if n is not None else "Not stated", "data": data,
+            "outcome": "Not stated", "sector": sector(sector_hint + " " + org + " " + text), "status": status,
+            "scale": scale, "sens": sens, "disruption": disruption, "source": source}
+
+
+# ---------------------------------------------------------------- sources
+def day(value: str):
+    try:
+        return datetime.date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
+
+
+def from_ransomware(raw: bytes):
+    out = []
+    for v in json.loads(raw):
+        org = clean(v.get("victim") or v.get("post_title"), 80)
+        when = day(v.get("attackdate") or v.get("discovered") or v.get("published") or "")
+        link = next((u for u in (v.get("url"), v.get("permalink"))
+                     if str(u).startswith(("https://www.ransomware.live/", "https://ransomware.live/"))), None)  # never a leak site
+        if org and when and link:
+            out.append(candidate(org, when, f"ransomware claim against {org}", link, "Claimed", True, clean(v.get("activity"))))
+    return out
+
+
+def org_from_headline(title: str):
+    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating) [^:]*{EVENT}",
+                    rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
+        m = re.search(pattern, title, re.I)
+        if m:
+            name = m[1].strip(" .,'-")
+            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES:
+                return name
+    return None
+
+
+def from_news(raw: bytes):
+    """Returns (rows it is fairly sure of, headlines a person should read)."""
+    rows, unsure = [], []
+    for item in ET.fromstring(raw).iter("item"):
+        title = clean(item.findtext("title"), 200)
+        title = re.sub(r"\s[-–]\s[^-–]{2,40}$", "", title)  # drop the publisher's name
+        link = item.findtext("link") or ""
+        try:
+            when = parsedate_to_datetime(item.findtext("pubDate")).date()
+        except (TypeError, ValueError):
+            continue
+        if not link.startswith("https://") or not re.search(EVENT, title, re.I) or "singapore" not in title.lower():
+            continue
+        org = org_from_headline(title)
+        if org:
+            rows.append(candidate(org, when, title, link, "Reported", bool(re.search("ransom", title, re.I))))
+        else:
+            unsure.append((when, title, link))
+    return rows, unsure
+
+
+def fresh(found, known, ignored, today):
+    """Recent, not already listed, not ignored, one row per organisation."""
+    out, seen = [], set(ignored)
+    for c in sorted(found, key=lambda c: (c["status"] == "Claimed", c["date"])):
+        k = key(c["org"])
+        old = any(k == other and abs((c["date"] - d).days) < 120 for other, d in known)
+        if k and k not in seen and not old and 0 <= (today - c["date"]).days <= DAYS:
+            out.append(c)
+            seen.add(k)
+    return out
+
+
+def append(ws, rows):
+    for c in rows:
+        r = ws.max_row + 1
+        values = [datetime.datetime.combine(c["date"], datetime.time()), c["org"],
+                  f'=IF(O{r}<>"",O{r},IF(D{r}>=8,"Critical",IF(D{r}>=6,"High",IF(D{r}>=4,"Medium","Low"))))', f"=L{r}+M{r}+N{r}",
+                  c["type"], c["what"], c["people"], c["data"], c["outcome"], c["sector"], c["status"],
+                  c["scale"], c["sens"], c["disruption"], None, c["source"]]
+        for col, value in enumerate(values, 1):
+            cell = ws.cell(r, col, value)
+            cell._style = copy.copy(ws.cell(2, col)._style)
+    if ws.auto_filter.ref:
+        ws.auto_filter.ref = f"A1:T{ws.max_row}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    import openpyxl
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
+    found, unsure, failed = [], [], []
+    for name, url, parse in (("ransomware.live", RANSOM, from_ransomware), ("Google News", NEWS, from_news)):
+        try:
+            result = parse(fetch(url))
+            if name == "Google News":
+                found += result[0]
+                unsure = result[1]
+            else:
+                found += result
+        except Exception as e:  # one source being down must not stop the other
+            failed.append(f"{name}: {type(e).__name__}: {e}")
+    if len(failed) == 2:
+        sys.exit("Both sources failed:\n" + "\n".join(failed))
+
+    wb = openpyxl.load_workbook(SHEET)
+    ws = wb["Incidents"]
+    known, links = [], set()
+    for r in ws.iter_rows(min_row=2, values_only=True):
+        if r[0] and r[1]:
+            d = r[0].date() if isinstance(r[0], datetime.datetime) else day(str(r[0])) or day(str(r[0]) + "-01")
+            known.append((key(str(r[1])), d or datetime.date(2000, 1, 1)))
+            links.add(r[15])
+    ignored = {key(l) for l in IGNORE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if IGNORE.exists() else set()
+    new = fresh([c for c in found if c["source"] not in links], known, ignored, today)
+    for c in new:
+        print(f'{c["date"]}  {c["status"]:8}  {c["org"]}  ({c["type"]}, score {c["scale"] + c["sens"] + c["disruption"]})')
+    print(f"{len(new)} new, {len(unsure)} headlines to read by hand", *failed, sep="\n")
+    if args.dry_run or not new:
+        return
+    append(ws, new)
+    wb.save(SHEET)
+    for script in ("credibility.py", "incidents.py", "build.py"):
+        subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
+    NOTES.write_text(
+        f"{len(new)} new row(s), scored by rule. **Open each link and fix or delete wrong rows before merging.**\n\n"
+        + "".join(f'- {c["date"]} [{c["org"]}]({c["source"]}): {c["status"]}, {c["type"]}\n' for c in new)
+        + ("\nHeadlines that may be incidents, not added:\n\n" + "".join(f"- {d} [{t}]({u})\n" for d, t, u in unsure[:20]) if unsure else "")
+        + ("\nSources that failed this run: " + clean("; ".join(failed), 300) + "\n" if failed else ""), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
