@@ -33,6 +33,12 @@ class Watch(unittest.TestCase):
                 b"<link>https://news.google.com/x</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate><source>CNA</source></item></channel></rss>")
         self.assertEqual([r["org"] for r in watch.from_news(feed)[0]], ["Mount Alvernia Hospital"])
 
+    def test_foreign_denied_and_agency_headlines_are_not_published(self):
+        titles = ["Australia's home affairs department investigating data breach", "Acme denies data breach",
+                  "Police investigating ransomware attack"]
+        feed = "".join(f"<item><title>{t}</title><link>https://example.com/a</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate></item>" for t in titles)
+        self.assertEqual(watch.from_news(f"<rss><channel>{feed}</channel></rss>".encode(), True)[0], [])
+
     def test_known_and_old_rows_are_skipped(self):
         c = lambda org, d: watch.candidate(org, d, "data breach", "https://x", "Reported", False)
         got = watch.fresh([c("Acme Pte Ltd", TODAY), c("Old Co", datetime.date(2026, 1, 1)), c("New Co", TODAY)],

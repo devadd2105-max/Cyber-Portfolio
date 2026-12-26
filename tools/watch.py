@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Look for new Singapore cyber incidents, score them with the spreadsheet's own rules, and add them.
 
-Sources: ransomware.live (leak-site claims, marked Claimed) and Google News headlines (marked Reported).
-Nothing is published by this script: the GitHub workflow puts its changes on a branch for review.
+Sources: ransomware.live (leak-site claims, marked Claimed), the news outlets' own feeds and Google News (marked Reported).
+The GitHub workflow publishes what this adds straight to the site, with no review step.
     python3 tools/watch.py            # fetch, add rows, rebuild the site
     python3 tools/watch.py --dry-run  # only show what it would add
 Names in content/watch-ignore.txt (one per line) are never added."""
@@ -18,7 +18,21 @@ NOTES = ROOT / "watch-report.md"
 RANSOM = "https://api.ransomware.live/v2/countryvictims/SG"
 NEWS = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
     {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak" OR "IT security incident" OR "cybersecurity incident") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
+FEEDS = (  # name, feed, True when the feed only carries Singapore stories
+    ("CNA Singapore", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", True),
+    ("CNA latest", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml", False),
+    ("Straits Times Singapore", "https://www.straitstimes.com/news/singapore/rss.xml", True),
+    ("Straits Times tech", "https://www.straitstimes.com/news/tech/rss.xml", False),
+    ("Business Times", "https://www.businesstimes.com.sg/rss/singapore", True),
+    ("Mothership", "https://mothership.sg/feed/", False),
+    ("MustShareNews", "https://mustsharenews.com/feed/", False),
+    ("Yahoo Singapore", "https://sg.news.yahoo.com/rss/", False),
+)
 DAYS = 30  # how far back a run looks
+# rows go live unread, so anything foreign, denied or speculative is left out
+SKIP = re.compile(r"\b(?:australia\w*|malaysia\w*|indonesia\w*|india\w*|china|chinese firm|japan\w*|korea\w*|hong kong|taiwan\w*|thai\w*|vietnam\w*|philippine\w*|"
+                  r"u\.?s\.?|uk|britain|british|europe\w*|russia\w*|canad\w*|denies|denied|no evidence|not affected|unaffected|hoax|fake|warns?|could|might|simulat\w+|exercise)(?!\w)", re.I)
+NOT_ORGS = {"agency", "police", "minister", "ministers", "experts", "government", "firms", "companies", "businesses", "csa", "mas", "imda", "pdpc", "spf", "mha", "mps", "hacker", "scammers", "victims", "court", "man", "woman"}
 EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident|(?:IT |data )?security incident)"
 LOCAL = re.compile(r"straits times|\bcna\b|channel ?news ?asia|mothership|business times|today|asiaone|singapore|ms news", re.I)
 NOT_WORDS = {"becomes", "retailer", "local", "third", "second", "another", "latest", "after", "says", "customers", "data", "over"}
@@ -26,7 +40,7 @@ NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new
 
 
 def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "incident-watch (personal research, one request a day)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "incident-watch (personal research project)"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read(5_000_000)
 
@@ -97,7 +111,7 @@ def candidate(org, when, text, source, status, ransomware, sector_hint=""):
     kind = "Ransomware" if ransomware else attack_type(text)
     what = "Ransomware group claim, not verified" if status == "Claimed" else clean(text)
     return {"date": when, "org": org, "type": kind, "what": what, "people": n if n is not None else "Not stated", "data": data,
-            "outcome": "Not stated", "sector": sector(sector_hint + " " + org + " " + text), "status": status,
+            "outcome": "Added automatically, not checked", "sector": sector(sector_hint + " " + org + " " + text), "status": status,
             "scale": scale, "sens": sens, "disruption": disruption, "source": source}
 
 
@@ -122,29 +136,33 @@ def from_ransomware(raw: bytes):
 
 
 def org_from_headline(title: str):
-    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|experiencing|managing|dealing with) [^:]*{EVENT}",
+    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|experiencing|managing|dealing with) [^:]*{EVENT}",
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)
         if m:
             name = re.sub(r"^Singapore(?:'s|-based)?\s+", "", m[1].strip(" .,'-"))
-            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES and not NOT_WORDS & set(name.lower().split()):
+            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES and not (NOT_WORDS | NOT_ORGS) & set(name.lower().split()):
                 return name
     return None
 
 
-def from_news(raw: bytes):
+def from_news(raw: bytes, local_feed: bool = False):
     """Returns (rows it is fairly sure of, headlines a person should read)."""
     rows, unsure = [], []
     for item in ET.fromstring(raw).iter("item"):
         title = clean(item.findtext("title"), 200)
         publisher = item.findtext("source") or ""
-        title = re.sub(r"\s[-–]\s[^-–]{2,40}$", "", title)  # drop the publisher's name
+        summary = clean(item.findtext("description"), 600)
+        if publisher:
+            title = re.sub(r"\s[-–]\s[^-–]{2,40}$", "", title)  # drop the publisher's name
         link = item.findtext("link") or ""
         try:
             when = parsedate_to_datetime(item.findtext("pubDate")).date()
         except (TypeError, ValueError):
             continue
-        if not link.startswith("https://") or not re.search(EVENT, title, re.I) or not ("singapore" in title.lower() or LOCAL.search(publisher)):
+        if not link.startswith("https://") or not re.search(EVENT, title, re.I) or SKIP.search(title):
+            continue
+        if not (local_feed or LOCAL.search(publisher) or re.search(r"singapore|s'pore", title + " " + summary, re.I)):
             continue
         org = org_from_headline(title)
         if org:
@@ -192,18 +210,18 @@ def main():
     import openpyxl
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
     found, unsure, failed = [], [], []
-    for name, url, parse in (("ransomware.live", RANSOM, from_ransomware), ("Google News", NEWS, from_news)):
+    sources = [(name, url, lambda raw, local=local: from_news(raw, local)) for name, url, local in FEEDS]  # direct links first
+    sources += [("Google News", NEWS, from_news), ("ransomware.live", RANSOM, lambda raw: (from_ransomware(raw), []))]
+    for name, url, parse in sources:
         try:
-            result = parse(fetch(url))
-            if name == "Google News":
-                found += result[0]
-                unsure = result[1]
-            else:
-                found += result
-        except Exception as e:  # one source being down must not stop the other
+            rows, maybe = parse(fetch(url))
+            found += rows
+            unsure += maybe
+            print(f"{name}: ok, {len(rows)} incident headline(s)")
+        except Exception as e:  # one source being down must not stop the others
             failed.append(f"{name}: {type(e).__name__}: {e}")
-    if len(failed) == 2:
-        sys.exit("Both sources failed:\n" + "\n".join(failed))
+    if len(failed) == len(sources):
+        sys.exit("Every source failed:\n" + "\n".join(failed))
 
     wb = openpyxl.load_workbook(SHEET)
     ws = wb["Incidents"]
@@ -224,11 +242,14 @@ def main():
     wb.save(SHEET)
     for script in ("credibility.py", "incidents.py", "build.py"):
         subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
-    NOTES.write_text(
-        f"{len(new)} new row(s), scored by rule. **Open each link and fix or delete wrong rows before merging.**\n\n"
-        + "".join(f'- {c["date"]} [{c["org"]}]({c["source"]}): {c["status"]}, {c["type"]}\n' for c in new)
-        + ("\nHeadlines that may be incidents, not added:\n\n" + "".join(f"- {d} [{t}]({u})\n" for d, t, u in unsure[:20]) if unsure else "")
-        + ("\nSources that failed this run: " + clean("; ".join(failed), 300) + "\n" if failed else ""), encoding="utf-8")
+    bump(ROOT / "index.html")
+    NOTES.write_text(f"{len(new)} row(s) added\n\n" + "".join(f'- {c["date"]} [{c["org"]}]({c["source"]}): {c["status"]}, {c["type"]}\n' for c in new), encoding="utf-8")
+
+
+def bump(page: Path):
+    """New ?v= number, so browsers fetch the new data instead of the cached copy."""
+    text = page.read_text(encoding="utf-8")
+    page.write_text(re.sub(r"\?v=(\d+)", lambda m: f"?v={int(m[1]) + 1}", text), encoding="utf-8")
 
 
 if __name__ == "__main__":

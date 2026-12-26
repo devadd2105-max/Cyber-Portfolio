@@ -1,18 +1,16 @@
 name: Find new incidents
 on:
   schedule:
-    - cron: "17 */3 * * *" # every three hours
+    - cron: "3-59/5 * * * *" # every five minutes, the shortest GitHub allows
   workflow_dispatch:
 permissions:
   contents: write
-  pull-requests: write
-  issues: write
+  pages: write
 concurrency: incidents
 jobs:
   watch:
     runs-on: ubuntu-latest
     env:
-      BRANCH: incidents/update
       GH_TOKEN: ${{ github.token }}
       GIT_AUTHOR_NAME: Balamurugan Devadarshan
       GIT_COMMITTER_NAME: Balamurugan Devadarshan
@@ -21,38 +19,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - name: Wait if someone has edited the pending update
-        id: pending
-        run: |
-          # an untouched update is rebuilt with anything newer; one edited by hand is left alone
-          if git rev-parse -q --verify "origin/$BRANCH" >/dev/null && ! git merge-base --is-ancestor "origin/$BRANCH" HEAD \
-             && [ "$(git log -1 --format=%s "origin/$BRANCH")" != "Add newly found incidents" ]; then
-            echo "yes=1" >> "$GITHUB_OUTPUT"
-          fi
+          ref: main
       - uses: actions/setup-python@v5
-        if: ${{ !steps.pending.outputs.yes }}
         with:
           python-version: "3.12"
       - name: Find, score and rebuild
-        if: ${{ !steps.pending.outputs.yes }}
         run: |
           pip install --quiet openpyxl
           python3 tools/watch.py
-      - name: Put it up for review
-        if: ${{ !steps.pending.outputs.yes }}
+      - name: Publish
         run: |
           [ -f watch-report.md ] || exit 0
           python3 -m unittest discover -s tests
           node --test tests/*.test.js
-          mv watch-report.md "$RUNNER_TEMP/report.md"
-          git checkout -B "$BRANCH"
+          cat watch-report.md >> "$GITHUB_STEP_SUMMARY"
+          rm watch-report.md
           git add reports content assets index.html
           git commit -m "Add newly found incidents"
-          git push --force origin "$BRANCH"
-          gh pr create --base main --head "$BRANCH" --title "New incidents to review" --body-file "$RUNNER_TEMP/report.md" && exit 0
-          # GitHub blocks workflows from opening pull requests unless the repo allows it, so open an issue instead
-          { echo "[Review the changes and merge](${{ github.server_url }}/${{ github.repository }}/compare/main...$BRANCH?expand=1)"; echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/issue.md"
-          open=$(gh issue list --state open --search "New incidents to review in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$open" ]; then gh issue edit "$open" --body-file "$RUNNER_TEMP/issue.md"
-          else gh issue create --title "New incidents to review" --body-file "$RUNNER_TEMP/issue.md"; fi
+          git push origin main # if main moved meanwhile, the next run redoes this
+          # a push made by a workflow does not rebuild Pages on its own
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
