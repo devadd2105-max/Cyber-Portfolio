@@ -17,6 +17,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-24",
+  "org": "NHG Health",
+  "severity": "Critical",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Singapore's NHG Health reports data breach affecting 1.1 million individuals",
+  "people": "1100000",
+  "data": "ID, health or financial details",
+  "outcome": "Not stated",
+  "sector": "Healthcare",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
+ },
+ {
   "date": "2026-12-20",
   "org": "IKEA Singapore (via Yotpo)",
   "severity": "Low",
@@ -30,6 +47,23 @@
   "status": "Confirmed",
   "source": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo",
   "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
+  "date": "2026-12-20",
+  "org": "Australia's home affairs department",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Australia's home affairs department hit by cyberattack",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Not stated",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZ01WV2JJdTlpaDBGdW9FZ1ZSbDJwUXZLZ0poS2hBZzFhenkyMGh6emZ1Nk55ZzZGR29faUVHWWhzUVkzcnJ6R2tKa0lpNmpjUi16M2tSX1VKZUhLLVVSalZidGVXMFVKWFBtdTA0RUxuMks2VUZ2aHNpMG5pWlk0bVlHZTVuUQ?oc=5",
+  "srcclass": "C",
   "dateq": "Day given",
   "figq": "Not stated"
  },
@@ -100,6 +134,23 @@
   "srcclass": "B",
   "dateq": "Day given",
   "figq": "Approximate or bound"
+ },
+ {
+  "date": "2026-12-17",
+  "org": "Thredd",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Data Breach at Thredd Exposes Bybit Cardholders' Personal Data",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Not stated",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QY1dnLVN6YWJISW92QzdiQ1AzYVp5SFFzOWY1M2ppMkFmUmVsWWhKRFJfbl94SmpNUlhXWHE0b0xiUU5IY1dCY1V4Sm4yT2xfc2dyQ3J3ZktlRDVXdkJLcFBsVm5rVFpuSkFBcU10dXhCWWJmZHE3aWNLMWhhcUE?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-16",
