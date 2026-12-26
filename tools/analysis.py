@@ -146,6 +146,10 @@ def outcome(x: dict) -> str:
     return "Other action or investigation"
 
 
+ABOUT = {"Overview": "The whole list as people", "Causes": "How attackers got in, by year", "Sectors": "Who gets hit, and how badly",
+         "Data and penalties": "What leaked and what it cost", "How far to trust it": "Sources, figures and limits"}
+
+
 def analysis_html(inc: list) -> str:
     n = len(inc)
     kinds = Counter(x["kind"] for x in inc)
@@ -215,7 +219,7 @@ def analysis_html(inc: list) -> str:
     trust = (
         card("Where the links go", donut([("Government or regulator", src["A"], "#338ced"), ("News report", src["B"], "#00a888"),
                                           ("Tracker, vendor or other page", src["C"], "#e76624")], str(official), "official"),
-             "This is the weakest point of the list: most links are not official sources.")
+             f"{src['A']} of {n} links are official sources and {src['B']} are news reports. A link shows where to check, not that every figure was checked.")
         + card("How firm the counts are", donut([("Exact figure as reported", figq["Exact figure as reported"], "#338ced"),
                ("Approximate or bound", figq["Approximate or bound"], "#00a888"),
                ("Described in words or mixed", figq["Described in words or mixed"], "#d28e05"),
@@ -230,5 +234,5 @@ def analysis_html(inc: list) -> str:
 
     views = [("Overview", overview), ("Causes", causes), ("Sectors", sectors), ("Data and penalties", impact), ("How far to trust it", trust)]
     return (PERSON + '<h2 class="give">What the list shows</h2>' + tiles_html
-            + '<div class="an-tabs filters" role="group" aria-label="Choose an analysis"></div>'
-            + "".join(f'<div class="an-view" data-name="{esc(k)}"><div class="an-grid">{v}</div></div>' for k, v in views))
+            + '<h3 class="an-pick">Explore the data: five views, tap each one</h3><div class="an-tabs" role="group" aria-label="Choose an analysis"></div>'
+            + "".join(f'<div class="an-view" data-name="{esc(k)}" data-about="{ABOUT[k]}"><div class="an-grid">{v}</div></div>' for k, v in views))

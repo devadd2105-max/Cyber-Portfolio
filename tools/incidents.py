@@ -22,15 +22,20 @@ def kind(t: str, w: str) -> str:
     return "Method not public"
 
 
-rows = []
-for r in openpyxl.load_workbook(ROOT / "reports/singapore-cyber-incidents.xlsx").worksheets[0].iter_rows(min_row=2, max_col=19, values_only=True):
-    date, org, _, _, atype, what, people, data, outcome, sector, status, a, b, c, override, src, srcclass, dateq, figq = r
-    score = a + b + c
-    severity = override or ("Critical" if score >= 8 else "High" if score >= 6 else "Medium" if score >= 4 else "Low")
-    date = date.strftime("%Y-%m-%d") if isinstance(date, datetime.datetime) else str(date)
-    rows.append({"date": date, "org": org, "severity": severity, "kind": kind(atype, what), "type": atype, "what": what,
-                 "people": str(people), "data": data, "outcome": outcome, "sector": sector, "status": status, "source": src,
-                 "srcclass": srcclass[0], "dateq": dateq, "figq": figq})
-rows.sort(key=lambda x: x["date"], reverse=True)
-(ROOT / "content/incidents.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-print(len(rows), "incidents")
+def main():
+    rows = []
+    for r in openpyxl.load_workbook(ROOT / "reports/singapore-cyber-incidents.xlsx").worksheets[0].iter_rows(min_row=2, max_col=19, values_only=True):
+        date, org, _, _, atype, what, people, data, outcome, sector, status, a, b, c, override, src, srcclass, dateq, figq = r
+        score = a + b + c
+        severity = override or ("Critical" if score >= 8 else "High" if score >= 6 else "Medium" if score >= 4 else "Low")
+        date = date.strftime("%Y-%m-%d") if isinstance(date, datetime.datetime) else str(date)
+        rows.append({"date": date, "org": org, "severity": severity, "kind": kind(atype, what), "type": atype, "what": what,
+                     "people": str(people), "data": data, "outcome": outcome, "sector": sector, "status": status, "source": src,
+                     "srcclass": srcclass[0], "dateq": dateq, "figq": figq})
+    rows.sort(key=lambda x: x["date"], reverse=True)
+    (ROOT / "content/incidents.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(len(rows), "incidents")
+
+
+if __name__ == "__main__":
+    main()
