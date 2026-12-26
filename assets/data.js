@@ -126,6 +126,16 @@ window.SITE = {
   "certs": {
    "earned": [
     {
+     "title": "CS50x: Introduction to Computer Science",
+     "by": "Harvard",
+     "when": "Completed"
+    },
+    {
+     "title": "CS50's Introduction to Cybersecurity",
+     "by": "Harvard",
+     "when": "Completed"
+    },
+    {
      "title": "seeNTU Python for Beginners",
      "by": "NTU CCDS",
      "when": "3 Jun 2026"
@@ -140,7 +150,6 @@ window.SITE = {
     "Cisco Introduction to Cybersecurity",
     "Cisco Ethical Hacker",
     "Google Cybersecurity Certificate",
-    "CS50's Introduction to Cybersecurity",
     "Fortinet network security fundamentals",
     "TryHackMe learning paths",
     "picoCTF 2027"

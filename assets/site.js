@@ -49,6 +49,24 @@
     }));
   }
 
+  // ------------------------------------------- incident analysis: one view at a time
+  const views = $$(".an-view");
+  if (views.length) {
+    const bar = $(".an-tabs");
+    const choose = (i) => {
+      views.forEach((v, n) => { v.hidden = n !== i; });
+      [...bar.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    };
+    views.forEach((v, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v.dataset.name;
+      b.addEventListener("click", () => choose(n));
+      bar.append(b);
+    });
+    choose(0);
+  }
+
   // ------------------------------------------- ATT&CK: one tactic at a time
   const tactics = $$(".matrix .tac");
   if (tactics.length) {

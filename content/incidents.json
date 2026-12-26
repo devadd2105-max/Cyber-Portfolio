@@ -11,7 +11,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-19",
@@ -25,7 +28,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Reported",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-18",
@@ -39,7 +45,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-18",
@@ -53,7 +62,10 @@
   "outcome": "Not stated",
   "sector": "Retail/watches",
   "status": "Confirmed",
-  "source": "https://ransomnews.com/rolex-customer-data-breach-2026/"
+  "source": "https://ransomnews.com/rolex-customer-data-breach-2026/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-17",
@@ -67,7 +79,10 @@
   "outcome": "Not stated",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-12-16",
@@ -81,7 +96,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Reported",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-16",
@@ -95,7 +113,10 @@
   "outcome": "Not stated",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://recordowl.com/news/aspial-lifestyle-moneymax-cyber-intrusions-dec-2026"
+  "source": "https://recordowl.com/news/aspial-lifestyle-moneymax-cyber-intrusions-dec-2026",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-15",
@@ -109,7 +130,10 @@
   "outcome": "Not stated",
   "sector": "F&B",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-15",
@@ -123,7 +147,10 @@
   "outcome": "Not stated",
   "sector": "Fintech",
   "status": "Confirmed",
-  "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident"
+  "source": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-14",
@@ -137,7 +164,10 @@
   "outcome": "Not stated",
   "sector": "Telecoms",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-12",
@@ -151,7 +181,10 @@
   "outcome": "Not stated",
   "sector": "Government",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2026-12-12",
@@ -165,7 +198,10 @@
   "outcome": "Not stated",
   "sector": "Retail/finance",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-11",
@@ -179,7 +215,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-11",
@@ -193,7 +232,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-10",
@@ -207,7 +249,10 @@
   "outcome": "Not stated",
   "sector": "Travel",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-12-06",
@@ -221,7 +266,10 @@
   "outcome": "Not stated",
   "sector": "Aviation (critical infrastructure)",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-12-05",
@@ -235,7 +283,10 @@
   "outcome": "Not stated",
   "sector": "Automotive",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-05",
@@ -249,7 +300,10 @@
   "outcome": "Not stated",
   "sector": "Finance",
   "status": "Claimed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-04",
@@ -263,7 +317,10 @@
   "outcome": "Not stated",
   "sector": "Services",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-04",
@@ -277,7 +334,10 @@
   "outcome": "Not stated",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-12-03",
@@ -291,7 +351,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Reported",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-30",
@@ -305,7 +368,10 @@
   "outcome": "MAS heightened alert",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-27",
@@ -319,7 +385,10 @@
   "outcome": "Not stated",
   "sector": "F&B software",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-26",
@@ -333,7 +402,10 @@
   "outcome": "MAS heightened alert",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-25",
@@ -347,7 +419,10 @@
   "outcome": "PDPC investigating",
   "sector": "Telecoms",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-24",
@@ -361,7 +436,10 @@
   "outcome": "Not stated",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-12",
@@ -375,7 +453,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-11",
@@ -389,7 +470,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-11",
@@ -403,7 +487,10 @@
   "outcome": "Contained by app provider",
   "sector": "Healthcare charity",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-10",
@@ -417,7 +504,10 @@
   "outcome": "Not stated",
   "sector": "Media",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-10",
@@ -431,7 +521,10 @@
   "outcome": "Not stated",
   "sector": "Education/food",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-09",
@@ -445,7 +538,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-08",
@@ -459,7 +555,10 @@
   "outcome": "Not stated",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-06",
@@ -473,7 +572,10 @@
   "outcome": "Not stated",
   "sector": "Telecoms",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-06",
@@ -487,7 +589,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-11-03",
@@ -501,7 +606,10 @@
   "outcome": "Not stated",
   "sector": "Aviation",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-11-03",
@@ -515,7 +623,10 @@
   "outcome": "Not stated",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-10-24",
@@ -529,7 +640,10 @@
   "outcome": "CSA monitoring",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://reinasia.com/customers-of-at-least-six-singapore-insurers-caught-in-alliance-medinet-data-breach/"
+  "source": "https://reinasia.com/customers-of-at-least-six-singapore-insurers-caught-in-alliance-medinet-data-breach/",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-10-19",
@@ -543,7 +657,10 @@
   "outcome": "PDPC aware",
   "sector": "Charity",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-09-24",
@@ -557,7 +674,10 @@
   "outcome": "Not stated",
   "sector": "Telecoms",
   "status": "Confirmed",
-  "source": "https://www.malaymail.com/news/singapore/2026/09/28/data-breach-affects-23549-customers-of-singapore-telco-simba-personal-data-protection-commission-investigating/236820"
+  "source": "https://www.malaymail.com/news/singapore/2026/09/28/data-breach-affects-23549-customers-of-singapore-telco-simba-personal-data-protection-commission-investigating/236820",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-09-24",
@@ -571,7 +691,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Claimed",
-  "source": "https://www.dexpose.io/thegentlemen-ransomware-attack-on-charles-keith-pte-ltd/"
+  "source": "https://www.dexpose.io/thegentlemen-ransomware-attack-on-charles-keith-pte-ltd/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-09-21",
@@ -585,7 +708,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "F&B",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-09-18",
@@ -599,7 +725,10 @@
   "outcome": "Not stated",
   "sector": "Engineering",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-08-30",
@@ -613,7 +742,10 @@
   "outcome": "Not stated",
   "sector": "HR/payroll software",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-08-25",
@@ -627,7 +759,10 @@
   "outcome": "Not stated",
   "sector": "Government",
   "status": "Confirmed",
-  "source": "https://www.mccy.gov.sg/about-us/news-and-resources/follow-up-on-data-incident-involving-sg-youth-forum-participants/"
+  "source": "https://www.mccy.gov.sg/about-us/news-and-resources/follow-up-on-data-incident-involving-sg-youth-forum-participants/",
+  "srcclass": "A",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-07-30",
@@ -641,7 +776,10 @@
   "outcome": "Not stated",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-07-03",
@@ -655,7 +793,10 @@
   "outcome": "Not stated",
   "sector": "Government",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-06-10",
@@ -669,7 +810,10 @@
   "outcome": "Not stated",
   "sector": "Education",
   "status": "Reported",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-06-05",
@@ -683,7 +827,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Agri-business",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-06-01",
@@ -697,7 +844,10 @@
   "outcome": "Not stated",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-05-17",
@@ -711,7 +861,10 @@
   "outcome": "Not stated",
   "sector": "Logistics",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-05-08",
@@ -725,7 +878,10 @@
   "outcome": "Not stated",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-05-08",
@@ -739,7 +895,10 @@
   "outcome": "Not stated",
   "sector": "Professional body",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-05-07",
@@ -753,7 +912,10 @@
   "outcome": "Directions, no penalty",
   "sector": "Property management",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2026-04-27",
@@ -767,7 +929,10 @@
   "outcome": "Not stated",
   "sector": "Engineering",
   "status": "Confirmed",
-  "source": "https://theonlinecitizen.com/2026/04/27/cybersecurity-incident-at-mrt-contractor-prompts-probe-systems-access-suspended"
+  "source": "https://theonlinecitizen.com/2026/04/27/cybersecurity-incident-at-mrt-contractor-prompts-probe-systems-access-suspended",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-04-16",
@@ -781,7 +946,10 @@
   "outcome": "Not stated",
   "sector": "Services",
   "status": "Confirmed",
-  "source": "https://www.belfor.com/tw/en/?p=2545"
+  "source": "https://www.belfor.com/tw/en/?p=2545",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-04-09",
@@ -795,7 +963,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Property management",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2026-03-30",
@@ -809,7 +980,10 @@
   "outcome": "PDPC outcome published Nov 2026",
   "sector": "Recruitment",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-03-20",
@@ -823,7 +997,10 @@
   "outcome": "Not stated",
   "sector": "Semiconductor services",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-03-04",
@@ -837,7 +1014,10 @@
   "outcome": "Not stated",
   "sector": "Manufacturing",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-02-26",
@@ -851,7 +1031,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Construction",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-02-26",
@@ -865,7 +1048,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-02-19",
@@ -879,7 +1065,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2026-02-09",
@@ -893,7 +1082,10 @@
   "outcome": "Largest coordinated cyber defence operation",
   "sector": "Telecoms (critical infrastructure)",
   "status": "Confirmed",
-  "source": "https://theonlinecitizen.com/2026/02/09/singapore-says-unc-3886-cyberattack-hit-four-major-telcos-in-2025-but-no-customer-data-stolen"
+  "source": "https://theonlinecitizen.com/2026/02/09/singapore-says-unc-3886-cyberattack-hit-four-major-telcos-in-2025-but-no-customer-data-stolen",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2026-01-26",
@@ -907,7 +1099,10 @@
   "outcome": "Not stated",
   "sector": "Recycling",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2026-01-08",
@@ -921,7 +1116,10 @@
   "outcome": "Fined S$17,500",
   "sector": "HR software",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2026-01-08",
@@ -935,7 +1133,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Electronics",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-12-29",
@@ -949,7 +1150,10 @@
   "outcome": "Fined S$8,750",
   "sector": "B2B e-commerce",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-12-04",
@@ -963,7 +1167,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-11-09",
@@ -977,7 +1184,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-10-31",
@@ -991,7 +1201,10 @@
   "outcome": "Fined S$47,000",
   "sector": "Travel",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-10-27",
@@ -1005,7 +1218,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Design and build",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-10-23",
@@ -1019,7 +1235,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Engineering",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-09-08",
@@ -1033,7 +1252,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Services",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-09-04",
@@ -1047,7 +1269,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-08-10",
@@ -1061,7 +1286,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "CRM software",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-07-15",
@@ -1075,7 +1303,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Luxury retail",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-07-14",
@@ -1089,7 +1320,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Motor retail",
   "status": "Confirmed",
-  "source": "https://www.malaymail.com/news/singapore/2025/08/01/in-singapore-147000-customer-records-exposed-in-cycle-carriage-data-breach/186124"
+  "source": "https://www.malaymail.com/news/singapore/2025/08/01/in-singapore-147000-customer-records-exposed-in-cycle-carriage-data-breach/186124",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-07-03",
@@ -1103,7 +1337,10 @@
   "outcome": "Fined S$17,500",
   "sector": "Software (moneylenders)",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-06-26",
@@ -1117,7 +1354,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "F&B",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-06-23",
@@ -1131,7 +1371,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Security services",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-06-20",
@@ -1145,7 +1388,10 @@
   "outcome": "Fined S$58,000",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-06-07",
@@ -1159,7 +1405,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "IT",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-06-03",
@@ -1173,7 +1422,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Engineering",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-05-06",
@@ -1187,7 +1439,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Manufacturing",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2025-04-26",
@@ -1201,7 +1456,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Services",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-04-15",
@@ -1215,7 +1473,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Manufacturing",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2025-04-07",
@@ -1229,7 +1490,10 @@
   "outcome": "Fined S$17,500",
   "sector": "Software",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2025-04-05",
@@ -1243,7 +1507,10 @@
   "outcome": "Police and CSA investigating",
   "sector": "Finance vendor",
   "status": "Confirmed",
-  "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/"
+  "source": "https://www.csa.gov.sg/news-events/press-releases/joint-media-release-on-ransomware-attack-on-toppan-next-tech-/",
+  "srcclass": "A",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-03-06",
@@ -1257,7 +1524,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Manufacturing",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2025-02-13",
@@ -1271,7 +1541,10 @@
   "outcome": "Fined S$17,500",
   "sector": "Accounting",
   "status": "Confirmed",
-  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened"
+  "source": "https://www.sgai.sg/en/blog/singapore-data-breaches-2026-how-they-happened",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2025-02-13",
@@ -1285,7 +1558,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2025-02-06",
@@ -1299,7 +1575,10 @@
   "outcome": "Undertaking to PDPC",
   "sector": "Services",
   "status": "Confirmed",
-  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
+  "source": "https://fmcybersecurity.com/en/insights/attacks/singapore/",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2024-08-04",
@@ -1313,7 +1592,10 @@
   "outcome": "App removed, contract terminated",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach"
+  "source": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2024-07-23",
@@ -1327,7 +1609,10 @@
   "outcome": "Not stated",
   "sector": "Finance",
   "status": "Claimed",
-  "source": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations"
+  "source": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2024-07-21",
@@ -1341,7 +1626,10 @@
   "outcome": "Not stated",
   "sector": "Government",
   "status": "Claimed",
-  "source": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations"
+  "source": "https://www.cloudsek.com/blog/cybersecurity-in-focus-recent-threats-targeting-singapore-amid-national-day-celebrations",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2024-06",
@@ -1355,7 +1643,10 @@
   "outcome": "Undertaking to PDPC (Oct 2024)",
   "sector": "Telecoms",
   "status": "Claimed",
-  "source": "https://www.govinfosecurity.com/hackers-claim-they-breached-telecom-firm-in-singapore-a-25461"
+  "source": "https://www.govinfosecurity.com/hackers-claim-they-breached-telecom-firm-in-singapore-a-25461",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Not stated"
  },
  {
   "date": "2024-06",
@@ -1369,7 +1660,10 @@
   "outcome": "Not stated",
   "sector": "Telecoms",
   "status": "Reported",
-  "source": "https://www.itiger.com/hant/news/1110203256"
+  "source": "https://www.itiger.com/hant/news/1110203256",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Not stated"
  },
  {
   "date": "2024-05",
@@ -1383,7 +1677,10 @@
   "outcome": "Reported to authorities",
   "sector": "F&B",
   "status": "Confirmed",
-  "source": "https://sg.finance.yahoo.com/news/brief-jumbo-group-says-became-011802227.html"
+  "source": "https://sg.finance.yahoo.com/news/brief-jumbo-group-says-became-011802227.html",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Not stated"
  },
  {
   "date": "2024-05",
@@ -1397,7 +1694,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Reported",
-  "source": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/"
+  "source": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/",
+  "srcclass": "C",
+  "dateq": "Month or year only",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2024-04-09",
@@ -1411,7 +1711,10 @@
   "outcome": "Reported to police, CSA, PDPC",
   "sector": "Legal",
   "status": "Confirmed",
-  "source": "https://en.wikipedia.org/wiki/Shook_Lin_%26_Bok"
+  "source": "https://en.wikipedia.org/wiki/Shook_Lin_%26_Bok",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2024-04",
@@ -1425,7 +1728,10 @@
   "outcome": "Not stated",
   "sector": "Education",
   "status": "Confirmed",
-  "source": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach"
+  "source": "https://en.wikipedia.org/wiki/2024_Mobile_Guardian_security_breach",
+  "srcclass": "C",
+  "dateq": "Month or year only",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2024-02-13",
@@ -1439,7 +1745,10 @@
   "outcome": "Not stated",
   "sector": "Technology",
   "status": "Confirmed",
-  "source": "https://sg.finance.yahoo.com/news/aztech-global-reports-ransomware-attack-051212083.html"
+  "source": "https://sg.finance.yahoo.com/news/aztech-global-reports-ransomware-attack-051212083.html",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2023-11-01",
@@ -1453,7 +1762,10 @@
   "outcome": "Not stated",
   "sector": "Healthcare",
   "status": "Confirmed",
-  "source": "https://therecord.media/singapore-public-health-services-ddos-attack"
+  "source": "https://therecord.media/singapore-public-health-services-ddos-attack",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2023-10-19",
@@ -1467,7 +1779,10 @@
   "outcome": "Fined S$315,000",
   "sector": "Hospitality",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/breach-alerts"
+  "source": "https://www.centreforcybersecurity.com/breach-alerts",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2023-07",
@@ -1481,7 +1796,10 @@
   "outcome": "Fined S$247,000",
   "sector": "Legal",
   "status": "Confirmed",
-  "source": "https://news.theonlinecitizen.com/2026/11/27/pdpc-fines-rajah-and-tann-s-247-000-over-data-breach-affecting-up-to-143-756-people"
+  "source": "https://news.theonlinecitizen.com/2026/11/27/pdpc-fines-rajah-and-tann-s-247-000-over-data-breach-affecting-up-to-143-756-people",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2023-06",
@@ -1495,7 +1813,10 @@
   "outcome": "Part of S$20,000 fine",
   "sector": "Consumer body",
   "status": "Confirmed",
-  "source": "https://www.marketing-interactive.com/case-fined-pdpa-breach"
+  "source": "https://www.marketing-interactive.com/case-fined-pdpa-breach",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2022-12",
@@ -1509,7 +1830,10 @@
   "outcome": "Fined S$9,000",
   "sector": "Recruitment",
   "status": "Confirmed",
-  "source": "https://www.asiaone.com/singapore/9000-fine-manpower-service-firm-which-leaked-data-23950-people"
+  "source": "https://www.asiaone.com/singapore/9000-fine-manpower-service-firm-which-leaked-data-23950-people",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2022-10",
@@ -1523,7 +1847,10 @@
   "outcome": "Part of a combined S$58,000 fine",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://mothership.sg/2024/02/carousell-fined-58k-data-leak/"
+  "source": "https://mothership.sg/2024/02/carousell-fined-58k-data-leak/",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2022-10",
@@ -1537,7 +1864,10 @@
   "outcome": "Part of S$20,000 fine",
   "sector": "Consumer body",
   "status": "Confirmed",
-  "source": "https://www.marketing-interactive.com/case-fined-pdpa-breach"
+  "source": "https://www.marketing-interactive.com/case-fined-pdpa-breach",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Approximate or bound"
  },
  {
   "date": "2022-09",
@@ -1551,7 +1881,10 @@
   "outcome": "Ascentis fined S$10,000",
   "sector": "F&B",
   "status": "Confirmed",
-  "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/GD_Ascentis_12092023.pdf"
+  "source": "https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Commissions-Decisions/GD_Ascentis_12092023.pdf",
+  "srcclass": "A",
+  "dateq": "Month or year only",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2022-09",
@@ -1565,7 +1898,10 @@
   "outcome": "Fined S$178,000 (decision 2026)",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://www.centreforcybersecurity.com/blog/courts-pdpc-fine-ransomware-singapore"
+  "source": "https://www.centreforcybersecurity.com/blog/courts-pdpc-fine-ransomware-singapore",
+  "srcclass": "C",
+  "dateq": "Month or year only",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2022-08",
@@ -1579,7 +1915,10 @@
   "outcome": "Not stated",
   "sector": "Manufacturing",
   "status": "Confirmed",
-  "source": "https://www.thetechoutlook.com/news/security/lockbit-3-0-has-a-new-target-the-singapore-subsidiary-of-meiji/"
+  "source": "https://www.thetechoutlook.com/news/security/lockbit-3-0-has-a-new-target-the-singapore-subsidiary-of-meiji/",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Not stated"
  },
  {
   "date": "2022-08",
@@ -1593,7 +1932,10 @@
   "outcome": "Not stated",
   "sector": "Shipbuilding",
   "status": "Confirmed",
-  "source": "https://icsstrive.com/country/singapore/"
+  "source": "https://icsstrive.com/country/singapore/",
+  "srcclass": "C",
+  "dateq": "Month or year only",
+  "figq": "Not stated"
  },
  {
   "date": "2022-07",
@@ -1607,7 +1949,10 @@
   "outcome": "Part of a combined S$58,000 fine",
   "sector": "E-commerce",
   "status": "Confirmed",
-  "source": "https://theindependent.sg/carousell-fined-s58000-over-2-data-breaches-in-2022-that-affected-millions-across-southeast-asia/"
+  "source": "https://theindependent.sg/carousell-fined-s58000-over-2-data-breaches-in-2022-that-affected-millions-across-southeast-asia/",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Described in words or mixed"
  },
  {
   "date": "2022-06-01",
@@ -1621,7 +1966,10 @@
   "outcome": "Fined S$82,000",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_tokyo_century_leasing_040923.pdf"
+  "source": "https://pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_tokyo_century_leasing_040923.pdf",
+  "srcclass": "A",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
  },
  {
   "date": "2022-01-06",
@@ -1635,7 +1983,10 @@
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Confirmed",
-  "source": "https://cybersecasia.net/news/another-singapore-company-suffers-third-party-data-breach/"
+  "source": "https://cybersecasia.net/news/another-singapore-company-suffers-third-party-data-breach/",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
  },
  {
   "date": "2022-01",
@@ -1649,6 +2000,9 @@
   "outcome": "Police froze 121 accounts, about S$2m recovered",
   "sector": "Finance",
   "status": "Confirmed",
-  "source": "https://sg.news.yahoo.com/phishing-scams-singapore-5020-cases-2021-from-16-in-2017-desmond-tan-084615863.html"
+  "source": "https://sg.news.yahoo.com/phishing-scams-singapore-5020-cases-2021-from-16-in-2017-desmond-tan-084615863.html",
+  "srcclass": "B",
+  "dateq": "Month or year only",
+  "figq": "Described in words or mixed"
  }
 ]

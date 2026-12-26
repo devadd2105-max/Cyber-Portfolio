@@ -603,3 +603,53 @@ main{padding-top:28px}
   .console.replay>svg.web{grid-column:1;grid-row:4}
   .console.replay>ol{grid-column:2;grid-row:3/5}
 }
+
+/* ---- incident analysis */
+.an-tiles{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.an-tiles li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.an-tiles b{display:block;font:800 1.9rem/1.2 var(--head);color:var(--tx)}
+.an-tiles span{font-size:.82rem;color:var(--mu)}
+.an-tabs{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.an-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.an-card{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.an-card.wide{grid-column:1/-1}
+.an-card h3{font:700 1rem var(--head);color:var(--tx);margin:0 0 12px;text-transform:none}
+.an-card figcaption{font-size:.78rem;color:var(--dim);margin-top:10px}
+.an-people{display:flex;flex-wrap:wrap;gap:5px 4px}
+.an-people svg{width:15px;height:25px}
+.an-card>.an-people+.an-key{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px}
+.an-key{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--mu);min-width:0}
+.an-key li{display:flex;align-items:center;gap:8px;padding:2px 0}
+.an-key i{width:10px;height:10px;border-radius:3px;flex:none}
+.an-key span{flex:1}.an-key b{color:var(--tx)}.an-key em{font-style:normal;color:var(--dim);width:3em;text-align:right}
+.an-key.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}.an-key.row span{flex:none}
+.an-ten{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.an-ten:first-of-type{border-top:0}
+.an-ten .an-people{grid-row:span 2;flex-wrap:nowrap}
+.an-ten .an-people svg{width:19px;height:32px}
+.an-ten p{margin:0;color:var(--mu)}.an-ten p b{color:var(--tx);font:800 1.2rem var(--head);margin-right:6px}
+.an-ten small{color:var(--dim);font-size:.76rem}
+.an-donut{display:flex;gap:18px;align-items:center}
+.an-donut svg{width:150px;flex:none;fill:none}
+.an-donut path{stroke-width:15}
+.an-donut text{fill:var(--tx);font:800 15px var(--head);text-anchor:middle}
+.an-donut text.s{fill:var(--dim);font:500 7px var(--sans)}
+.an-donut .an-key{flex:1}
+.an-bars{display:grid;gap:8px}
+.an-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;background:none;border:0;padding:0;text-align:left;font:.82rem var(--sans);color:var(--mu);width:100%}
+.an-bar b{color:var(--tx);white-space:pre}
+.an-bar i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0}
+button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed="true"] span{color:var(--amber)}
+.an-cols{display:flex;gap:14px;align-items:flex-end;height:220px}
+.an-cols>div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.an-cols .stack{width:min(100%,64px);height:calc(100% - 46px);display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.an-cols .stack i{display:block;flex:none}
+.an-cols b{color:var(--tx);font-size:.85rem}.an-cols small{color:var(--dim)}
+.an-scroll{overflow-x:auto}
+.an-heat{width:100%;border-collapse:separate;border-spacing:2px;font-size:.82rem;color:var(--tx)}
+.an-heat th{font-weight:600;color:var(--mu);padding:4px 6px;text-align:center;vertical-align:bottom;font-size:.76rem}
+.an-heat th[scope="row"],.an-heat thead th:first-child{text-align:left;vertical-align:middle}
+.an-heat td{text-align:center;padding:7px 4px;border-radius:4px;min-width:44px}
+.an-heat td.t{color:var(--dim)}
+.an-limits{margin:0;padding-left:18px;color:var(--mu);font-size:.86rem}.an-limits li{margin-bottom:6px}
+@media (max-width:760px){.an-tiles{grid-template-columns:1fr 1fr}.an-grid{grid-template-columns:minmax(0,1fr)}.an-card>.an-people+.an-key{grid-template-columns:1fr}.an-people svg{width:12px;height:20px}.an-ten{grid-template-columns:minmax(0,1fr)}.an-ten .an-people{grid-row:auto}.an-donut{flex-direction:column;align-items:stretch}.an-donut svg{align-self:center}.an-heat{min-width:520px}}
