@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-24",
+  "org": "NHG Health",
+  "severity": "Critical",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Singapore's NHG Health reports data breach affecting 1.1 million individuals",
+  "people": "1100000",
+  "data": "ID, health or financial details",
+  "outcome": "Not stated",
+  "sector": "Healthcare",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
+ },
+ {
   "date": "2026-12-20",
   "org": "IKEA Singapore (via Yotpo)",
   "severity": "Low",
