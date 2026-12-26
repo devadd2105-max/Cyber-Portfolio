@@ -21,6 +21,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analysis import analysis_html
+import inspect
+import watch
 from cases import cases_html  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -246,6 +248,7 @@ def incidents_html(inc: list) -> str:
         f'<p class="lede">My own list of {n} incidents from 2022 to 2026, collected from public sources, and what I read from it. '
         f'{confirmed} are confirmed; the rest are only reported or claimed. It is not complete, and recent years were collected more fully, '
         'so a taller bar does not prove incidents rose.</p>'
+        + watcher_html() +
         '<div class="tools-row">'
         '<input type="search" data-f="q" placeholder="Search organisation or detail" aria-label="Search incidents">'
         + options("All years", "year", [y for y, _ in reversed(years)])
@@ -257,6 +260,22 @@ def incidents_html(inc: list) -> str:
         f"<tbody>{rows}</tbody></table></div>"
         '<p class="small">Check the linked source before relying on a row. Spotted a mistake? Tell me through GitHub and I will correct it.</p>'
         + analysis_html(inc) + '</section>')
+
+
+def watcher_html() -> str:
+    """The automatic finder, described in the Research section. The snippet is read from the code itself."""
+    steps = (("Read", "Checks Singapore news feeds, Google News and ransomware.live."),
+             ("Filter", "Keeps cyber incidents; drops denials, warnings and overseas headlines it recognises."),
+             ("Score", "Rates scale, data sensitivity and disruption to set the severity."),
+             ("Publish", "Updates the spreadsheet and this page on its own."))
+    return ('<div class="what"><p class="lead"><b>I created an incident watcher that finds new cyber attacks automatically.</b> '
+            'It keeps this list current without anyone typing in a row.</p><ol class="steps">'
+            + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
+            + '</ol><p class="aside">It is scheduled every five minutes, and runs can start late. It can miss or misread a story, '
+            'so its rows are marked as not checked.</p>'
+            '<details><summary>See how it scores an incident (Python)</summary>'
+            f'<pre class="cs-code"><code>{esc(inspect.getsource(watch.score))}</code></pre></details>'
+            '<p><a class="btn sec sm" href="https://github.com/devadd2105-max/Cyber-Portfolio/blob/main/tools/watch.py" rel="noopener" target="_blank">Read the full code</a></p></div>')
 
 
 def sentinel_html(has_ctf: bool) -> str:
