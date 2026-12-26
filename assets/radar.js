@@ -1,6 +1,6 @@
-/* The Defence-Hub radar: six layers of tools around the hub, with four ways to use it.
-   Attack replay, the Singapore incident list, ATT&CK stages and a tool search.
-   Every number comes from window.SITE (written by tools/build.py). */
+/* The Defence-Hub network map: a made-up company network with all the tools placed where they
+   would work. Four ways to use it: attack replay, the Singapore incident list, ATT&CK stages and
+   a tool search. Every number comes from window.SITE (written by tools/build.py). */
 (() => {
   "use strict";
   const SITE = window.SITE;
@@ -14,114 +14,182 @@
   const HUB = "defence-hub";
 
     const runs = {
-      "web attack": [["front-gate", "Hostile requests are checked and known attacks refused"], ["file-sentry", "One gets through: the dropped file is noticed"], ["proc-sentry", "A suspicious program starting is reported"], ["reflex", "A temporary, reversible block can be applied"], ["data-guard", "Too many records leaving? Replies are held back"]],
-      "password attack": [["login-shield", "Guessing is spotted and the address blocked"], ["access-audit", "Spraying and stolen sign-ins show up in the logs"], ["reflex", "The alert becomes a temporary block"]],
-      "phishing": [["mail-trace", "The saved email is read and its warning signs explained"], ["scam-check", "A follow-up message is checked for scam signs"], ["access-audit", "A sign-in with the stolen password can be flagged"]],
-      "intruder inside": [["host-watch", "Signs of attack appear in Windows event logs"], ["hop-watch", "Movement from one computer to another is traced"], ["domain-sift", "Look-ups of machine-made domains are spotted"], ["packet-trail", "The traffic capture is replayed in time order"]],
-      "data leak": [["secret-sweep", "Keys left in code are found"], ["data-sweep", "NRIC and card numbers in files are found and masked"], ["leak-watch", "Breached or reused passwords are flagged"], ["data-guard", "Bulk records leaving the website are held back"]],
+      "web attack": [["front-gate", "Hostile requests are checked and known attacks refused", ["Attacker address", "Web server"]], ["file-sentry", "One gets through: the dropped file is noticed", ["Web server"]], ["proc-sentry", "A suspicious program starting is reported", ["Web server"]], ["reflex", "A temporary, reversible block can be applied", ["Attacker address"]], ["data-guard", "Too many records leaving? Replies are held back", ["Attacker address"]]],
+      "password attack": [["login-shield", "Guessing is spotted and the address blocked", ["Attacker address", "Staff account"]], ["access-audit", "Spraying and stolen sign-ins show up in the logs", ["Attacker address", "Staff account"]], ["reflex", "The alert becomes a temporary block", ["Attacker address"]]],
+      "phishing": [["mail-trace", "The saved email is read and its warning signs explained", ["Staff account"]], ["scam-check", "A follow-up message is checked for scam signs", ["Staff account"]], ["access-audit", "A sign-in with the stolen password can be flagged", ["Staff account"]]],
+      "intruder inside": [["host-watch", "Signs of attack appear in Windows event logs", ["Staff laptop"]], ["hop-watch", "Movement from one computer to another is traced", ["Staff laptop", "File server"]], ["domain-sift", "Look-ups of machine-made domains are spotted", ["Staff laptop"]], ["packet-trail", "The traffic capture is replayed in time order", ["Staff laptop", "File server"]]],
+      "data leak": [["secret-sweep", "Keys left in code are found", ["Code repository"]], ["data-sweep", "NRIC and card numbers in files are found and masked", ["File server"]], ["leak-watch", "Breached or reused passwords are flagged", ["Staff account"]], ["data-guard", "Bulk records leaving the website are held back", ["File server"]]],
     };
 
-  // ------------------------------------------------------------ drawing
-  const icon = (id) => `<path class="ic" transform="translate(-12.6 -12.6) scale(1.05)" d="${(window.ICONS || {})[id] || "M7 7h10v10H7z"}"/>`;
-  const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [+(Math.cos(a) * r).toFixed(1), +(Math.sin(a) * r).toFixed(1)]; };
-  const narrow = matchMedia("(max-width: 600px)").matches;
-  const spot = new Map([[HUB, [0, 0]]]), layerOf = new Map();
-  let svg = [80, 130, 180, 230].map((r) => `<circle class="ring" r="${r}"/>`).join("");
-  svg += [0, 60, 120, 180, 240, 300].map((d) => `<line class="spoke" x2="${at(d, 230)[0]}" y2="${at(d, 230)[1]}"/>`).join("");
-  svg += `<g class="sweep">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path fill="#3ee6a8" opacity="${(0.13 - i * 0.015).toFixed(3)}" d="M0 0L${at(-i * 6 - 6, 230)}A230 230 0 0 1 ${at(-i * 6, 230)}Z"/>`).join("")}</g>`;
-  svg += '<g class="traces"></g>';
-  layers.forEach((layer, i) => {
-    const name = $("h3", layer).textContent;
-    const [x, y] = at(i * 60 + 30, 256);
-    // on a phone, break "Data & suppliers" after the "&" so the circle can be drawn larger
-    const words = narrow && name.includes("& ") ? [name.slice(0, name.indexOf("& ") + 1), name.slice(name.indexOf("& ") + 2)] : [name];
-    svg += `<g class="sec" role="button" tabindex="0" data-sector="${i}" aria-label="Show the ${esc(name)} layer"><text y="${y - (words.length - 1) * 13}" text-anchor="${i < 3 ? "start" : "end"}">${words.map((w, k) => `<tspan x="${x}" dy="${k ? 27 : 0}">${esc(w)}</tspan>`).join("")}</text></g>`;
-    const tools = $$("a", layer);
-    tools.forEach((t, n) => {
+  // ------------------------------------------------------------ the network
+  const icon = (id) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${(window.ICONS || {})[id] || "M7 7h10v10H7z"}"/></svg>`;
+  // one zone for each layer, in the order they appear on the page
+  const ZONES = [
+    { key: "front", host: "Public website" },
+    { key: "net", host: "Router and firewall" },
+    { key: "mach", host: "Servers and laptops" },
+    { key: "data", host: "Database and cloud" },
+    { key: "mail", host: "Staff email and phones" },
+    { key: "desk", host: "Security desk" },
+  ];
+  // cables of the pretend company; "report" cables carry alerts to the hub
+  const LINKS = [["web", "front"], ["web", "mail"], ["front", "net"], ["mail", "net"], ["net", "mach"], ["net", "data"], ["mach", "data"], ["mach", "desk", "report"], ["data", "desk", "report"]];
+  const layerOf = new Map(), zoneOf = new Map([[HUB, "desk"]]), ids = [];
+  const zonesHtml = layers.map((layer, i) => {
+    const name = $("h3", layer).textContent, z = ZONES[i];
+    const tools = $$("a", layer).map((t) => {
       const id = t.getAttribute("href").slice("#project-".length);
-      const [px, py] = at(i * 60 + 7 + (n + 0.5) * 46 / tools.length, [206, 116, 161][n % 3]);
-      spot.set(id, [px, py]);
-      layerOf.set(id, name);
-      svg += `<a class="blip" href="#project-${id}" data-id="${id}" aria-label="${esc(t.textContent)}"><g transform="translate(${px} ${py})"><circle class="hit" r="23"/><circle class="badge" r="19"/>${icon(id)}<text class="lbl" y="${py < 0 ? -26 : 34}" text-anchor="middle">${esc(t.textContent)}</text></g></a>`;
-    });
-  });
-  const hex = [0, 60, 120, 180, 240, 300].map((d) => at(d, 66).join(",")).join(" L");
-  svg += `<a class="hub" href="#project-${HUB}" data-id="${HUB}" aria-label="Defence-Hub"><path d="M${hex}Z"/><text text-anchor="middle" y="6">Defence-Hub</text></a>`;
+      ids.push(id); layerOf.set(id, name); zoneOf.set(id, z.key);
+      return `<button type="button" class="tool" data-id="${id}" title="${esc(projects.get(id)?.tagline)}">${icon(id)}<span>${esc(t.textContent)}</span></button>`;
+    }).join("");
+    const hub = z.key === "desk" ? `<button type="button" class="hubcore" data-id="${HUB}">${icon(HUB)}<span><b>Defence-Hub</b><small>joins the alerts into incidents</small></span></button>` : "";
+    return `<section class="zone z-${z.key}" data-zone="${z.key}"><button type="button" class="zhead" data-sector="${i}"><b>${esc(z.host)}</b><small>${esc(name)}</small></button>${hub}<div class="tools">${tools}</div></section>`;
+  }).join("");
 
   const MODES = [["replay", "Attack replay"], ["cases", "Singapore incidents"], ["stages", "Attacker stages"], ["find", "Find a tool"]];
   const box = document.createElement("div");
   box.className = "radar";
   box.innerHTML = `<div class="modes" role="group" aria-label="What the radar shows">${MODES.map(([k, n]) => `<button type="button" data-mode="${k}">${n}</button>`).join("")}</div>
     <div class="controls"></div>
-    <div class="scope"><svg viewBox="${narrow ? "-368 -285 736 570" : "-390 -285 780 570"}" role="group" aria-label="Defence-Hub tools arranged in six layers">${svg}</svg><p class="readout" aria-live="polite"></p></div>
+    <div class="scope"><p class="readout" aria-live="polite"></p><div class="map"><svg class="wires" aria-hidden="true"></svg><div class="zone web" data-zone="web"><b>Internet</b><small>where the attacker starts</small></div>${zonesHtml}</div></div>
     <div class="console" aria-live="polite"></div>`;
   mount.after(box);
-  const controls = $(".controls", box), out = $(".console", box), traces = $(".traces", box), readout = $(".readout", box);
+  const controls = $(".controls", box), out = $(".console", box), map = $(".map", box), wires = $(".wires", box), readout = $(".readout", box);
 
   // ------------------------------------------------------------ helpers
-  const node = (tag, attrs) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
   const blip = (id) => $(`[data-id="${id}"]`, box);
-  const line = (cls, [x1, y1], [x2, y2]) => traces.append(node("line", { class: cls, x1, y1, x2, y2, pathLength: 1 }));
+  const zone = (key) => $(`[data-zone="${key}"]`, map);
   const nameOf = (id) => projects.get(id)?.name || id;
   const pick = (id) => `<button type="button" class="pick" data-pick="${id}">${esc(nameOf(id))}</button>`;
   const chip = (attr, value, label, count, on) => `<button type="button" data-${attr}="${esc(value)}" aria-pressed="${!!on}">${esc(label)}${count === undefined ? "" : ` <b>${count}</b>`}</button>`;
-  function clear() { traces.replaceChildren(); $$(".lit", box).forEach((e) => e.classList.remove("lit")); box.classList.remove("focus", "labels"); readout.textContent = ""; }
-  function light(ids, join = true) {
-    const shown = ids.filter((id) => spot.has(id));
-    for (const id of shown) { blip(id).classList.add("lit"); if (join && id !== HUB) line("alert", spot.get(id), [0, 0]); }
-    box.classList.toggle("focus", shown.length > 0);
-    const n = $$(".blip.lit", box).length;
-    box.classList.toggle("labels", n <= 9);
-    spread();
-    readout.textContent = n ? `${n} of ${spot.size - 1} tools lit` : "";
-  }
 
-  // Keep the names of lit tools from landing on top of each other.
-  function spread() {
-    // lit badges count as taken space too
-    const placed = $$(".blip.lit", box).map((b) => { const [x, y] = spot.get(b.dataset.id); return { x, y, w: 38, badge: true }; });
-    const lit = $$(".blip.lit", box).map((b) => ({ text: $(".lbl", b), id: b.dataset.id }))
-      .sort((p, q) => spot.get(p.id)[1] - spot.get(q.id)[1]);
-    for (const { text, id } of lit) {
-      const [x, y] = spot.get(id), w = text.textContent.length * 7.6, home = y < 0 ? -26 : 34;
-      let dy = home;
-      for (const tryDy of [home, -home + 8, home - 15, home + 15, home - 30, home + 30]) {
-        dy = tryDy;
-        if (!placed.some((p) => Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - (y + dy - 4)) < (p.badge ? 25 : 14))) break;
+  // ------------------------------------------------------------- cables
+  // Each cable runs through the gap between two zones, with right-angle turns.
+  function cable(a, b) {
+    const r = (key) => { const e = zone(key); return { l: e.offsetLeft, t: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }; };
+    const A = r(a), B = r(b);
+    if (Math.abs(A.t - B.t) < 5) { const y = A.t + Math.min(A.h, B.h) / 2; return A.l < B.l ? [[A.l + A.w, y], [B.l, y]] : [[A.l, y], [B.l + B.w, y]]; }
+    const down = A.t < B.t, up = down ? A : B, low = down ? B : A;
+    // the narrower zone decides where the cable drops
+    const narrow = up.w <= low.w ? up : low, wide = narrow === up ? low : up;
+    const x = Math.max(wide.l + 16, Math.min(wide.l + wide.w - 16, narrow.l + narrow.w / 2));
+    const x1 = up === narrow ? narrow.l + narrow.w / 2 : x, x2 = low === narrow ? narrow.l + narrow.w / 2 : x;
+    const mid = (up.t + up.h + low.t) / 2;
+    const pts = [[x1, up.t + up.h], [x1, mid], [x2, mid], [x2, low.t]];
+    return down ? pts : pts.reverse();
+  }
+  // shortest way from one zone to another along the cables
+  function route(from, to) {
+    const seen = new Map([[from, null]]), queue = [from];
+    while (queue.length) {
+      const here = queue.shift();
+      for (const [a, b] of LINKS) {
+        const next = a === here ? b : b === here ? a : null;
+        if (next && !seen.has(next)) { seen.set(next, here); queue.push(next); }
       }
-      text.setAttribute("y", dy);
-      placed.push({ x, y: y + dy - 4, w });
     }
+    const hops = [];
+    for (let k = to; k !== from && seen.get(k); k = seen.get(k)) hops.unshift([seen.get(k), k]);
+    return hops;
+  }
+  const d = (pts) => pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  let trail = []; // [{ cls, from, to, fresh }]
+  function draw_wires() {
+    if (!map.offsetWidth) return;
+    wires.setAttribute("viewBox", `0 0 ${map.offsetWidth} ${map.offsetHeight}`);
+    let svg = LINKS.map(([a, b, kind]) => `<path class="cable ${kind || ""}" d="${d(cable(a, b))}"/>`).join("");
+    for (const t of trail) {
+      const path = route(t.from, t.to).map(([a, b], i) => d(cable(a, b)).replace(/^M/, i ? "L" : "M")).join("");
+      if (!path) continue;
+      const moving = t.fresh && !reduced;
+      svg += `<path class="${t.cls}${moving ? " fresh" : ""}" pathLength="1" d="${path}"/>`;
+      if (moving) svg += `<circle class="packet ${t.cls}" r="6"><animateMotion dur="0.8s" begin="indefinite" fill="freeze" path="${path}"/></circle>`;
+    }
+    wires.innerHTML = svg;
+    $$("animateMotion", wires).forEach((a) => a.beginElement?.());
+  }
+  new ResizeObserver(() => { trail.forEach((t) => (t.fresh = false)); draw_wires(); }).observe(map);
+
+  function clear() {
+    trail = [];
+    $$(".lit,.hit-zone,.on", box).forEach((e) => e.classList.remove("lit", "hit-zone", "on"));
+    box.classList.remove("focus");
+    readout.textContent = "";
+    draw_wires();
+  }
+  function light(list) {
+    const shown = list.filter((id) => zoneOf.has(id));
+    for (const id of shown) { blip(id).classList.add("lit"); zone(zoneOf.get(id)).classList.add("on"); }
+    box.classList.toggle("focus", shown.length > 0);
+    const n = $$(".tool.lit", box).length;
+    readout.textContent = n ? `${n} of ${ids.length} tools lit` : "";
   }
 
   // ------------------------------------------------------ attack replay
-  let run = "web attack", step = 0, timer = 0;
-  const steps = () => [...runs[run], [HUB, "The hub joins the alerts into one ranked incident"]];
+  let run = "web attack", step = 0, timer = 0, drawn = "";
+  const steps = () => [...runs[run], [HUB, "The hub joins alerts that share something and ranks them", []]];
   function stop() { clearInterval(timer); timer = 0; }
+  // the alerts so far, tied to the machine, account or address each one is about
+  function web(done) {
+    const alerts = done.filter(([id]) => id !== HUB);
+    if (!alerts.length) return "";
+    const things = [...new Set(alerts.flatMap((a) => a[2]))], h = Math.max(alerts.length, things.length) * 34;
+    const ya = (i) => (i + 0.5) * h / alerts.length, yt = (i) => (i + 0.5) * h / things.length;
+    const count = (t) => alerts.filter((a) => a[2].includes(t)).length;
+    const lines = alerts.map((a, i) => a[2].map((t) => `<path class="${count(t) > 1 ? "shared" : ""}" d="M118 ${ya(i)}C160 ${ya(i)} 160 ${yt(things.indexOf(t))} 196 ${yt(things.indexOf(t))}"/>`).join("")).join("");
+    const node = (x, y, text, cls) => `<g class="${cls}"><rect x="${x}" y="${y - 13}" width="116" height="26" rx="13"/><text x="${x + 58}" y="${y + 4}">${esc(text)}</text></g>`;
+    return `<h4>How the alerts connect</h4><svg class="web" viewBox="0 0 314 ${h}" role="img" aria-label="Alerts linked to the things they are about">${lines}`
+      + alerts.map((a, i) => node(1, ya(i), nameOf(a[0]), "alert")).join("")
+      + things.map((t, i) => node(197, yt(i), t, count(t) > 1 ? "thing shared" : "thing")).join("") + "</svg>";
+  }
+  // only alerts that share something (directly or through another alert) are joined
+  function headline(alerts) {
+    let groups = [];
+    for (const [, , things] of alerts) {
+      const touching = groups.filter((g) => things.some((t) => g.things.has(t)));
+      groups = groups.filter((g) => !touching.includes(g));
+      groups.push({ n: 1 + touching.reduce((sum, g) => sum + g.n, 0), things: new Set([...things, ...touching.flatMap((g) => [...g.things])]) });
+    }
+    const best = Math.max(...groups.map((g) => g.n));
+    return best === alerts.length ? `One incident, ${best} alerts` : `${best} of ${alerts.length} alerts joined. The rest share nothing yet, so they stay separate.`;
+  }
   function drawReplay() {
+    const fresh = `${run}:${step}` !== drawn && !reduced;
+    drawn = `${run}:${step}`;
+    const done = steps().slice(0, step);
+    // the attack follows the cables; a block from the security desk turns the way in green
+    let at = "web";
+    const path = [];
+    done.forEach(([id], n) => {
+      const z = zoneOf.get(id), last = n === done.length - 1;
+      if (id === HUB) return;
+      if (z === "desk") path.push({ cls: "block", from: "web", to: "front", fresh: fresh && last });
+      else if (z !== at) { path.push({ cls: "attack", from: at, to: z, fresh: fresh && last }); at = z; }
+    });
     clear();
     controls.innerHTML = `<div class="chips">${Object.keys(runs).map((k) => chip("run", k, k[0].toUpperCase() + k.slice(1), undefined, k === run)).join("")}</div>
       <div class="player">${chip("do", "back", "Back")}${chip("do", "play", timer ? "Pause" : "Play", undefined, true)}${chip("do", "next", "Next")}<span>Step ${step} of ${steps().length}</span></div>`;
-    let from = null;
-    const done = steps().slice(0, step);
-    done.forEach(([id]) => {
-      if (id === HUB) return;
-      const p = spot.get(id);
-      if (!from) { const len = Math.hypot(...p) || 1; from = [p[0] / len * 262, p[1] / len * 262]; }
-      line("attack", from, p);
-      from = p;
-    });
     light(done.map(([id]) => id));
-    out.innerHTML = `<p class="dim">Illustration only. Any layer can miss.</p>` + (done.length
-      ? `<ol>${done.map(([id, text], n) => `<li${n === done.length - 1 ? ' class="now"' : ""}>${pick(id)} ${esc(text)}</li>`).join("")}</ol>`
-      : "<p>Press Play, or Next to go one step at a time.</p>");
-    out.scrollTop = out.scrollHeight;
+    if (done.length) {
+      const [id, text] = done[done.length - 1];
+      zone(zoneOf.get(id)).classList.add("hit-zone");
+      readout.textContent = `${nameOf(id)}: ${text}`;
+    }
+    trail = path;
+    draw_wires();
+    const joined = step === steps().length;
+    out.innerHTML = `<p class="dim">A made-up company, to show the idea. Any layer can miss.</p>` + (done.length
+      ? (joined ? `<p class="incident">${headline(done.slice(0, -1))}</p>` : "") + web(done)
+        + `<ol>${done.map(([id, text], n) => `<li${n === done.length - 1 ? ' class="now"' : ""}>${pick(id)} ${esc(text)}</li>`).join("")}</ol>`
+      : "<p>Press Play to send an attack through the network, or Next to go one step at a time.</p>");
+    out.scrollTop = joined ? 0 : out.scrollHeight;
   }
   function play() {
     if (step >= steps().length) step = 0;
+    drawn = "";
     if (reduced) { step = steps().length; drawReplay(); return; }
     const tick = () => { step += 1; if (step >= steps().length) stop(); drawReplay(); };
-    timer = setInterval(tick, 1200);
+    timer = setInterval(tick, 1600);
     tick();
   }
 
@@ -152,11 +220,11 @@
     clear();
     const t = tactics[stage];
     const rows = t.techniques.map(([id, name]) => [id, name, SITE.projects.filter((p) => (p.attack || []).includes(id)).map((p) => p.id)]);
-    const ids = [...new Set(rows.flatMap((r) => r[2]))].filter((id) => spot.has(id));
+    const ids = [...new Set(rows.flatMap((r) => r[2]))].filter((id) => zoneOf.has(id));
     controls.innerHTML = `<div class="chips">${tactics.map((x, i) => chip("stage", i, x.tactic, undefined, i === stage)).join("")}</div>`;
     light(ids);
     out.innerHTML = `<p class="name">${esc(t.tactic)}</p><p class="dim">${rows.length} mapped techniques · ${ids.length} tools. This is what my tools map to, not all of ATT&amp;CK.</p>`
-      + `<ul>${rows.map(([id, name, tools]) => `<li><code>${esc(id)}</code> ${esc(name)}<br>${tools.filter((x) => spot.has(x)).map(pick).join(" ")}</li>`).join("")}</ul>`;
+      + `<ul>${rows.map(([id, name, tools]) => `<li><code>${esc(id)}</code> ${esc(name)}<br>${tools.filter((x) => zoneOf.has(x)).map(pick).join(" ")}</li>`).join("")}</ul>`;
     out.scrollTop = 0;
   }
 
@@ -166,7 +234,7 @@
   function results() {
     clear();
     const q = query.toLowerCase().trim();
-    const hits = q ? [...spot.keys()].filter((id) => { const p = projects.get(id); return [p.name, p.tagline, p.what, p.stack, ...(p.attack || [])].join(" ").toLowerCase().includes(q); }) : [];
+    const hits = q ? [...zoneOf.keys()].filter((id) => { const p = projects.get(id); return [p.name, p.tagline, p.what, p.stack, ...(p.attack || [])].join(" ").toLowerCase().includes(q); }) : [];
     light(hits);
     out.innerHTML = !q ? "<p>Type a problem, a word or an ATT&amp;CK number, such as <code>T1110</code>.</p>"
       : hits.length ? `<ul>${hits.map((id) => `<li>${pick(id)} ${esc(projects.get(id).tagline)}</li>`).join("")}</ul>` : `<p>No tool mentions “${esc(query)}”.</p>`;
@@ -184,7 +252,7 @@
     const related = SITE.causes.filter((c) => c.tools.includes(id));
     clear();
     light([id]);
-    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${(window.ICONS || {})[id] ? `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="${window.ICONS[id]}"/></svg>` : ""}${esc(p.name)}</p>
+    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${icon(id)}${esc(p.name)}</p>
       <p class="dim">${esc(layerOf.get(id) || "The hub")}</p><p>${esc(p.tagline)}.</p>
       ${p.limits ? `<h4>Limit</h4><p>${esc(p.limits)}</p>` : ""}
       ${related.length ? `<h4>Incident causes it relates to</h4><p>${related.map((c) => `<button type="button" class="pick" data-goto="${esc(c.name)}">${esc(c.name)} ${casesFor(c.name).length}</button>`).join(" ")}</p>` : ""}
@@ -213,7 +281,7 @@
     draw();
   }
   box.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-mode],[data-run],[data-do],[data-cause],[data-stage],[data-idea],[data-pick],[data-goto],[data-sector],a[data-id]");
+    const t = e.target.closest("[data-mode],[data-run],[data-do],[data-cause],[data-stage],[data-idea],[data-pick],[data-goto],[data-sector],[data-id]");
     if (!t || t === box) return;
     const d = t.dataset;
     if (d.id) { e.preventDefault(); tool(d.id); }
