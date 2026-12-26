@@ -74,7 +74,7 @@ def detection():
                 "10 disguised commands: 4 caught before, 6 after, 4 still missed", [
         ("Scope", f"<p>{a(GH + 'Host-Watch', 'Host-Watch')} reads Windows event logs and raises alerts. Attackers disguise commands so "
                   "text rules do not match, for example when clearing the Security log to hide their tracks "
-                  f"({a('https://attack.mitre.org/techniques/T1070/001/', 'ATT&amp;CK T1070.001')}).</p>"),
+                  f"({a('https://attack.mitre.org/techniques/T1685/005/', 'ATT&amp;CK T1685.005')}).</p>"),
         ("Method", "<p>Ten ways of writing the same hostile commands are kept in one script, so any rule change can be measured.</p>"
                    + code('python3 scripts/hard_cases.py\n\nwevtutil cl Security      # the plain command\nwev^tutil cl Security     # cmd.exe drops the ^ and runs the same thing')),
         ("Root cause", "<p><b>Medium severity.</b> The rules matched the command line as written. Windows runs it after removing a lone "

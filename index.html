@@ -12,7 +12,7 @@
 <meta property="og:description" content="My cybersecurity portfolio: my expertise, passion and interest in the field.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/console.css?v=50">
+<link rel="stylesheet" href="assets/console.css?v=51">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -199,7 +199,7 @@ unshare -n sh lab2.sh guarded     # plus Data-Guard</code></pre></div><div class
     flags timeout
     elements = { 11.1.8.1 timeout 10m }
   }
-}</code></pre></div><div class="cs-part"><h4>Root cause</h4><p><b>High severity.</b> The first defences judge what comes in. Four attacks looked like ordinary requests: a payload wrapped in the shop's own encoding, a correct or stolen password, and record numbers asked for slowly enough or from several addresses. Fast number walking was cut only after 120 records.</p></div><div class="cs-part"><h4>Fix</h4><p>Data-Guard checks what goes out instead. It counts how many people's records each reply carries and holds the reply once a visitor passes 20, or all visitors together pass 100, in an hour.</p></div><div class="cs-part"><h4>Retest</h4><p>Rerun on 26 Dec 2026 with the same results as the published <a href="https://github.com/devadd2105-max/Defence-Hub/blob/main/reports/live-attack-test.md" rel="noopener" target="_blank">test report</a>. Eight of the ten attacks got nothing; the two number-walking attacks still got 20 and 100.</p></div><div class="cs-part"><h4>Limits</h4><p>Data-Guard was written after seeing what got through, so this shows it closes those holes, not how it handles new ones. 100 records still left in one case. Encoded or encrypted replies would pass unseen. The real fix is in the shop: parameterised queries, an ownership check on each record and a second sign-in factor for admins.</p></div></div></details><details class="cs" id="case-detection"><summary><span class="n">Case 2 · Detection engineering</span><span class="t">Closing a gap in Windows log detection</span><span class="r">10 disguised commands: 4 caught before, 6 after, 4 still missed</span><span class="o"></span></summary><div class="cs-body"><div class="cs-part"><h4>Scope</h4><p><a href="https://github.com/devadd2105-max/Host-Watch" rel="noopener" target="_blank">Host-Watch</a> reads Windows event logs and raises alerts. Attackers disguise commands so text rules do not match, for example when clearing the Security log to hide their tracks (<a href="https://attack.mitre.org/techniques/T1070/001/" rel="noopener" target="_blank">ATT&amp;CK T1070.001</a>).</p></div><div class="cs-part"><h4>Method</h4><p>Ten ways of writing the same hostile commands are kept in one script, so any rule change can be measured.</p><pre class="cs-code"><code>python3 scripts/hard_cases.py
+}</code></pre></div><div class="cs-part"><h4>Root cause</h4><p><b>High severity.</b> The first defences judge what comes in. Four attacks looked like ordinary requests: a payload wrapped in the shop's own encoding, a correct or stolen password, and record numbers asked for slowly enough or from several addresses. Fast number walking was cut only after 120 records.</p></div><div class="cs-part"><h4>Fix</h4><p>Data-Guard checks what goes out instead. It counts how many people's records each reply carries and holds the reply once a visitor passes 20, or all visitors together pass 100, in an hour.</p></div><div class="cs-part"><h4>Retest</h4><p>Rerun on 26 Dec 2026 with the same results as the published <a href="https://github.com/devadd2105-max/Defence-Hub/blob/main/reports/live-attack-test.md" rel="noopener" target="_blank">test report</a>. Eight of the ten attacks got nothing; the two number-walking attacks still got 20 and 100.</p></div><div class="cs-part"><h4>Limits</h4><p>Data-Guard was written after seeing what got through, so this shows it closes those holes, not how it handles new ones. 100 records still left in one case. Encoded or encrypted replies would pass unseen. The real fix is in the shop: parameterised queries, an ownership check on each record and a second sign-in factor for admins.</p></div></div></details><details class="cs" id="case-detection"><summary><span class="n">Case 2 · Detection engineering</span><span class="t">Closing a gap in Windows log detection</span><span class="r">10 disguised commands: 4 caught before, 6 after, 4 still missed</span><span class="o"></span></summary><div class="cs-body"><div class="cs-part"><h4>Scope</h4><p><a href="https://github.com/devadd2105-max/Host-Watch" rel="noopener" target="_blank">Host-Watch</a> reads Windows event logs and raises alerts. Attackers disguise commands so text rules do not match, for example when clearing the Security log to hide their tracks (<a href="https://attack.mitre.org/techniques/T1685/005/" rel="noopener" target="_blank">ATT&amp;CK T1685.005</a>).</p></div><div class="cs-part"><h4>Method</h4><p>Ten ways of writing the same hostile commands are kept in one script, so any rule change can be measured.</p><pre class="cs-code"><code>python3 scripts/hard_cases.py
 
 wevtutil cl Security      # the plain command
 wev^tutil cl Security     # cmd.exe drops the ^ and runs the same thing</code></pre></div><div class="cs-part"><h4>Root cause</h4><p><b>Medium severity.</b> The rules matched the command line as written. Windows runs it after removing a lone caret, so the log held text the rule did not recognise.</p></div><div class="cs-part"><h4>Fix</h4><p>Read the command the way cmd.exe does before matching. The alert still shows the original line, so the disguise is visible.</p><pre class="cs-code"><code>def uncaret(cmd):
@@ -242,10 +242,10 @@ wev^tutil cl Security     # cmd.exe drops the ^ and runs the same thing</code></
   <span>Built by Balamurugan <b>Devadarshan</b></span>
   <span><a href="https://devadd2105-max.github.io/">Main portfolio</a> · <a href="https://github.com/devadd2105-max">GitHub</a> · <a href="https://github.com/devadd2105-max/Cyber-Portfolio">Source</a></span>
 </div></footer>
-<script src="assets/data.js?v=50"></script>
-<script src="assets/pyexpr.js?v=50"></script>
-<script src="assets/site.js?v=50"></script>
-<script src="assets/icons.js?v=50"></script>
-<script src="assets/radar.js?v=50"></script>
+<script src="assets/data.js?v=51"></script>
+<script src="assets/pyexpr.js?v=51"></script>
+<script src="assets/site.js?v=51"></script>
+<script src="assets/icons.js?v=51"></script>
+<script src="assets/radar.js?v=51"></script>
 </body>
 </html>
