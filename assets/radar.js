@@ -32,8 +32,12 @@
     { key: "mail", host: "Staff email and phones" },
     { key: "desk", host: "Security desk" },
   ];
-  // cables of the pretend company; "report" cables carry alerts to the hub
-  const LINKS = [["web", "front"], ["web", "mail"], ["front", "net"], ["mail", "net"], ["net", "mach"], ["net", "data"], ["mach", "data"], ["mach", "desk", "report"], ["data", "desk", "report"]];
+  // cables of the pretend company; "report" cables carry alerts to the hub.
+  // Wide screens lay the zones out in two rows, narrow ones stack them.
+  const WIDE = matchMedia("(min-width: 900px)");
+  const WIDE_LINKS = [["web", "front"], ["web", "mail"], ["mail", "front"], ["front", "net"], ["net", "mach"], ["mach", "data"], ["front", "data"], ["data", "desk", "report"], ["mail", "desk", "report"]];
+  const TALL_LINKS = [["web", "front"], ["web", "mail"], ["front", "net"], ["mail", "net"], ["net", "mach"], ["net", "data"], ["mach", "data"], ["mach", "desk", "report"], ["data", "desk", "report"]];
+  const links = () => (WIDE.matches ? WIDE_LINKS : TALL_LINKS);
   const layerOf = new Map(), zoneOf = new Map([[HUB, "desk"]]), ids = [];
   const zonesHtml = layers.map((layer, i) => {
     const name = $("h3", layer).textContent, z = ZONES[i];
@@ -83,7 +87,7 @@
     const seen = new Map([[from, null]]), queue = [from];
     while (queue.length) {
       const here = queue.shift();
-      for (const [a, b] of LINKS) {
+      for (const [a, b] of links()) {
         const next = a === here ? b : b === here ? a : null;
         if (next && !seen.has(next)) { seen.set(next, here); queue.push(next); }
       }
@@ -97,7 +101,7 @@
   function draw_wires() {
     if (!map.offsetWidth) return;
     wires.setAttribute("viewBox", `0 0 ${map.offsetWidth} ${map.offsetHeight}`);
-    let svg = LINKS.map(([a, b, kind]) => `<path class="cable ${kind || ""}" d="${d(cable(a, b))}"/>`).join("");
+    let svg = links().map(([a, b, kind]) => `<path class="cable ${kind || ""}" d="${d(cable(a, b))}"/>`).join("");
     for (const t of trail) {
       const path = route(t.from, t.to).map(([a, b], i) => d(cable(a, b)).replace(/^M/, i ? "L" : "M")).join("");
       if (!path) continue;
@@ -112,6 +116,8 @@
 
   function clear() {
     trail = [];
+    out.hidden = false;
+    out.classList.remove("replay");
     $$(".lit,.hit-zone,.on", box).forEach((e) => e.classList.remove("lit", "hit-zone", "on"));
     box.classList.remove("focus");
     readout.textContent = "";
@@ -177,12 +183,14 @@
     }
     trail = path;
     draw_wires();
+    out.hidden = !done.length;
+    out.classList.add("replay");
+    if (!done.length) readout.textContent = "Press Play to send an attack through this made-up company.";
     const joined = step === steps().length;
     out.innerHTML = `<p class="dim">A made-up company, to show the idea. Any layer can miss.</p>` + (done.length
       ? (joined ? `<p class="incident">${headline(done.slice(0, -1))}</p>` : "") + web(done)
         + `<ol>${done.map(([id, text], n) => `<li${n === done.length - 1 ? ' class="now"' : ""}>${pick(id)} ${esc(text)}</li>`).join("")}</ol>`
-      : "<p>Press Play to send an attack through the network, or Next to go one step at a time.</p>");
-    out.scrollTop = joined ? 0 : out.scrollHeight;
+ : "");
   }
   function play() {
     if (step >= steps().length) step = 0;
@@ -252,7 +260,7 @@
     const related = SITE.causes.filter((c) => c.tools.includes(id));
     clear();
     light([id]);
-    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${icon(id)}${esc(p.name)}</p>
+    out.innerHTML = `<button type="button" class="back" data-do="return">← Back</button><p class="name">${icon(id).replace('class="ic"', 'class="mark"')}${esc(p.name)}</p>
       <p class="dim">${esc(layerOf.get(id) || "The hub")}</p><p>${esc(p.tagline)}.</p>
       ${p.limits ? `<h4>Limit</h4><p>${esc(p.limits)}</p>` : ""}
       ${related.length ? `<h4>Incident causes it relates to</h4><p>${related.map((c) => `<button type="button" class="pick" data-goto="${esc(c.name)}">${esc(c.name)} ${casesFor(c.name).length}</button>`).join(" ")}</p>` : ""}
@@ -280,11 +288,12 @@
     $$("[data-mode]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
     draw();
   }
+  const show = () => out.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   box.addEventListener("click", (e) => {
     const t = e.target.closest("[data-mode],[data-run],[data-do],[data-cause],[data-stage],[data-idea],[data-pick],[data-goto],[data-sector],[data-id]");
     if (!t || t === box) return;
     const d = t.dataset;
-    if (d.id) { e.preventDefault(); tool(d.id); }
+    if (d.id) { e.preventDefault(); tool(d.id); show(); }
     else if (d.mode) setMode(d.mode);
     else if (d.run) { stop(); run = d.run; step = 0; play(); }
     else if (d.do === "play") { if (timer) { stop(); drawReplay(); } else play(); }
@@ -293,9 +302,9 @@
     else if (d.cause) { cause = d.cause; which = -1; drawCases(); }
     else if (d.stage !== undefined) { stage = +d.stage; drawStages(); }
     else if (d.idea) { query = d.idea; drawFind(); }
-    else if (d.pick) tool(d.pick);
+    else if (d.pick) { tool(d.pick); show(); }
     else if (d.goto) { cause = d.goto; which = -1; setMode("cases"); }
-    else if (d.sector !== undefined) layer(+d.sector);
+    else if (d.sector !== undefined) { layer(+d.sector); show(); }
   });
   box.addEventListener("keydown", (e) => {
     const s = e.target.closest("[data-sector]");
