@@ -2394,7 +2394,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Flaw in a POS and CRM system (date is first disclosure)",
-   "u": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
+   "u": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_singapore-data-hub-pte-ltd_07042025.pdf"
   },
   {
    "d": "2025-04-05",
