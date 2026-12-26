@@ -22,10 +22,8 @@ FEEDS = (  # name, feed, True when the feed only carries Singapore stories
     ("CNA Singapore", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", True),
     ("CNA latest", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml", False),
     ("Straits Times Singapore", "https://www.straitstimes.com/news/singapore/rss.xml", True),
-    ("Straits Times tech", "https://www.straitstimes.com/news/tech/rss.xml", False),
     ("Business Times", "https://www.businesstimes.com.sg/rss/singapore", True),
     ("Mothership", "https://mothership.sg/feed/", False),
-    ("MustShareNews", "https://mustsharenews.com/feed/", False),
     ("Yahoo Singapore", "https://sg.news.yahoo.com/rss/", False),
 )
 DAYS = 30  # how far back a run looks
@@ -34,7 +32,8 @@ SKIP = re.compile(r"\b(?:australia\w*|malaysia\w*|indonesia\w*|india\w*|china|ch
                   r"u\.?s\.?|uk|britain|british|europe\w*|russia\w*|canad\w*|denies|denied|no evidence|not affected|unaffected|hoax|fake|warns?|could|might|simulat\w+|exercise)(?!\w)", re.I)
 NOT_ORGS = {"agency", "police", "minister", "ministers", "experts", "government", "firms", "companies", "businesses", "csa", "mas", "imda", "pdpc", "spf", "mha", "mps", "hacker", "scammers", "victims", "court", "man", "woman"}
 EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)? incident|(?:IT |data )?security incident)"
-LOCAL = re.compile(r"straits times|\bcna\b|channel ?news ?asia|mothership|business times|today|asiaone|singapore|ms news", re.I)
+LOCAL = re.compile(r"^(?:the )?(?:straits times|cna|channel ?news ?asia|mothership(?:\.sg)?|business times|today(?: online)?|asiaone|ms news|mustsharenews|yahoo news singapore)$", re.I)
+GENERIC = {"health", "healthcare", "group", "tech", "technology", "firm", "bank", "retailer", "school", "hospital", "clinic", "company"}  # not a name on their own
 NOT_WORDS = {"becomes", "retailer", "local", "third", "second", "another", "latest", "after", "says", "customers", "data", "over"}
 NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new", "the", "a", "an", "global", "asia", "it", "more"}
 
@@ -141,7 +140,7 @@ def org_from_headline(title: str):
         m = re.search(pattern, title, re.I)
         if m:
             name = re.sub(r"^Singapore(?:'s|-based)?\s+", "", m[1].strip(" .,'-"))
-            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES and not (NOT_WORDS | NOT_ORGS) & set(name.lower().split()):
+            if name and name[0].isupper() and len(name.split()) <= 6 and name.split()[0].lower() not in NOT_NAMES and not (NOT_WORDS | NOT_ORGS) & set(name.lower().split()) and not set(name.lower().split()) <= GENERIC:
                 return name
     return None
 
@@ -162,7 +161,7 @@ def from_news(raw: bytes, local_feed: bool = False):
             continue
         if not link.startswith("https://") or not re.search(EVENT, title, re.I) or SKIP.search(title):
             continue
-        if not (local_feed or LOCAL.search(publisher) or re.search(r"singapore|s'pore", title + " " + summary, re.I)):
+        if not (local_feed or LOCAL.search(publisher.strip()) or re.search(r"singapore|s'pore", title + " " + summary, re.I)):
             continue
         org = org_from_headline(title)
         if org:

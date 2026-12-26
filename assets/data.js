@@ -1602,15 +1602,6 @@ window.SITE = {
    "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5"
   },
   {
-   "d": "2026-12-24",
-   "o": "Health Group",
-   "k": "Method not public",
-   "s": "Medium",
-   "st": "Reported",
-   "w": "Singapore Health Group Investigates Cyberattack",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PMjFpcWs5X19CRFZIYWhhM0ZoQy1iRjYwRzF5OHZTZEEtSDgxcGUxSUVZb0JJN25QSjNPLXctb1VodDk5dUpOMEpiXzRlejhqOFltcUFLU0NQS1k?oc=5"
-  },
-  {
    "d": "2026-12-20",
    "o": "IKEA Singapore (via Yotpo)",
    "k": "Supplier or vendor",
@@ -1654,15 +1645,6 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Cloud storage environment breached",
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/personal-data-of-about-38000-drinkiessg-customers-possibly-exposed-after-data-breach"
-  },
-  {
-   "d": "2026-12-17",
-   "o": "Thredd",
-   "k": "Method not public",
-   "s": "Low",
-   "st": "Reported",
-   "w": "Data Breach at Thredd Exposes Bybit Cardholders' Personal Data",
-   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QY1dnLVN6YWJISW92QzdiQ1AzYVp5SFFzOWY1M2ppMkFmUmVsWWhKRFJfbl94SmpNUlhXWHE0b0xiUU5IY1dCY1V4Sm4yT2xfc2dyQ3J3ZktlRDVXdkJLcFBsVm5rVFpuSkFBcU10dXhCWWJmZHE3aWNLMWhhcUE?oc=5"
   },
   {
    "d": "2026-12-16",
