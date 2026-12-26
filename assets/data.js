@@ -1584,6 +1584,15 @@ window.SITE = {
  ],
  "cases": [
   {
+   "d": "2026-12-26",
+   "o": "Mount Alvernia Hospital",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "IT security incident; method not disclosed",
+   "u": "https://mothership.sg/2026/12/mt-alvernia-cybersecurity/"
+  },
+  {
    "d": "2026-12-20",
    "o": "IKEA Singapore (via Yotpo)",
    "k": "Supplier or vendor",
