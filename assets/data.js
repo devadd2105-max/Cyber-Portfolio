@@ -1593,12 +1593,12 @@ window.SITE = {
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo"
   },
   {
-   "d": "2026-12-19",
+   "d": "2026-12-18",
    "o": "Angra Wine & Spirit",
    "k": "Phishing and email fraud",
    "s": "Low",
    "st": "Reported",
-   "w": "Listed by tracker",
+   "w": "A compromised WhatsApp account sent a ZIP file",
    "u": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
   },
   {
@@ -1953,15 +1953,6 @@ window.SITE = {
    "u": "https://www.dexpose.io/thegentlemen-ransomware-attack-on-charles-keith-pte-ltd/"
   },
   {
-   "d": "2026-09-21",
-   "o": "Bee Cheng Hiang",
-   "k": "Human error or insider",
-   "s": "Low",
-   "st": "Confirmed",
-   "w": "Marketing email showed recipients; came from AI-written code",
-   "u": "https://mothership.sg/2026/10/bee-cheng-hiang-members-data-breach-ai/"
-  },
-  {
    "d": "2026-09-18",
    "o": "Boustead Singapore (overseas unit)",
    "k": "Method not public",
@@ -1989,7 +1980,7 @@ window.SITE = {
    "u": "https://www.mccy.gov.sg/about-us/news-and-resources/follow-up-on-data-incident-involving-sg-youth-forum-participants/"
   },
   {
-   "d": "2026-07-30",
+   "d": "2026-07-26",
    "o": "Love, Bonito",
    "k": "Web or software flaw",
    "s": "Medium",
@@ -2079,6 +2070,15 @@ window.SITE = {
    "u": "https://theonlinecitizen.com/2026/04/27/cybersecurity-incident-at-mrt-contractor-prompts-probe-systems-access-suspended"
   },
   {
+   "d": "2026-04-25",
+   "o": "Bee Cheng Hiang",
+   "k": "Human error or insider",
+   "s": "Low",
+   "st": "Confirmed",
+   "w": "Marketing email showed recipients; came from AI-written code",
+   "u": "https://mothership.sg/2026/10/bee-cheng-hiang-members-data-breach-ai/"
+  },
+  {
    "d": "2026-04-16",
    "o": "BELFOR Asia",
    "k": "Ransomware",
@@ -2106,7 +2106,7 @@ window.SITE = {
    "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-gmp-recruitment-services-s-pte-ltd"
   },
   {
-   "d": "2026-03-20",
+   "d": "2026-03-11",
    "o": "Trio-Tech International",
    "k": "Ransomware",
    "s": "Medium",
@@ -2122,15 +2122,6 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Ransomware attack",
    "u": "https://www.itiger.com/news/2616312585"
-  },
-  {
-   "d": "2026-02-26",
-   "o": "Lian Beng",
-   "k": "Ransomware",
-   "s": "Medium",
-   "st": "Confirmed",
-   "w": "Date is PDPC publication; incident earlier",
-   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries"
   },
   {
    "d": "2026-02-26",
@@ -2244,9 +2235,9 @@ window.SITE = {
    "d": "2025-09-08",
    "o": "Meisei International",
    "k": "Ransomware",
-   "s": "Medium",
+   "s": "High",
    "st": "Confirmed",
-   "w": "Ransomware attack",
+   "w": "Stolen VPN account, then ransomware",
    "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-meisei-international-pte-ltd"
   },
   {
@@ -2361,9 +2352,9 @@ window.SITE = {
    "d": "2025-04-15",
    "o": "Algas Engineering",
    "k": "Ransomware",
-   "s": "Medium",
+   "s": "High",
    "st": "Confirmed",
-   "w": "Ransomware attack",
+   "w": "Ransomware on a staff laptop during an OS upgrade",
    "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-algas-engineering-pte-ltd"
   },
   {
@@ -2405,10 +2396,10 @@ window.SITE = {
   {
    "d": "2025-02-13",
    "o": "Noel Gifts",
-   "k": "Method not public",
-   "s": "Low",
+   "k": "Stolen or weak password",
+   "s": "Medium",
    "st": "Confirmed",
-   "w": "Breach of personal data",
+   "w": "Stolen login to a web management console",
    "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-noel-gifts-international-ltd"
   },
   {
@@ -2419,6 +2410,15 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Ransomware attack",
    "u": "https://www.pdpc.gov.sg/undertakings/undertaking-by-aerospec-supplies-pte-ltd-jobsite-com-pte-ltd"
+  },
+  {
+   "d": "2024-12-26",
+   "o": "Lian Beng",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Brute-force entry, then ransomware (RansomHub)",
+   "u": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/voluntary-undertaking-by-lian-beng-group-pte-ltd-and-subsidiaries"
   },
   {
    "d": "2024-08-04",
@@ -2603,10 +2603,10 @@ window.SITE = {
   {
    "d": "2022-08",
    "o": "Sembcorp Marine",
-   "k": "Method not public",
+   "k": "Supplier or vendor",
    "s": "Medium",
    "st": "Confirmed",
-   "w": "Information on employees and operations compromised",
+   "w": "Access through third-party software",
    "u": "https://links.sgx.com/1.0.0/corporate-announcements/I8LABLP3ZTUR7OJV/730539_Announcement.pdf"
   },
   {
