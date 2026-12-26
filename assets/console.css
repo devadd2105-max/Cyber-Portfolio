@@ -664,3 +664,29 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 .an-heat td.t{color:var(--dim)}
 .an-limits{margin:0;padding-left:18px;color:var(--mu);font-size:.86rem}.an-limits li{margin-bottom:6px}
 @media (max-width:760px){.an-tiles{grid-template-columns:1fr 1fr}.an-grid{grid-template-columns:minmax(0,1fr)}.an-card>.an-people+.an-key{grid-template-columns:1fr}.an-people svg{width:12px;height:20px}.an-ten{grid-template-columns:minmax(0,1fr)}.an-ten .an-people{grid-row:auto}.an-donut{flex-direction:column;align-items:stretch}.an-donut svg{align-self:center}.an-heat{min-width:520px}}
+
+/* ---- case studies */
+.cs{margin:0 0 14px;border:2px solid var(--sig);border-radius:18px;background:var(--panel);scroll-margin-top:80px}
+.cs summary{list-style:none;cursor:pointer;display:grid;gap:6px;padding:16px 18px}
+.cs summary::-webkit-details-marker{display:none}
+.cs .n{font-size:.8rem;font-weight:700;color:var(--sig)}
+.cs .t{font-size:1.35rem;font-weight:800;line-height:1.25;color:var(--tx)}
+.cs .r{color:var(--mu)}
+.cs .o{justify-self:start;margin-top:4px;background:var(--sig);color:var(--ink);font-weight:800;font-size:.85rem;border-radius:999px;padding:6px 16px}
+.cs .o::after{content:"Read the case study"}
+.cs[open] .o::after{content:"Close"}
+.cs-body{padding:0 18px 18px}
+.cs-part{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:18px;align-content:start;padding:14px 0;border-top:1px solid var(--line)}
+.cs-part h4{margin:0;font:800 .95rem var(--head);color:var(--sig)}
+.cs-part>:not(h4){grid-column:2}
+.cs-part h4{grid-row:1/span 6}
+.cs-part p,.cs-part ul{margin:0 0 10px;color:var(--mu);max-width:75ch}
+.cs-part ul{padding-left:18px}
+.cs-code{margin:0 0 10px;padding:12px 14px;border-radius:12px;background:#050a18;border:1px solid var(--line);overflow-x:auto;font:.78rem/1.55 var(--mono);color:var(--tx)}
+.cs-table{overflow-x:auto;margin:0 0 10px}
+.cs-table table{width:100%;border-collapse:collapse;font-size:.82rem}
+.cs-table th,.cs-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);color:var(--mu)}
+.cs-table th{color:var(--tx)}
+.cs-table td.cs-bad{color:var(--coral);font-weight:700}
+.cs-table td.cs-ok{color:var(--sig);font-weight:700}
+@media (max-width:760px){.cs-part{display:block}.cs-part h4{margin:0 0 8px}.cs-table th,.cs-table td{padding:6px}}

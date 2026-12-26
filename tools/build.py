@@ -20,7 +20,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analysis import analysis_html  # noqa: E402
+from analysis import analysis_html
+from cases import cases_html  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- static:start -->", "<!-- static:end -->"
@@ -324,7 +325,7 @@ def static_html(site: dict) -> str:
         '<div class="id"><p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
         f'<h1><span>{esc(first)}</span> <em>{esc(last)}</em></h1>'
         f'<p class="role">{esc(p["role"])}</p>'
-        '<div class="actions"><a class="btn pri" href="#flow">See what I built</a>'
+        '<div class="actions"><a class="btn pri" href="#cases">Read the case studies</a><a class="btn sec" href="#flow">See what I built</a>'
         '<a class="btn sec" href="#incidents">Read my research</a></div></div>')
     stats = []
     if ctf:
@@ -422,6 +423,7 @@ def static_html(site: dict) -> str:
              'Some techniques fit more than one tactic.</p></div></div></section>')
 
     h.append(incidents_html(site["incidents"]))
+    h.append(cases_html(site["incidents"]))
 
     # ---- write-ups and reflections (the write-ups box appears once one is published)
     if site["writeups"]:
