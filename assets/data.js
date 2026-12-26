@@ -2511,7 +2511,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Reported",
    "w": "Reported alongside Jumbo",
-   "u": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/"
+   "u": "https://cybermaterial.com/singapore-firms-face-cyber-attacks"
   },
   {
    "d": "2024-04-09",
