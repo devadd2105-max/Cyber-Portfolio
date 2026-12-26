@@ -84,6 +84,39 @@
     choose(0);
   }
 
+  // ------------------------------------------- Sentinel: one part at a time
+  const sentinel = $("#sentinel");
+  if (sentinel) {
+    const names = ["Cyber Sports Day"];
+    const panels = [document.createElement("div")];
+    for (const el of [...sentinel.children].slice($(".lede", sentinel) ? 2 : 1)) {
+      if (el.matches("h2.give")) {
+        const t = el.textContent;
+        names.push(t.startsWith("Facilitating") ? "Facilitating" : t.includes("Workshop") ? "Workshop"
+          : t.includes("BrainHack") ? "BrainHack" : t.includes("contributed") ? "Contributions" : t);
+        panels.push(document.createElement("div"));
+      }
+      panels[panels.length - 1].append(el);
+    }
+    const bar = document.createElement("div");
+    bar.className = "filters";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Choose a part of the Sentinel Programme");
+    const pick = (i) => {
+      panels.forEach((p, n) => { p.hidden = n !== i; });
+      [...bar.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    };
+    names.forEach((name, n) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = name;
+      b.addEventListener("click", () => pick(n));
+      bar.append(b);
+    });
+    sentinel.append(bar, ...panels);
+    pick(0);
+  }
+
   // ------------------------------------------- ATT&CK: one tactic at a time
   const tactics = $$(".matrix .tac");
   if (tactics.length) {
@@ -133,7 +166,7 @@
       <p class="summary">${esc(p.what)}</p>
       ${chips([...(p.attack || []), ...stack], "ATT&CK techniques and tools")}
       ${actions.length ? `<div class="actions">${actions.join("")}</div>` : `<p class="dim" style="margin-top:18px">Private repository: the code is not public.</p>`}
-      ${statHTML}${results}${limits}`;
+      ${statHTML}${p.proof ? `<h4>test run, ${esc(p.proof.date)}</h4><p class="dim">Selected lines from the real output. The code stays private.</p><pre class="cs-code"><code>${esc(p.proof.output)}</code></pre>` : ""}${results}${limits}`;
   }
 
   function postHTML(kind, p) {
@@ -169,6 +202,18 @@
     if (e.target === sheet || e.target.closest("[data-close]")) sheet.close();
   });
   addEventListener("hashchange", route);
+
+  // ------------------------------------------------------- phone menu
+  const cmd = $(".cmd"), menu = $(".menubtn");
+  const setMenu = (open) => {
+    cmd.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "Close" : "Menu";
+  };
+  cmd.classList.add("has-menu");
+  menu.addEventListener("click", () => setMenu(!cmd.classList.contains("open")));
+  $("#sections").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
   // ------------------------------------------------------------- views
   // The top bar shows one part of the page at a time. Without JavaScript

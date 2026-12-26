@@ -159,6 +159,10 @@ window.SITE = {
  "projects": [
   {
    "id": "front-gate",
+   "proof": {
+    "date": "26 Dec 2026",
+    "output": "$ python3 -m unittest tests/test_frontgate.py\nRan 27 tests ... OK\n\n$ python3 -m frontgate hard\nPASS  blocked  SQL injection hidden with double URL encoding\nPASS  blocked  XSS in a JSON body\nPASS  allowed  a name with an apostrophe\n...\n20/20 as expected\n\n$ python3 -m frontgate livetest\nPASS  normal page view passes\nPASS  every request logged as JSON with its id\n...\n21/21 checks passed"
+   },
    "name": "Front-Gate",
    "group": "security",
    "tagline": "A web firewall that checks every request and blocks known attacks before they reach the website",
@@ -173,6 +177,10 @@ window.SITE = {
   },
   {
    "id": "login-shield",
+   "proof": {
+    "date": "26 Dec 2026",
+    "output": "$ python3 -m unittest discover -s tests\nRan 28 tests ... OK\n\n$ python3 -m loginshield hard\nPASS  public IPv6 guessing blocked\nPASS  allow-listed address guessing: alert, never blocked\n...\n22/22 as expected\n\n$ unshare -n python3 -m loginshield livetest\nPASS  guessing address can no longer connect\nPASS  other addresses still connect\n...\n13/13 live checks passed"
+   },
    "name": "Login-Shield",
    "group": "security",
    "tagline": "Reads sign-in logs as they are written and blocks addresses that are guessing passwords",
