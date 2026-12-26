@@ -19,6 +19,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analysis import analysis_html  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 START, END = "<!-- static:start -->", "<!-- static:end -->"
 
@@ -221,31 +224,14 @@ def project_card(pr: dict) -> str:
         f'</div></article>')
 
 
-def bars(title: str, pairs: list, pick: str = "") -> str:
-    top = max(v for _, v in pairs)
-    rows = "".join(
-        (f'<button type="button" class="bar" data-{pick}="{esc(k)}" aria-pressed="false">' if pick else '<div class="bar">')
-        + f'<span>{esc(k)}</span><i style="--w:{100 * v / top:.0f}%"></i><b>{v}</b>' + ("</button>" if pick else "</div>")
-        for k, v in pairs)
-    return f'<div class="chart"><h3>{esc(title)}</h3>{rows}</div>'
-
-
 def incidents_html(inc: list) -> str:
     n = len(inc)
+    years = sorted(Counter(x["date"][:4] for x in inc).items())
+    confirmed = sum(1 for x in inc if x["status"] == "Confirmed")
     kinds = Counter(x["kind"] for x in inc).most_common()
     sev = Counter(x["severity"] for x in inc)
     years = sorted(Counter(x["date"][:4] for x in inc).items())
     sectors = Counter(x["sector"] for x in inc).most_common(8)
-    unknown = dict(kinds).get("Method not public", 0)
-    ransom = dict(kinds).get("Ransomware", 0)
-    supplier = dict(kinds).get("Supplier or vendor", 0)
-    confirmed = sum(1 for x in inc if x["status"] == "Confirmed")
-    notes = [
-        (f"{unknown} of {n}", "never said how it happened. For a third of cases there is nothing to learn from yet."),
-        (f"{ransom} of {n - unknown}", "incidents with a known cause were ransomware, the biggest single cause. Tested backups matter."),
-        (f"{supplier} of {n}", "came through a supplier. Your security is partly someone else's."),
-        ("S$315,000", "fine for Marina Bay Sands, the largest in the sheet. Rajah &amp; Tann was fined S$247,000, and its alerts were not acted on."),
-    ]
     options = lambda label, key, values: (f'<select data-f="{key}" aria-label="{label}"><option value="">{label}</option>'
                                           + "".join(f"<option>{esc(v)}</option>" for v in values) + "</select>")
     rows = "".join(
@@ -269,13 +255,7 @@ def incidents_html(inc: list) -> str:
         '<div class="tablebox" tabindex="0"><table id="inc-table"><thead><tr><th>Date</th><th>Organisation</th><th>Cause</th><th>Severity</th><th>Status</th></tr></thead>'
         f"<tbody>{rows}</tbody></table></div>"
         '<p class="small">Check the linked source before relying on a row. Spotted a mistake? Tell me through GitHub and I will correct it.</p>'
-        '<h2 class="give">What the list shows</h2>'
-        '<ul class="finds">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in notes) + "</ul>"
-        '<div class="charts">'
-        + bars("How it happened (click to filter)", kinds, "kind")
-        + bars("Severity (my own score)", [(k, sev[k]) for k in ("Critical", "High", "Medium", "Low")])
-        + bars("By year", years) + bars("Top sectors", sectors)
-        + '</div></section>')
+        + analysis_html(inc) + '</section>')
 
 
 def sentinel_html(has_ctf: bool) -> str:
