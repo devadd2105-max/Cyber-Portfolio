@@ -709,3 +709,12 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
   header.cmd .mainbtn{font-size:.76rem;white-space:nowrap}
 }
 @media (min-width:1100px) and (max-width:1239px){header.cmd .who>span:last-child{display:none}}
+
+/* phone menu: a button instead of a row that has to be swiped */
+.menubtn{display:none;align-self:center;margin-left:auto;margin-right:8px;font:600 .82rem var(--head);background:none;border:1px solid var(--line);border-radius:999px;color:var(--tx);padding:6px 14px;cursor:pointer}
+@media (max-width:640px){
+  .cmd.has-menu{padding-bottom:8px}
+  .cmd.has-menu .menubtn{display:block}
+  .cmd.has-menu .nav{display:none}
+  .cmd.has-menu.open .nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-top:6px}
+}

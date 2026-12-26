@@ -210,7 +210,7 @@ def project_card(pr: dict) -> str:
     if pr.get("code"):
         links.append(f'<a class="btn sec sm" href="{esc(pr["code"])}">Code</a>')
     if not links:
-        links.append('<span class="private">private repository</span>')
+        links.append(f'<span class="private">{"private code, tests shown" if pr.get("proof") else "private repository"}</span>')
     cat_name = dict(CATS)[pr["cat"]]
     n_att = len(pr.get("attack") or [])
     badge = f'<em class="cat c-{pr["cat"]}">{esc(cat_name)}</em>'
@@ -356,7 +356,7 @@ def static_html(site: dict) -> str:
         ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", "33 parts"),
         ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
         ("share", "#work", "Teach and explore", "Beyond the hub", "An awareness story, a CTF practice kit for my club, a password demo and a research search tool.", f"{len(others)} projects"),
-        ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "see what I did"),
+        ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "See what I did"),
     ]
     h.append('<ul class="pillars">' + "".join(
         f'<li class="pillar {k}"><a href="{u}"><span class="kind">{esc(a)}</span><h2>{esc(t)}</h2><p>{esc(d)}</p><span class="go">{esc(g)} <i aria-hidden="true">&rarr;</i></span></a></li>'

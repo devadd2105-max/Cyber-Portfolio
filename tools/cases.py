@@ -62,7 +62,7 @@ def simulation():
                    "got nothing; the two number-walking attacks still got 20 and 100.</p>"),
         ("Limits", "<p>Data-Guard was written after seeing what got through, so this shows it closes those holes, not how it handles new "
                    "ones. 100 records still left in one case. Encoded or encrypted replies would pass unseen. The real fix is in the shop: "
-                   "parameterised queries, an ownership check on each record and a second sign-in factor for admins.</p>")], True)
+                   "parameterised queries, an ownership check on each record and a second sign-in factor for admins.</p>")])
 
 
 def detection():
