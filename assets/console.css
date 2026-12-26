@@ -690,3 +690,7 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 .cs-table td.cs-bad{color:var(--coral);font-weight:700}
 .cs-table td.cs-ok{color:var(--sig);font-weight:700}
 @media (max-width:760px){.cs-part{display:block}.cs-part h4{margin:0 0 8px}.cs-table th,.cs-table td{padding:6px}}
+#incidents .what{margin:18px 0 26px}
+#incidents .what .aside,#incidents .what details,#incidents .what>p{margin:12px 0 0}
+#incidents .what summary{cursor:pointer;margin-bottom:8px}
+@media (min-width:900px){#incidents .what .steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
