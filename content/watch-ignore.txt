@@ -1,1 +1,3 @@
 # Organisations the watcher must never add, one per line
+Thredd
+Health Group

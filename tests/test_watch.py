@@ -35,7 +35,8 @@ class Watch(unittest.TestCase):
 
     def test_foreign_denied_and_agency_headlines_are_not_published(self):
         titles = ["Australia's home affairs department investigating data breach", "Acme denies data breach",
-                  "Police investigating ransomware attack"]
+                  "Police investigating ransomware attack",
+                  "Singapore Health Group Investigates Cyberattack"]
         feed = "".join(f"<item><title>{t}</title><link>https://example.com/a</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate></item>" for t in titles)
         self.assertEqual(watch.from_news(f"<rss><channel>{feed}</channel></rss>".encode(), True)[0], [])
 
