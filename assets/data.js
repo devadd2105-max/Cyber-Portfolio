@@ -1595,11 +1595,11 @@ window.SITE = {
   {
    "d": "2026-12-24",
    "o": "NHG Health",
-   "k": "Method not public",
+   "k": "Web or software flaw",
    "s": "Critical",
-   "st": "Reported",
-   "w": "Singapore's NHG Health reports data breach affecting 1.1 million individuals",
-   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5"
+   "st": "Confirmed",
+   "w": "Attackers used a flaw in a feedback survey app and a misused session key to reach customer records (Aug to Sep 2026)",
+   "u": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
   },
   {
    "d": "2026-12-20",

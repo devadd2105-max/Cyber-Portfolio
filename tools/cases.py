@@ -46,8 +46,8 @@ def simulation():
                   "The shop, the attacks and the defences were all written for this test. No real system was touched.</p>"),
         ("Method", "<p>Each attack came from its own address, so every result can be traced to one attacker. The measure is simple: "
                    "how many customer records came back. The same script ran three times, with no protection, with "
-                   f"{a(GH + 'Front-Gate', 'Front-Gate')} (web filter), {a(GH + 'Login-Shield', 'Login-Shield')} (sign-in guessing) and "
-                   f"{a(GH + 'Reflex', 'Reflex')} (response), then with Data-Guard added. tcpdump captured the traffic.</p>"
+                   f"Front-Gate (web filter), Login-Shield (sign-in guessing) and "
+                   f"Reflex (response), all three in private repositories, then with Data-Guard added. tcpdump captured the traffic.</p>"
                    + code("unshare -n sh lab.sh open         # no protection\nunshare -n sh lab.sh protected    # first set of defences\nunshare -n sh lab2.sh guarded     # plus Data-Guard")),
         ("Evidence: records taken", table(["Attack", "No defence", "First set", "With Data-Guard"], rows)
             + "<p>A real visitor could still search and sign in during all three runs. The firewall rule Login-Shield wrote during the fast guessing:</p>"

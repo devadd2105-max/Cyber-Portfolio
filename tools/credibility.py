@@ -11,7 +11,7 @@ GOVERNMENT = ("gov.sg",)
 NEWS = ("malaymail.com", "theonlinecitizen.com", "yahoo.com", "asiaone.com", "mothership.sg", "theindependent.sg",
         "therecord.media", "govinfosecurity.com", "marketing-interactive.com", "reinasia.com", "itiger.com",
         "thetechoutlook.com", "cybersecasia.net",
-        "asianews.network", "businesstoday.com.my", "channelnewsasia.com", "goodyfeed.com", "longbridge.com",
+        "asianews.network", "bleepingcomputer.com", "businesstoday.com.my", "channelnewsasia.com", "goodyfeed.com", "longbridge.com",
         "mustsharenews.com", "scan.netsecurity.ne.jp", "securityweek.com", "technode.global", "theedgemalaysia.com", "thestar.com.my")
 HEADS = ["Source class", "Date precision", "Figure quality", "Same organisation again"]
 
