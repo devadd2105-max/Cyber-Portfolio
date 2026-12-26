@@ -1584,6 +1584,42 @@ window.SITE = {
  ],
  "cases": [
   {
+   "d": "2026-12-24",
+   "o": "Singapore’s NHG Health",
+   "k": "Method not public",
+   "s": "Critical",
+   "st": "Reported",
+   "w": "Singapore’s NHG Health reports data breach affecting 1.1 million individuals",
+   "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbUVBMUJyTDJvZXFCT001X1lXMWJjTk9ieTVaYWFIRE5Samp3aUJmOXRlMGE1NU00VnViTThVUEl4MXRSaGFFMlRiMzViNy1SbUtSUmFaSmdZNWduSVNUNDJBYTBmVE1kOG1kdU5sRE9FVmtMNG43WndyUVlkYm9PZlFEOTJOYkFXNnZ1TGVTbExwNHBWTm9VZVE2MzVDSU5ORVotdkpGdjNjOUdjbUdIUHVEWng3SVVYalVz0gFaQVVfeXFMUFBaX1NTNS1rRGYwalRQNS1udEtlWkloWDdlLWFyQ3hpSm94M1BneklXSEc0LXE1SFRRanJnQ1VFUG82TklweWE1V3pCeTRvSVppMHJQc3IxMlFn?oc=5"
+  },
+  {
+   "d": "2026-12-24",
+   "o": "NHG Health",
+   "k": "Method not public",
+   "s": "Critical",
+   "st": "Reported",
+   "w": "Singapore's NHG Health hit by cyberattack, personal data of 1.1 million people exposed",
+   "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPcjAwLVppczNPN2t0ak54R2JKVUVqSXhJeDBuTHlqdGlicl9GZnhsVW02WENtTTR2bDR3Rkc4elZKdFRZQUJvY0VzMWVmd2d0ZFhDSnpDMTZxZy1LMXlXNmJoZzZsLWhvNzA3SFZ3M3UybjNEaWhfdWxLT19sLUVWZU1mWkZPVmdkWjZTb0lxcXNiOGtBZHpSRnRVa3RnY3J1UEN0SEY4VlZfZ0Q3SHpUb1BBWDE5SWlTUnBYVGlENGExOGVFaWN2R9IBzgFBVV95cUxOalRheDk1WkdxSm5pUDR1cWxKOTI4QTEtYUFRT3hKekZTbE14MTNXbFJneU5iT2JWWXdMU0ZDMk1MVlZNczRYdXYxU1FDZl83REptV3o3c3JpOWFSby1vN0w0aXFlSWozcHQzR3ZYNzUyRW8zZFNhcS1lal95azdPNzltbzlYa0FNTFluWGc3THp4RnBDRl9wbzRGZjNiUTRxM01CR1g4S3I5TEw0dTZYXzh5NWpxNzhmdDhrSTYyeVB3WXExMXpQeWgxc3Utdw?oc=5"
+  },
+  {
+   "d": "2026-12-21",
+   "o": "Ikea Singapore becomes third local retailer",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Ikea Singapore becomes third local retailer hit by Yotpo data breach",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMklsM2tfTktCSGJZQXk0bFd0dDJmR2h5Nm5MZHBCX2c1X2twd1M5aDl6WklrbGNXdVloOGZtemdRb0tjX3N1RDg5TTlEWExCOEgwZnVrX1lOVFk4ZmhHUkI2S2k5eDNxWWwwcEFKcXc4ZndjNzF1QTBheEE1cEdTSE1iRnQxTjk5bGhKM0Z2MjBTWkk4cXk3MzRldDEzU2lLS3RrZHc3OE5TVWhrM29QeGRRMA?oc=5"
+  },
+  {
+   "d": "2026-12-21",
+   "o": "Singapore’s Aspial Lifestyle",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Singapore’s Aspial Lifestyle confirms app user data extracted in suspected cyberattack",
+   "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQWHZtZlpLU1g0cVVvQTAxWGdIRkNSaktYVVhmeUZNY1RnNkJIZzRnOEk2a0VXZmNjY21fTzFIQ19jR0prNWJWS2xnUDhub0QtUm5mQTlqTVFXUmxfVFdqLWFYbklwaWRyZ1RXU3hiTmI0S1phdlJQYkx0ODFYQ0hUNjRhRWprSXl6QV9VQ1kxUEtLNEFuRDNqd2owZzJJUWJzNkdHQ3FiV3J3UlpqekgwcVgxWGtQOHE4SlFuVWhsOFRmZmZoWFlYX0NWN3JYNTJhT25oOWpQVnB2RlHSAeABQVVfeXFMT2R5VVdJRmFYMkR6UWxSNm1QSm5qTDhmUkwwRnVyVHpveFptVGhKQ19uNWNSQkVOQVVBdzZRNVd0MldEVVpFUGRBTjRNVVZzOFJSS3NwYjNteTBVNERWS1RiTW9tSGVIT0RCMWJJdlNYR3VwVUUwVnJFcmVLRlpyMWprUjBnUWltQlBMbktfeWVhc0gtVkJKRUJ1R0luME4wN1l0S2l5QUJwR1pNM2Eyc201Q2ppbkRIM3pfa1hzMnVMa3ZqakRtanl4N1c2TUlSaElOTmRsUkdUbG1hNFk3LXg?oc=5"
+  },
+  {
    "d": "2026-12-20",
    "o": "IKEA Singapore (via Yotpo)",
    "k": "Supplier or vendor",
