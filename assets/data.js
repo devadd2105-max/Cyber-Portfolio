@@ -43,6 +43,10 @@ window.SITE = {
   },
   "links": [
    {
+    "label": "balamurugandevadarshan@gmail.com",
+    "url": "mailto:balamurugandevadarshan@gmail.com"
+   },
+   {
     "label": "GitHub",
     "url": "https://github.com/devadd2105-max"
    },
