@@ -28,6 +28,10 @@ class Watch(unittest.TestCase):
         self.assertIsNone(watch.org_from_headline("Ikea Singapore becomes third local retailer hit by data breach"))
         self.assertEqual(watch.org_from_headline(watch.clean("Singapore\u2019s NHG Health reports data breach")), "NHG Health")
 
+    def test_app_outage_and_described_retailer_headlines(self):
+        self.assertEqual(watch.org_from_headline("CapitaStar rewards app back up after data breach; some unauthorised voucher redemptions made"), "CapitaStar")
+        self.assertEqual(watch.org_from_headline("Music retailer Swee Lee hit by data breach at service provider"), "Swee Lee")
+
     def test_local_report_without_singapore_in_the_headline(self):
         feed = (b"<rss><channel><item><title>Mount Alvernia Hospital investigating 'IT security incident' - CNA</title>"
                 b"<link>https://news.google.com/x</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate><source>CNA</source></item></channel></rss>")

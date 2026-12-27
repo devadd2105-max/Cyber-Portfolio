@@ -1623,6 +1623,15 @@ window.SITE = {
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo"
   },
   {
+   "d": "2026-12-20",
+   "o": "CapitaStar (CapitaLand)",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Reported",
+   "w": "Unauthorised access to the CapitaStar app; some eCapitaVouchers redeemed without permission",
+   "u": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/december/notice-regarding-unauthorised-access-involving-capitastar-platform.html"
+  },
+  {
    "d": "2026-12-18",
    "o": "Angra Wine & Spirit",
    "k": "Phishing and email fraud",
@@ -2394,7 +2403,7 @@ window.SITE = {
    "s": "High",
    "st": "Confirmed",
    "w": "Flaw in a POS and CRM system (date is first disclosure)",
-   "u": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_singapore-data-hub-pte-ltd_07042025.pdf"
+   "u": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd"
   },
   {
    "d": "2025-04-05",
@@ -2511,7 +2520,7 @@ window.SITE = {
    "s": "Medium",
    "st": "Reported",
    "w": "Reported alongside Jumbo",
-   "u": "https://cybermaterial.com/singapore-firms-face-cyber-attacks"
+   "u": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/"
   },
   {
    "d": "2024-04-09",

@@ -51,6 +51,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-20",
+  "org": "CapitaStar (CapitaLand)",
+  "severity": "Medium",
+  "kind": "Method not public",
+  "type": "Unauthorised access",
+  "what": "Unauthorised access to the CapitaStar app; some eCapitaVouchers redeemed without permission",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "PDPC notified, police report lodged",
+  "sector": "Retail",
+  "status": "Reported",
+  "source": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/december/notice-regarding-unauthorised-access-involving-capitastar-platform.html",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-18",
   "org": "Angra Wine & Spirit",
   "severity": "Low",
@@ -1507,7 +1524,7 @@
   "outcome": "Fined S$17,500",
   "sector": "Software",
   "status": "Confirmed",
-  "source": "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/commissions-decisions/gd_singapore-data-hub-pte-ltd_07042025.pdf",
+  "source": "https://www.pdpc.gov.sg/all-commissions-decisions/2026/01/breach-of-the-protection-obligation-by-singapore-data-hub-pte-ltd",
   "srcclass": "A",
   "dateq": "Day given",
   "figq": "Exact figure as reported"
@@ -1723,15 +1740,15 @@
   "kind": "Method not public",
   "type": "Cyber attack",
   "what": "Reported alongside Jumbo",
-  "people": "Not stated",
+  "people": "About 180GB of data (claimed)",
   "data": "Names, NRIC numbers, home addresses of customers and staff (claimed)",
   "outcome": "Not stated",
   "sector": "Retail",
   "status": "Reported",
-  "source": "https://cybermaterial.com/singapore-firms-face-cyber-attacks",
+  "source": "https://dailysecurityreview.com/ransomware/mustafa-and-jumbo-group-hit-by-ransomware-attack/",
   "srcclass": "C",
   "dateq": "Month or year only",
-  "figq": "Not stated"
+  "figq": "Approximate or bound"
  },
  {
   "date": "2024-04-09",

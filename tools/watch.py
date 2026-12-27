@@ -135,7 +135,9 @@ def from_ransomware(raw: bytes):
 
 
 def org_from_headline(title: str):
+    title = re.sub(r"^(?:music retailer|pawnbroker|retailer) (?=[A-Z])", "", title, flags=re.I)  # "Music retailer Swee Lee ..."
     for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|experiencing|managing|dealing with) [^:]*{EVENT}",
+                    rf"^(.{{2,40}}?) (?:rewards |loyalty )?(?:app|website|platform) (?:is )?(?:back up|taken offline|down) after (?:a )?{EVENT}",
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)
         if m:

@@ -271,7 +271,7 @@ def watcher_html() -> str:
     return ('<div class="what"><p class="lead"><b>I created an incident watcher that finds new cyber attacks automatically.</b> '
             'It keeps this list current without anyone typing in a row.</p><ol class="steps">'
             + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
-            + '</ol><p class="aside">It is scheduled every five minutes, and runs can start late. It can miss or misread a story, '
+            + '</ol><p class="aside">It runs on GitHub’s free timer, so checks can be a few hours apart. It can miss or misread a story, '
             'so its rows are marked as not checked.</p>'
             '<details><summary>See how it scores an incident (Python)</summary>'
             f'<pre class="cs-code"><code>{esc(inspect.getsource(watch.score))}</code></pre></details>'

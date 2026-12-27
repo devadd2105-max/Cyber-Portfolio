@@ -54,4 +54,4 @@ Plain HTML, CSS and JavaScript. No framework, no tracking. The only outside file
 
 ## New incidents
 
-`tools/watch.py` runs every five minutes (`.github/workflows/incidents.yml`; GitHub often starts scheduled runs late). It reads the feeds of Singapore news outlets, Google News and ransomware.live, scores new rows with the rules on the spreadsheet's "Scoring and notes" sheet, and publishes them straight to the site. Automatic rows are marked "Added automatically, not checked". To remove a wrong one, delete its row and add the name to `content/watch-ignore.txt`.
+`tools/watch.py` is scheduled every five minutes (`.github/workflows/incidents.yml`), but GitHub starts scheduled runs late, so far about four hours apart. It reads the feeds of Singapore news outlets, Google News and ransomware.live, scores new rows with the rules on the spreadsheet's "Scoring and notes" sheet, and publishes them straight to the site. Automatic rows are marked "Added automatically, not checked". To remove a wrong one, delete its row and add the name to `content/watch-ignore.txt`.
