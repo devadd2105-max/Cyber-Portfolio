@@ -38,12 +38,12 @@
   for (const c of latest) {
     const name = c.o.replace(/\s*\(.*?\)/g, "").toUpperCase(), time = when(c), sev = "^ " + c.s.toUpperCase();
     starts.push(x);
-    write(name, x, 2, RED);
-    write(time, x, 12, AMBER);
-    write(sev, x + Math.max(width(name), width(time)) + 8, 7, SEV[c.s] || AMBER);
+    write(name, x, 1, RED);
+    write(time, x, 9, AMBER);
+    write(sev, x + Math.max(width(name), width(time)) + 8, 5, SEV[c.s] || AMBER);
     x += Math.max(width(name), width(time)) + 8 + width(sev) + 22;
   }
-  const total = x, ROWS = 21;
+  const total = x, ROWS = 17;
   const list = document.createElement("ul"); // the same facts for screen readers
   list.className = "sr";
   for (const c of latest) list.appendChild(document.createElement("li")).textContent = `${c.o}, ${when(c)}, ${c.s} severity`;
@@ -52,7 +52,7 @@
   const canvas = box.appendChild(document.createElement("canvas"));
   const g = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let pitch = 5, seen = 0, offset = 0, paused = false, visible = false, last = 0, item = 0;
+  let pitch = 4, seen = 0, offset = 0, paused = false, visible = false, last = 0, item = 0;
   const back = document.createElement("canvas"); // unlit dots, drawn once per size
 
   function dot(ctx, col, row, colour) {
@@ -70,9 +70,9 @@
     }
   }
   function size() {
-    const w = box.clientWidth - 16; // minus the frame padding
+    const w = box.clientWidth - 10; // minus the frame padding
     if (w <= 0) return;
-    pitch = w < 420 ? 3 : 5;
+    pitch = w < 420 ? 3 : 4;
     seen = Math.floor(w / pitch);
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     for (const c of [canvas, back]) { c.width = seen * pitch * dpr; c.height = ROWS * pitch * dpr; c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0); }
