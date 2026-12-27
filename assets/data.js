@@ -1596,7 +1596,7 @@ window.SITE = {
  ],
  "cases": [
   {
-   "t": null,
+   "t": "2026-12-26T11:36:00+08:00",
    "d": "2026-12-26",
    "o": "Mount Alvernia Hospital",
    "k": "Method not public",
@@ -1606,7 +1606,7 @@ window.SITE = {
    "u": "https://mothership.sg/2026/12/mt-alvernia-cybersecurity/"
   },
   {
-   "t": null,
+   "t": "2026-12-24T15:59:00+08:00",
    "d": "2026-12-24",
    "o": "NHG Health",
    "k": "Web or software flaw",
@@ -1616,7 +1616,7 @@ window.SITE = {
    "u": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
   },
   {
-   "t": null,
+   "t": "2026-12-20T13:51:06+08:00",
    "d": "2026-12-20",
    "o": "IKEA Singapore (via Yotpo)",
    "k": "Supplier or vendor",
@@ -1626,7 +1626,7 @@ window.SITE = {
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/20/ikea-customer-info-in-singapore-exposed-after-data-breach-at-third-party-vendor-yotpo"
   },
   {
-   "t": null,
+   "t": "2026-12-23T12:52:00+08:00",
    "d": "2026-12-20",
    "o": "CapitaStar (CapitaLand)",
    "k": "Method not public",
@@ -1656,7 +1656,7 @@ window.SITE = {
    "u": "https://www.misslobang.com/article/beyond-the-vines-data-breach-yotpo-customers-dec-2026"
   },
   {
-   "t": null,
+   "t": "2026-12-20T23:24:54+08:00",
    "d": "2026-12-18",
    "o": "Rolex",
    "k": "Method not public",
@@ -1686,7 +1686,7 @@ window.SITE = {
    "u": "https://fmcybersecurity.com/en/insights/attacks/singapore/"
   },
   {
-   "t": null,
+   "t": "2026-12-19T10:20:00+08:00",
    "d": "2026-12-16",
    "o": "MoneyMax",
    "k": "Method not public",
@@ -1706,7 +1706,7 @@ window.SITE = {
    "u": "https://www.malaymail.com/news/singapore/2026/12/16/more-than-six-months-later-singapores-koufu-confirms-eat-app-data-breach/247351"
   },
   {
-   "t": null,
+   "t": "2026-12-19T10:40:19+08:00",
    "d": "2026-12-15",
    "o": "Seedly",
    "k": "Method not public",
@@ -1756,7 +1756,7 @@ window.SITE = {
    "u": "https://sg.news.yahoo.com/swee-lee-hit-data-breach-040537379.html"
   },
   {
-   "t": null,
+   "t": "2026-12-17T16:16:21+08:00",
    "d": "2026-12-11",
    "o": "Robinsons (via Yotpo)",
    "k": "Supplier or vendor",
