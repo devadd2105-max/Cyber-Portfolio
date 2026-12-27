@@ -1716,7 +1716,7 @@ window.SITE = {
    "u": "https://seedly.sg/posts/statement-from-seedly-on-a-cybersecurity-incident"
   },
   {
-   "t": null,
+   "t": "2026-12-19T00:26:00+08:00",
    "d": "2026-12-14",
    "o": "MyRepublic",
    "k": "Method not public",
@@ -1766,7 +1766,7 @@ window.SITE = {
    "u": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/data-breach-at-singapore039s-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected"
   },
   {
-   "t": null,
+   "t": "2026-12-16T16:24:12+08:00",
    "d": "2026-12-10",
    "o": "Chan Brothers",
    "k": "Supplier or vendor",
