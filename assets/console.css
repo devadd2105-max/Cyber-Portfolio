@@ -730,3 +730,9 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 @media (min-width:981px){.home .stats{grid-auto-rows:1fr}}
 
 #about .portrait{display:block;width:min(200px,60%);height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:12px}
+
+#incidents .codebox{display:inline-block;max-width:100%;margin:0 0 14px;border:1px solid var(--line);border-radius:10px}
+#incidents .codebox[open]{display:block}
+#incidents .codebox summary{cursor:pointer;padding:10px 14px;font-weight:600}
+#incidents .codebox pre{max-height:360px;overflow:auto;margin:0;border-top:1px solid var(--line)}
+#incidents .what .codebox summary{margin-bottom:0}

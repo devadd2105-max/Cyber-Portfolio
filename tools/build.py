@@ -21,7 +21,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analysis import analysis_html
-import inspect
 import watch
 from cases import cases_html  # noqa: E402
 
@@ -273,8 +272,8 @@ def watcher_html() -> str:
             + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
             + '</ol><p class="aside">It runs on GitHub’s free timer, so checks can be a few hours apart. It can miss or misread a story, '
             'so its rows are marked as not checked.</p>'
-            '<details><summary>See how it scores an incident (Python)</summary>'
-            f'<pre class="cs-code"><code>{esc(inspect.getsource(watch.score))}</code></pre></details>'
+            '<details class="codebox"><summary>&lt;/&gt; See the watcher’s code (Python)</summary>'
+            f'<pre class="cs-code"><code>{esc((ROOT / "tools/watch.py").read_text(encoding="utf-8"))}</code></pre></details>'
             '<p><a class="btn sec sm" href="https://github.com/devadd2105-max/Cyber-Portfolio/blob/main/tools/watch.py" rel="noopener" target="_blank">Read the full code</a></p></div>')
 
 
