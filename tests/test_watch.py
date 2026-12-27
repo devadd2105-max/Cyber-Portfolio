@@ -36,6 +36,7 @@ class Watch(unittest.TestCase):
         item = "<item><title>{}</title><pubDate>{}</pubDate></item>"
         feed = ("<rss><channel>" + item.format("IKEA customer info exposed in data breach", "Sun, 20 Dec 2026 09:00:00 GMT")
                 + item.format("IKEA data breach: what to do", "Sun, 20 Dec 2026 02:05:00 GMT")
+                + item.format("IKEA hit by cyberattack", "Sat, 19 Dec 2026 08:00:00 GMT")  # date only, no real time
                 + item.format("IKEA opens a new store", "Sat, 19 Dec 2026 17:00:00 GMT") + "</channel></rss>").encode()
         got = watch.report_times([feed], [{"org": "IKEA Singapore (via Yotpo)", "date": "2026-12-20"}], {})
         self.assertEqual(got, {"IKEA Singapore (via Yotpo)|2026-12-20": "2026-12-20T10:05:00+08:00"})

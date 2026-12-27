@@ -277,6 +277,9 @@ def report_times(feeds, incidents, times):
                 at = parsedate_to_datetime(item.findtext("pubDate")).astimezone(sgt)
             except (TypeError, ValueError):
                 continue
+            utc = at.astimezone(datetime.timezone.utc)
+            if utc.hour in (7, 8) and not utc.minute and not utc.second:  # Google News's stand-in when it knows only the date
+                continue
             title = clean(item.findtext("title"), 200)
             if re.search(EVENT + r"|breach|hack|cyber", title, re.I):
                 items.append((at, title))

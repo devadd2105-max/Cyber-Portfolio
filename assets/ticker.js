@@ -21,7 +21,7 @@
     const [y, m, d] = c.d.split("-");
     return `${d ? +d + " " : ""}${MON[m - 1]} ${y}`;
   };
-  const latest = [...window.SITE.cases].sort((a, b) => (b.t || b.d).localeCompare(a.t || a.d)).slice(0, 8);
+  const latest = [...window.SITE.cases].sort((a, b) => b.d.localeCompare(a.d) || (b.t || "").localeCompare(a.t || "")).slice(0, 8);
 
   const cols = []; // one entry per dot column: [row, colour]
   const starts = [];
