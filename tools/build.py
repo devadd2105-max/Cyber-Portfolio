@@ -276,7 +276,7 @@ def watcher_html() -> str:
             f'<pre class="cs-code"><code>{esc((ROOT / "tools/watch.py").read_text(encoding="utf-8"))}</code></pre></details>'
             '<p><a class="btn sec sm" href="https://github.com/devadd2105-max/Cyber-Portfolio/blob/main/tools/watch.py" rel="noopener" target="_blank">Read the full code</a></p></div>'
             '<figure class="board"><button type="button" id="ticker" aria-label="Latest incidents ticker: tap to pause"></button>'
-            '<figcaption>Latest incidents. A clock time is the earliest news report the watcher found, Singapore time. Tap to pause.</figcaption></figure></div></div>')
+            '</figure></div><p class="aside boardnote">Latest incidents. A clock time is the earliest news report the watcher found, Singapore time. Tap the sign to pause.</p></div>')
 
 
 def sentinel_html(has_ctf: bool) -> str:

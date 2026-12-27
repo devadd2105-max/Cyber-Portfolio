@@ -745,3 +745,10 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 #incidents .board figcaption{font:.72rem var(--mono);color:var(--dim);margin-top:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:760px){#incidents .coderow{grid-template-columns:minmax(0,1fr)}}
+/* code box + button and the sign share one height */
+#incidents .coderow{align-items:stretch}
+#incidents .coderow>div:first-child{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px}
+#incidents .coderow>div>*{margin:0}
+#incidents .board{display:flex}
+#incidents #ticker{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:84px}
+#incidents .what .boardnote{margin-top:8px}
