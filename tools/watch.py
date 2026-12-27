@@ -235,6 +235,8 @@ def main():
     for c in new:
         print(f'{c["date"]}  {c["status"]:8}  {c["org"]}  ({c["type"]}, score {c["scale"] + c["sens"] + c["disruption"]})')
     print(f"{len(new)} new, {len(unsure)} headlines to read by hand", *failed, sep="\n")
+    for when, title, link in sorted(set(unsure), reverse=True):  # in the run log, so misses can be spotted
+        print(f"  skipped {when}: {title}")
     if args.dry_run or not new:
         return
     append(ws, new)
