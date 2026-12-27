@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-27",
+  "org": "Wego",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Wego hit by data breach; personal and hotel booking details compromised, Singapore News",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVclhPZnFLcXZxeXRmS2RZUkV1UXJVM1pienI5UEw0RFMtSWpval9fOVhzekNJZVp0VEo2ZWJiZTJjR3hBcGtjcFJKWGswZXI2TThvWTE4SU9uMFVKSEhTTlBHazdlR1QwbFI0dTN3?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-26",
   "org": "Mount Alvernia Hospital",
   "severity": "Low",
