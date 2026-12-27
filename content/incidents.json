@@ -17,6 +17,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-27",
+  "org": "Maybank Singapore",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Maybank Singapore hit by cyberattack; unauthorised fund transfers total $227,000",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Finance",
+  "status": "Reported",
+  "source": "https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-26",
   "org": "Mount Alvernia Hospital",
   "severity": "Low",
