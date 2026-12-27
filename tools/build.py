@@ -272,9 +272,11 @@ def watcher_html() -> str:
             + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
             + '</ol><p class="aside">It runs on GitHub’s free timer, so checks can be a few hours apart. It can miss or misread a story, '
             'so its rows are marked as not checked.</p>'
-            '<details class="codebox"><summary>&lt;/&gt; See the watcher’s code (Python)</summary>'
+            '<div class="coderow"><div><details class="codebox"><summary>&lt;/&gt; See the watcher’s code (Python)</summary>'
             f'<pre class="cs-code"><code>{esc((ROOT / "tools/watch.py").read_text(encoding="utf-8"))}</code></pre></details>'
-            '<p><a class="btn sec sm" href="https://github.com/devadd2105-max/Cyber-Portfolio/blob/main/tools/watch.py" rel="noopener" target="_blank">Read the full code</a></p></div>')
+            '<p><a class="btn sec sm" href="https://github.com/devadd2105-max/Cyber-Portfolio/blob/main/tools/watch.py" rel="noopener" target="_blank">Read the full code</a></p></div>'
+            '<figure class="board"><button type="button" id="ticker" aria-label="Latest incidents ticker: tap to pause"></button>'
+            '<figcaption>Latest incidents. A clock time is when the news was published, Singapore time. Tap to pause.</figcaption></figure></div></div>')
 
 
 def sentinel_html(has_ctf: bool) -> str:
@@ -525,7 +527,9 @@ def main() -> None:
 
     slim = {k: v for k, v in site.items() if k != "incidents"}
     slim["causes"] = json.loads((ROOT / "content/causes.json").read_text(encoding="utf-8"))
-    slim["cases"] = [{"d": x["date"], "o": x["org"], "k": x["kind"], "s": x["severity"], "st": x["status"], "w": x["what"], "u": x["source"]}
+    seen = ROOT / "content/reported.json"
+    times = json.loads(seen.read_text(encoding="utf-8")) if seen.exists() else {}
+    slim["cases"] = [{"t": times.get(f'{x["org"]}|{x["date"]}'), "d": x["date"], "o": x["org"], "k": x["kind"], "s": x["severity"], "st": x["status"], "w": x["what"], "u": x["source"]}
                      for x in site["incidents"]]
     data = json.dumps(slim, ensure_ascii=False, indent=1).replace("</", "<\\/")
     (ROOT / "assets/data.js").write_text(

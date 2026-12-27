@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SHEET = ROOT / "reports/singapore-cyber-incidents.xlsx"
 IGNORE = ROOT / "content/watch-ignore.txt"
 NOTES = ROOT / "watch-report.md"
+TIMES = ROOT / "content/reported.json"  # when each recent incident was first in the news
 RANSOM = "https://api.ransomware.live/v2/countryvictims/SG"
 NEWS = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
     {"q": 'Singapore ("data breach" OR ransomware OR cyberattack OR "data leak" OR "IT security incident" OR "cybersecurity incident") when:14d', "hl": "en-SG", "gl": "SG", "ceid": "SG:en"})
@@ -210,12 +211,15 @@ def main():
     args = ap.parse_args()
     import openpyxl
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date()
-    found, unsure, failed = [], [], []
+    found, unsure, failed, feeds = [], [], [], []
     sources = [(name, url, lambda raw, local=local: from_news(raw, local)) for name, url, local in FEEDS]  # direct links first
     sources += [("Google News", NEWS, from_news), ("ransomware.live", RANSOM, lambda raw: (from_ransomware(raw), []))]
     for name, url, parse in sources:
         try:
-            rows, maybe = parse(fetch(url))
+            raw = fetch(url)
+            rows, maybe = parse(raw)
+            if raw.lstrip().startswith(b"<"):
+                feeds.append(raw)
             found += rows
             unsure += maybe
             print(f"{name}: ok, {len(rows)} incident headline(s)")
@@ -239,14 +243,53 @@ def main():
     print(f"{len(new)} new, {len(unsure)} headlines to read by hand", *failed, sep="\n")
     for when, title, link in sorted(set(unsure), reverse=True):  # in the run log, so misses can be spotted
         print(f"  skipped {when}: {title}")
-    if args.dry_run or not new:
+    if args.dry_run:
         return
-    append(ws, new)
-    wb.save(SHEET)
-    for script in ("credibility.py", "incidents.py", "build.py"):
-        subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
+    if new:
+        append(ws, new)
+        wb.save(SHEET)
+        for script in ("credibility.py", "incidents.py"):
+            subprocess.run([sys.executable, str(ROOT / "tools" / script)], check=True)
+    old_times = json.loads(TIMES.read_text(encoding="utf-8")) if TIMES.exists() else {}
+    times = report_times(feeds, json.loads((ROOT / "content/incidents.json").read_text(encoding="utf-8")), old_times)
+    if not new and times == old_times:
+        return
+    TIMES.write_text(json.dumps(times, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    subprocess.run([sys.executable, str(ROOT / "tools/build.py")], check=True)
     bump(ROOT / "index.html")
     NOTES.write_text(f"{len(new)} row(s) added\n\n" + "".join(f'- {c["date"]} [{c["org"]}]({c["source"]}): {c["status"]}, {c["type"]}\n' for c in new), encoding="utf-8")
+
+
+def names(org: str):
+    """What a headline might call an organisation: "IKEA Singapore (via Yotpo)" is "IKEA"."""
+    out = re.split(r"\s*/\s*", re.sub(r"\s*\(.*?\)", "", org))
+    out += [a for a in re.findall(r"\((.*?)\)", org) if not a.lower().startswith(("via ", "unconfirmed", "online", "student", "overseas"))]
+    return [n for n in (re.sub(r"\s+Singapore$", "", n).strip() for n in out) if len(n) > 1]
+
+
+def report_times(feeds, incidents, times):
+    """When each recent incident was first in the news: the earliest feed item naming it, in Singapore time."""
+    sgt = datetime.timezone(datetime.timedelta(hours=8))
+    items = []
+    for raw in feeds:
+        for item in ET.fromstring(raw).iter("item"):
+            try:
+                at = parsedate_to_datetime(item.findtext("pubDate")).astimezone(sgt)
+            except (TypeError, ValueError):
+                continue
+            title = clean(item.findtext("title"), 200)
+            if re.search(EVENT + r"|breach|hack|cyber", title, re.I):
+                items.append((at, title))
+    out = dict(times)
+    for x in sorted(incidents, key=lambda x: x["date"], reverse=True)[:25]:
+        when, k = day(x["date"]), f'{x["org"]}|{x["date"]}'
+        if not when:
+            continue
+        for at, title in items:
+            near = -1 <= (at.date() - when).days <= 7
+            if near and any(re.search(rf"(?<!\w){re.escape(n)}(?!\w)", title, re.I) for n in names(x["org"])):
+                out[k] = min(out.get(k, "9"), at.isoformat(timespec="seconds"))
+    return out
 
 
 def bump(page: Path):

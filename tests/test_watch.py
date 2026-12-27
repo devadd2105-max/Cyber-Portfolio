@@ -32,6 +32,14 @@ class Watch(unittest.TestCase):
         self.assertEqual(watch.org_from_headline("CapitaStar rewards app back up after data breach; some unauthorised voucher redemptions made"), "CapitaStar")
         self.assertEqual(watch.org_from_headline("Music retailer Swee Lee hit by data breach at service provider"), "Swee Lee")
 
+    def test_report_time_is_the_earliest_mention_in_singapore_time(self):
+        item = "<item><title>{}</title><pubDate>{}</pubDate></item>"
+        feed = ("<rss><channel>" + item.format("IKEA customer info exposed in data breach", "Sun, 20 Dec 2026 09:00:00 GMT")
+                + item.format("IKEA data breach: what to do", "Sun, 20 Dec 2026 02:05:00 GMT")
+                + item.format("IKEA opens a new store", "Sat, 19 Dec 2026 17:00:00 GMT") + "</channel></rss>").encode()
+        got = watch.report_times([feed], [{"org": "IKEA Singapore (via Yotpo)", "date": "2026-12-20"}], {})
+        self.assertEqual(got, {"IKEA Singapore (via Yotpo)|2026-12-20": "2026-12-20T10:05:00+08:00"})
+
     def test_local_report_without_singapore_in_the_headline(self):
         feed = (b"<rss><channel><item><title>Mount Alvernia Hospital investigating 'IT security incident' - CNA</title>"
                 b"<link>https://news.google.com/x</link><pubDate>Sat, 26 Dec 2026 04:46:00 GMT</pubDate><source>CNA</source></item></channel></rss>")

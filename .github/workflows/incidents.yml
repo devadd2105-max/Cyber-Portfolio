@@ -35,7 +35,7 @@ jobs:
           cat watch-report.md >> "$GITHUB_STEP_SUMMARY"
           rm watch-report.md
           git add reports content assets index.html
-          git commit -m "Add newly found incidents"
+          git commit -m "Update the incident list and report times"
           git push origin main # if main moved meanwhile, the next run redoes this
           # a push made by a workflow does not rebuild Pages on its own
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
