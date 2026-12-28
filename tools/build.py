@@ -364,7 +364,7 @@ def static_html(site: dict) -> str:
     h.append('<ul class="stats" aria-label="At a glance">' + "".join(
         f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     pillars = [
-        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", "33 parts"),
+        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", "34 parts"),
         ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
         ("share", "#work", "Teach and explore", "Beyond the hub", "An awareness story, a CTF practice kit for my club, a password demo and a research search tool.", f"{len(others)} projects"),
         ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "See what I did"),
@@ -412,9 +412,14 @@ def static_html(site: dict) -> str:
     h.append('<section class="bento" id="report" aria-labelledby="h-report">'
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
-             '<div><h2 id="h-report">The report</h2>'
-             '<p>All 33 parts, how they were tested and where they fail.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div></section>')
+             '<div><h2 id="h-report">Reports</h2><h3>Defence-Hub</h3>'
+             '<p>All 33 parts of the original set, how they were tested and where they fail.</p>'
+             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div>'
+             f'<div class="term t-report">{tb("~/reports/gap-guard.pdf")}<div class="body">'
+             '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644" loading="lazy">'
+             '<div><h3>Gap-Guard</h3>'
+             '<p>Protection for isolated networks: how it works, the code, the tests and the limits.</p>'
+             '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div></section>')
 
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}

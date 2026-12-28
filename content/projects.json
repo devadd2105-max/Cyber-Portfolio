@@ -801,12 +801,41 @@
   "code": "https://github.com/devadd2105-max/Phone-Check"
  },
  {
+  "id": "gap-guard",
+  "name": "Gap-Guard",
+  "group": "security",
+  "cat": "machines",
+  "tagline": "Protects machines kept off the network from what is carried to them",
+  "stack": "Python, no dependencies",
+  "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest.",
+  "results": [
+   "30 tests pass.",
+   "10 hard cases written after the fixes and run once: 6 right.",
+   "18 earlier hard cases: 8 right at first, 14 after fixes."
+  ],
+  "limits": "Not tested on real USB hardware. Windows is detection only. A device that copies an approved ID and serial looks approved.",
+  "attack": [
+   "T1200",
+   "T1091",
+   "T1052.001",
+   "T1036",
+   "T1204.002"
+  ],
+  "stats": [
+   {
+    "value": "6/10",
+    "label": "unseen hard cases right"
+   }
+  ],
+  "code": "https://github.com/devadd2105-max/Defence-Hub/tree/main/modules/gap-guard"
+ },
+ {
   "id": "defence-hub",
   "name": "Defence-Hub",
   "group": "security",
   "tagline": "The hub that joins the alerts from my defensive tools into ranked incidents",
   "stack": "Python, no dependencies",
-  "what": "Defence-Hub is the centre of my security work: 31 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not.",
+  "what": "Defence-Hub is the centre of my security work: 32 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not.",
   "results": [
    "100 unseen practice weeks: 328 of 345 planted attack chains joined whole, and 333 ranked at the top.",
    "Pair precision 0.74 and recall 0.99: incidents usually hold the whole attack plus some unrelated alerts.",

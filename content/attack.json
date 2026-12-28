@@ -13,6 +13,8 @@
   {
    "tactic": "Initial Access",
    "techniques": [
+    ["T1091", "Replication Through Removable Media"],
+    ["T1200", "Hardware Additions"],
     [
      "T1190",
      "Exploit Public-Facing Application"
@@ -236,6 +238,7 @@
   {
    "tactic": "Exfiltration",
    "techniques": [
+    ["T1052.001", "Exfiltration over USB"],
     [
      "T1048",
      "Exfiltration Over Alternative Protocol"
@@ -317,6 +320,7 @@
   {
    "tactic": "Stealth",
    "techniques": [
+    ["T1036", "Masquerading"],
     [
      "T1070.003",
      "Indicator Removal: Clear Command History"
