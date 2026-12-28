@@ -1,5 +1,6 @@
 /* One drawn symbol per tool, on a 24 by 24 grid, as stroke paths. Used by the radar. */
 window.ICONS = {
+  "gap-guard": "M9 2h6v5H9zM7 7h10v9a5 5 0 0 1-10 0zM10 4v1M14 4v1",
   "defence-hub": "M12 2l8.700 5v10L12 22l-8.700-5V7zM12 9a3 3 0 1 0 .01 0M12 2v7M14.600 13.500l6 3.500M9.400 13.500l-6 3.500",
   "front-gate": "M4 21V9a8 8 0 0 1 16 0v12M8 21V7M12 21V5M16 21V7M4 14h16",
   "login-shield": "M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6zM12 9a2 2 0 1 0 .01 0M12 13v3",

@@ -399,7 +399,8 @@ def static_html(site: dict) -> str:
              '<ol class="steps"><li><b>Watch</b><span>Each tool raises an alert when something looks wrong.</span></li>'
              '<li><b>Join</b><span>The hub links alerts that share a machine, account or address.</span></li>'
              '<li><b>Rank</b><span>The worst incident comes first, shown as a timeline of the attack.</span></li></ol>'
-             '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p></div>'
+             '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p>'
+             '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB.</p></div>'
              f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
     for key, label in CATS[:-1]:
         h.append(f'<div class="layer">{icon(key)}<h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
@@ -409,14 +410,14 @@ def static_html(site: dict) -> str:
              '<p>Joins alerts into ranked incidents</p></div></div></div></section>')
 
     # ---- the full report
-    h.append('<section class="bento" id="report" aria-labelledby="h-report">'
+    h.append('<section class="bento" id="report" aria-labelledby="h-report"><h2 id="h-report">Reports</h2>'
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
-             '<div><h2 id="h-report">Reports</h2><h3>Defence-Hub</h3>'
+             '<div><h3>Defence-Hub</h3>'
              '<p>All 33 parts of the original set, how they were tested and where they fail.</p>'
              '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div>'
              f'<div class="term t-report">{tb("~/reports/gap-guard.pdf")}<div class="body">'
-             '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644" loading="lazy">'
+             '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644">'
              '<div><h3>Gap-Guard</h3>'
              '<p>Protection for isolated networks: how it works, the code, the tests and the limits.</p>'
              '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div></section>')

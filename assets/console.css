@@ -564,7 +564,7 @@ main{padding-top:28px}
 .zone.web small,.zhead small{display:block;font:.68rem var(--mono);color:var(--dim)}
 .radar .zhead{background:none;border:0;padding:0;margin:0 0 8px;text-align:left;width:100%}
 .zhead:hover b{color:var(--amber)}
-.z-mail{grid-area:2/1}.z-front{grid-area:2/2}.z-net{grid-area:3/1/4/-1}.z-mach{grid-area:4/1}.z-data{grid-area:4/2}.z-desk{grid-area:5/1/6/-1}
+.z-mail{grid-area:2/1}.z-front{grid-area:2/2}.z-net{grid-area:3/1/4/-1}.z-mach{grid-area:4/1}.z-data{grid-area:4/2}.z-desk{grid-area:5/1/6/-1}.z-iso{grid-area:6/1/7/-1}.zone.z-iso{border:2px dashed var(--sig)}.zone.z-iso.on{border-color:var(--amber)}
 .zone.on{border-color:var(--amber)}
 .zone.hit-zone{border-color:var(--amber);border-width:2px;padding:8px 9px 9px}
 .tools{display:flex;flex-wrap:wrap;gap:5px}
@@ -599,7 +599,7 @@ main{padding-top:28px}
   .map{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
   .zone.web{grid-area:1/2;padding:5px 24px}
   .z-mail{grid-area:2/1}.z-front{grid-area:2/2}.z-net{grid-area:2/3}
-  .z-desk{grid-area:3/1}.z-data{grid-area:3/2}.z-mach{grid-area:3/3}
+  .z-iso{grid-area:1/3}.z-desk{grid-area:3/1}.z-data{grid-area:3/2}.z-mach{grid-area:3/3}
   .radar .tool{padding:4px 7px}
   .radar .hubcore{padding:5px}.hubcore small{display:none}
   .radar .readout{min-height:0;margin:0 0 6px}
@@ -752,3 +752,5 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 #incidents .board{display:flex}
 #incidents #ticker{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:84px}
 #incidents .what .boardnote{margin-top:8px}
+
+#report>h2{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto}

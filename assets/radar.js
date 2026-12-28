@@ -14,6 +14,7 @@
   const HUB = "defence-hub";
 
     const runs = {
+      "USB attack": [["gap-guard", "An unapproved USB device is flagged against the allowlist", ["USB stick", "Isolated PC"]], ["gap-guard", "The files on it are scanned and suspicious ones reported", ["USB stick"]], ["gap-guard", "Logs on the machine are checked for signs of tampering", ["Isolated PC"]], ["gap-guard", "Containment can be applied, and undone", ["USB stick", "Isolated PC"]]],
       "web attack": [["front-gate", "Hostile requests are checked and known attacks refused", ["Attacker address", "Web server"]], ["file-sentry", "One gets through: the dropped file is noticed", ["Web server"]], ["proc-sentry", "A suspicious program starting is reported", ["Web server"]], ["reflex", "A temporary, reversible block can be applied", ["Attacker address"]], ["data-guard", "Too many records leaving? Replies are held back", ["Attacker address"]]],
       "password attack": [["login-shield", "Guessing is spotted and the address blocked", ["Attacker address", "Staff account"]], ["access-audit", "Spraying and stolen sign-ins show up in the logs", ["Attacker address", "Staff account"]], ["reflex", "The alert becomes a temporary block", ["Attacker address"]]],
       "phishing": [["mail-trace", "The saved email is read and its warning signs explained", ["Staff account"]], ["scam-check", "A follow-up message is checked for scam signs", ["Staff account"]], ["access-audit", "A sign-in with the stolen password can be flagged", ["Staff account"]]],
@@ -32,6 +33,8 @@
     { key: "mail", host: "Staff email and phones" },
     { key: "desk", host: "Security desk" },
   ];
+  // Gap-Guard sits apart from every cable: its machine is kept off the network
+  const ISOLATED = "gap-guard";
   // cables of the pretend company; "report" cables carry alerts to the hub.
   // Wide screens lay the zones out in two rows, narrow ones stack them.
   const WIDE = matchMedia("(min-width: 900px)");
@@ -41,7 +44,7 @@
   const layerOf = new Map(), zoneOf = new Map([[HUB, "desk"]]), ids = [];
   const zonesHtml = layers.map((layer, i) => {
     const name = $("h3", layer).textContent, z = ZONES[i];
-    const tools = $$("a", layer).map((t) => {
+    const tools = $$("a", layer).filter((t) => t.getAttribute("href") !== `#project-${ISOLATED}`).map((t) => {
       const id = t.getAttribute("href").slice("#project-".length);
       ids.push(id); layerOf.set(id, name); zoneOf.set(id, z.key);
       return `<button type="button" class="tool" data-id="${id}" title="${esc(projects.get(id)?.tagline)}">${icon(id)}<span>${esc(t.textContent)}</span></button>`;
@@ -49,13 +52,19 @@
     const hub = z.key === "desk" ? `<button type="button" class="hubcore" data-id="${HUB}">${icon(HUB)}<span><b>Defence-Hub</b><small>joins the alerts into incidents</small></span></button>` : "";
     return `<section class="zone z-${z.key}" data-zone="${z.key}"><button type="button" class="zhead" data-sector="${i}"><b>${esc(z.host)}</b><small>${esc(name)}</small></button>${hub}<div class="tools">${tools}</div></section>`;
   }).join("");
+  const isoLink = $(`.flow a[href="#project-${ISOLATED}"]`);
+  let isoHtml = "";
+  if (isoLink) {
+    ids.push(ISOLATED); layerOf.set(ISOLATED, "Isolated networks"); zoneOf.set(ISOLATED, "iso");
+    isoHtml = `<section class="zone z-iso" data-zone="iso"><div class="zhead"><b>Isolated network</b><small>no cable: files arrive on USB</small></div><div class="tools"><button type="button" class="tool" data-id="${ISOLATED}" title="${esc(projects.get(ISOLATED)?.tagline)}">${icon(ISOLATED)}<span>${esc(isoLink.textContent)}</span></button></div></section>`;
+  }
 
   const MODES = [["replay", "Attack replay"], ["cases", "Singapore incidents"], ["stages", "Attacker stages"], ["find", "Find a tool"]];
   const box = document.createElement("div");
   box.className = "radar";
   box.innerHTML = `<div class="modes" role="group" aria-label="What the radar shows">${MODES.map(([k, n]) => `<button type="button" data-mode="${k}">${n}</button>`).join("")}</div>
     <div class="controls"></div>
-    <div class="scope"><p class="readout" aria-live="polite"></p><div class="map"><svg class="wires" aria-hidden="true"></svg><div class="zone web" data-zone="web"><b>Internet</b><small>where the attacker starts</small></div>${zonesHtml}</div></div>
+    <div class="scope"><p class="readout" aria-live="polite"></p><div class="map"><svg class="wires" aria-hidden="true"></svg><div class="zone web" data-zone="web"><b>Internet</b><small>where the attacker starts</small></div>${zonesHtml}${isoHtml}</div></div>
     <div class="console" aria-live="polite"></div>`;
   mount.after(box);
   const controls = $(".controls", box), out = $(".console", box), map = $(".map", box), wires = $(".wires", box), readout = $(".readout", box);
@@ -133,7 +142,7 @@
 
   // ------------------------------------------------------ attack replay
   let run = "web attack", step = 0, timer = 0, drawn = "";
-  const steps = () => [...runs[run], [HUB, "The hub joins alerts that share something and ranks them", []]];
+  const steps = () => [...runs[run], [HUB, run === "USB attack" ? "The alerts are carried across by hand, then the hub joins and ranks them" : "The hub joins alerts that share something and ranks them", []]];
   function stop() { clearInterval(timer); timer = 0; }
   // the alerts so far, tied to the machine, account or address each one is about
   function web(done) {
