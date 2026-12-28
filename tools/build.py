@@ -414,13 +414,18 @@ def static_html(site: dict) -> str:
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
              '<div><h3>Defence-Hub</h3>'
-             '<p>All 33 parts of the original set, how they were tested and where they fail.</p>'
+             '<p>All 34 parts of the original set, how they were tested and where they fail.</p>'
              '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div>'
              f'<div class="term t-report">{tb("~/reports/gap-guard.pdf")}<div class="body">'
              '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644">'
              '<div><h3>Gap-Guard</h3>'
              '<p>Protection for isolated networks: how it works, the code, the tests and the limits.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div></section>')
+             '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div>'
+             f'<div class="term t-report">{tb("~/reports/cipher-watch.pdf")}<div class="body">'
+             '<img src="reports/cipher-watch-cover.png" alt="Cover of the Cipher-Watch report" width="455" height="644" loading="lazy">'
+             '<div><h3>Cipher-Watch</h3>'
+             '<p>Crypto misuse, not broken ciphers: the five checks, the entropy-threshold bug it caught, and the limits.</p>'
+             '<div class="actions"><a class="btn pri" href="reports/cipher-watch-report.pdf">Open the PDF</a></div></div></div></div></section>')
 
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}

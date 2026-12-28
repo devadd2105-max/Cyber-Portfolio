@@ -1,7 +1,10 @@
 [
  {
   "id": "front-gate",
-  "proof": {"date": "26 Dec 2026", "output": "$ python3 -m unittest tests/test_frontgate.py\nRan 27 tests ... OK\n\n$ python3 -m frontgate hard\nPASS  blocked  SQL injection hidden with double URL encoding\nPASS  blocked  XSS in a JSON body\nPASS  allowed  a name with an apostrophe\n...\n20/20 as expected\n\n$ python3 -m frontgate livetest\nPASS  normal page view passes\nPASS  every request logged as JSON with its id\n...\n21/21 checks passed"},
+  "proof": {
+   "date": "26 Dec 2026",
+   "output": "$ python3 -m unittest tests/test_frontgate.py\nRan 27 tests ... OK\n\n$ python3 -m frontgate hard\nPASS  blocked  SQL injection hidden with double URL encoding\nPASS  blocked  XSS in a JSON body\nPASS  allowed  a name with an apostrophe\n...\n20/20 as expected\n\n$ python3 -m frontgate livetest\nPASS  normal page view passes\nPASS  every request logged as JSON with its id\n...\n21/21 checks passed"
+  },
   "name": "Front-Gate",
   "group": "security",
   "tagline": "A web firewall that checks every request and blocks known attacks before they reach the website",
@@ -16,7 +19,10 @@
  },
  {
   "id": "login-shield",
-  "proof": {"date": "26 Dec 2026", "output": "$ python3 -m unittest discover -s tests\nRan 28 tests ... OK\n\n$ python3 -m loginshield hard\nPASS  public IPv6 guessing blocked\nPASS  allow-listed address guessing: alert, never blocked\n...\n22/22 as expected\n\n$ unshare -n python3 -m loginshield livetest\nPASS  guessing address can no longer connect\nPASS  other addresses still connect\n...\n13/13 live checks passed"},
+  "proof": {
+   "date": "26 Dec 2026",
+   "output": "$ python3 -m unittest discover -s tests\nRan 28 tests ... OK\n\n$ python3 -m loginshield hard\nPASS  public IPv6 guessing blocked\nPASS  allow-listed address guessing: alert, never blocked\n...\n22/22 as expected\n\n$ unshare -n python3 -m loginshield livetest\nPASS  guessing address can no longer connect\nPASS  other addresses still connect\n...\n13/13 live checks passed"
+  },
   "name": "Login-Shield",
   "group": "security",
   "tagline": "Reads sign-in logs as they are written and blocks addresses that are guessing passwords",
@@ -89,7 +95,7 @@
   "name": "Packet-Trail",
   "group": "security",
   "tagline": "Reads a packet capture and tells you what happened, in time order",
-  "stack": "Network forensics · pcap / pcapng · Python, no dependencies",
+  "stack": "Network forensics \u00b7 pcap / pcapng \u00b7 Python, no dependencies",
   "what": "Packet-Trail reads a .pcap or .pcapng file, rebuilds the conversations inside it, and explains what happened: who talked to whom, what names were looked up, what files moved, and which of nine attack patterns showed up, each mapped to MITRE ATT&CK with a next step. Python 3.10+ with no other packages.",
   "results": [
    "108/109 attacks found (on 40 held-out practice days)",
@@ -136,7 +142,7 @@
   "name": "Wire-Watch",
   "group": "security",
   "tagline": "AI-assisted network intrusion detector that explains itself",
-  "stack": "Python · scikit-learn",
+  "stack": "Python \u00b7 scikit-learn",
   "what": "Reads connection logs, groups each computer's behaviour into 5-minute windows and flags attacks three ways: hand-written rules, an anomaly detector (Isolation Forest) and a classifier (Random Forest). Every alert names a MITRE ATT&CK technique, says why it fired and suggests what an analyst should check next.",
   "results": [
    "On 2 simulated days (5,759 host windows, 107 with attacks): rules F1 0.96, classifier F1 0.98, no false alarms from either. A fix was made after seeing these days, so they are no longer fully unseen.",
@@ -201,7 +207,7 @@
   "name": "Domain-Sift",
   "group": "security",
   "tagline": "Spots machine-made domain names and the machines that look them up",
-  "stack": "DNS · DGA detection · Python, no dependencies",
+  "stack": "DNS \u00b7 DGA detection \u00b7 Python, no dependencies",
   "what": "Some malware makes up hundreds of random-looking domain names a day to find its control server (MITRE ATT&CK T1568.002). Domain-Sift scores each name with a small model trained on public data, then reads a DNS log and reports the machines that ask for many such names that do not exist. Python 3.10+ with no other packages.",
   "results": [
    "77% malware names caught (17 families, public test split)",
@@ -244,7 +250,7 @@
   "name": "Firewall-Lint",
   "group": "security",
   "tagline": "Finds firewall rules that never run, do nothing, or open too much",
-  "stack": "Computer networks · iptables · Python, no dependencies",
+  "stack": "Computer networks \u00b7 iptables \u00b7 Python, no dependencies",
   "what": "Firewall-Lint reads iptables-save output and finds rules that can never run because earlier rules catch their packets, rules that do nothing, ports open to the whole internet, and chains that let in anything nobody wrote a rule for. Each finding names the rule, the reason and the fix. Python 3.10+ with no other packages.",
   "results": [
    "0 claims disproved (of 1,993 on 100 held-out rulesets)",
@@ -324,7 +330,7 @@
   "name": "File-Sentry",
   "group": "security",
   "tagline": "Notices the file changes attackers make to stay on a Linux machine",
-  "stack": "Endpoint · File integrity · Python, no dependencies",
+  "stack": "Endpoint \u00b7 File integrity \u00b7 Python, no dependencies",
   "what": "Once in, an attacker leaves something behind to come back: a cron job, a service, an SSH key, a web shell. Ransomware turns hundreds of files into random-looking data at once. File-Sentry compares a Linux machine with a saved baseline and reports those changes, each mapped to MITRE ATT&CK. It is the endpoint layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "181/190 held-out attacks caught (19 ATT&CK techniques)",
@@ -372,7 +378,7 @@
   "name": "Harden-Check",
   "group": "security",
   "tagline": "Checks a Linux machine's security settings and says how to close each open door",
-  "stack": "Host hardening · SSH · Python, no dependencies",
+  "stack": "Host hardening \u00b7 SSH \u00b7 Python, no dependencies",
   "what": "Harden-Check runs 48 checks across SSH, kernel settings, accounts, file permissions, services, the firewall, updates and logging, and maps every failed check to the MITRE ATT&CK technique it makes easier. Its SSH reader works out settings exactly as sshd does. Inspired by the CIS Benchmarks; not an official CIS assessment. It is the host-settings layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "19,000/19,000 SSH settings match sshd -T (1,000 held-out random configs)",
@@ -503,7 +509,7 @@
   "name": "Access-Audit",
   "group": "security",
   "tagline": "Finds password spraying, stolen sign-ins and risky accounts in sign-in logs and account lists",
-  "stack": "Identity security · Entra ID, Okta, Windows events · Python, no dependencies",
+  "stack": "Identity security \u00b7 Entra ID, Okta, Windows events \u00b7 Python, no dependencies",
   "what": "Most break-ins use a real account, not an exploit (MITRE ATT&CK T1078). Access-Audit reads a sign-in log and an account list and finds password spraying, guessing, stolen passwords used from far away, MFA prompt bombing, and accounts that should be off. It is the identity layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "204/204 planted attacks caught (held-out practice organisations)",
@@ -565,7 +571,7 @@
   "name": "Secret-Sweep",
   "group": "security",
   "tagline": "Finds passwords, keys and tokens left in code and in Git history",
-  "stack": "Code security · Git history · Python, no dependencies",
+  "stack": "Code security \u00b7 Git history \u00b7 Python, no dependencies",
   "what": "A key pushed to a repository is one of the easiest ways in for an attacker (MITRE ATT&CK T1552.001), and deleting the line later does not help, because the history keeps it. Secret-Sweep reads the files and every commit, redacts what it finds and says what to do. It is the code layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "1,434/1,434 planted secrets found (100 held-out practice projects)",
@@ -609,7 +615,7 @@
   "name": "Dep-Audit",
   "group": "security",
   "tagline": "Finds package versions with known flaws, and known malicious packages, in Python and JavaScript projects",
-  "stack": "Supply chain security · PyPI and npm · Python, no dependencies",
+  "stack": "Supply chain security \u00b7 PyPI and npm \u00b7 Python, no dependencies",
   "what": "Most of the code in an app comes from other people's packages, and attackers know it (MITRE ATT&CK T1195.001). Dep-Audit reads lock files and pinned requirements, checks every exact version against an offline copy of the OSV advisory database, and gives the flaws, their severity and the lowest version that fixes them. It is the dependencies layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "221/221 npm audit advisories matched (OWASP NodeGoat)",
@@ -717,7 +723,7 @@
   "name": "Mail-Trace",
   "group": "security",
   "tagline": "Reads a saved email and explains what looks wrong with it",
-  "stack": "Email forensics · SPF / DKIM / DMARC · Python, no dependencies",
+  "stack": "Email forensics \u00b7 SPF / DKIM / DMARC \u00b7 Python, no dependencies",
   "what": "Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.",
   "results": [
    "623/623 phishing flagged (held-out practice emails)",
@@ -831,6 +837,37 @@
   "code": "https://github.com/devadd2105-max/Gap-Guard"
  },
  {
+  "id": "cipher-watch",
+  "proof": {
+   "date": "28 Dec 2026",
+   "output": "$ python3 -m unittest discover -s tests\nRan 26 tests ... OK\n\n$ python3 -m cipherwatch rsa-primes samples/rsa\n3 RSA public keys read, 1 shared-prime findings.\n\n$ python3 -m cipherwatch signatures samples/signatures/wallet.jsonl\n3 signatures read, 1 reused-nonce findings.\n\n$ python3 -m cipherwatch keys samples/keys/good_csprng.bin\n0 weak-key findings."
+  },
+  "name": "Cipher-Watch",
+  "group": "security",
+  "cat": "data",
+  "tagline": "Finds crypto misuse, not broken ciphers: reused nonces, ECB fingerprints, weak keys, shared RSA primes, reused ECDSA nonces",
+  "stack": "Python, no dependencies",
+  "what": "AES-256, ChaCha20 and RSA/ECC with a proper key size have no known shortcut attack. Every real, documented break of \"military-grade\" crypto instead came from how it was used. Cipher-Watch finds five of those misuse bugs with no key guessing and no brute force: reused stream-cipher nonces, ECB-mode fingerprints, weak or related key material, RSA keys sharing a prime, and reused ECDSA signing nonces (the same bug that leaked the Sony PS3 signing key). It is a Defence-Hub module, so the hub joins its alerts with the rest under a new \"crypto\" layer.",
+  "results": [
+   "26/26 tests pass, rerun 5 times.",
+   "0 false positives across 900 real CSPRNG keys, after fixing an entropy-threshold bug that first flagged all of them.",
+   "0 false positives across 100 random 640-byte blobs (ECB check).",
+   "Recovers the exact private key/shared factor in the ECDSA and RSA tests, not just an alert."
+  ],
+  "limits": "Finds misuse, not math breaks -- a correctly used AES-256/RSA-4096/ECC key gives it nothing to find. Reads artifacts it is given; does not sniff live traffic itself. The ecb and keys checks are heuristics tuned on synthetic samples by the same author who wrote them.",
+  "attack": [
+   "T1600.001"
+  ],
+  "stats": [
+   {
+    "value": "0/900",
+    "label": "false positives on real keys"
+   }
+  ],
+  "page": "https://devadd2105-max.github.io/Cipher-Watch/",
+  "code": "https://github.com/devadd2105-max/Cipher-Watch"
+ },
+ {
   "id": "defence-hub",
   "name": "Defence-Hub",
   "group": "security",
@@ -903,7 +940,7 @@
   "name": "ATT&CK Assistant",
   "group": "security",
   "tagline": "Plain-language search over MITRE ATT&CK, scored on a fixed test set",
-  "stack": "Python · BM25 · scikit-learn",
+  "stack": "Python \u00b7 BM25 \u00b7 scikit-learn",
   "what": "Describe what an attacker did in everyday words and it finds the matching techniques among all 706 Enterprise techniques and sub-techniques, with tactics, mitigations and detection strategies. It grew out of my first embeddings test on Google Colab.",
   "results": [
    "30 test questions, written before the method was chosen and run once: the right technique family is in the top 5 for 26.",
@@ -940,7 +977,7 @@
   "name": "Follow Mei's Path",
   "group": "security",
   "tagline": "An awareness story showing how Singapore data breaches touch one person",
-  "stack": "JavaScript · runs in the browser",
+  "stack": "JavaScript \u00b7 runs in the browser",
   "what": "A walk through a map of Singapore with a made-up character, Mei. At each stop it shows what she does there and a real data incident linked to that organisation, while a side panel fills with the details about her that could be exposed.",
   "results": [],
   "limits": "Mei is fictional. The story imagines she was caught in every breach, which no one person was.",
@@ -953,7 +990,7 @@
   "name": "Flag Lab",
   "group": "security",
   "tagline": "A capture-the-flag practice kit I wrote for the Infocomm Club",
-  "stack": "JavaScript · runs in the browser",
+  "stack": "JavaScript \u00b7 runs in the browser",
   "what": "26 puzzles worth 4,950 points: 10 ciphers, 5 hidden-in-images forensics puzzles and 11 web flaws, from robots.txt to SQL injection, reflected XSS and a forged JWT. A cipher workbench and an image lab sit beside the puzzles, with a scoreboard and result codes for club leaderboards.",
   "results": [
    "The vulnerable sites are small simulations in a sandboxed iframe, so nothing real is attacked.",
@@ -971,7 +1008,7 @@
   "name": "Crack the Password",
   "group": "security",
   "tagline": "How fast a password falls to someone who knows you",
-  "stack": "JavaScript · runs in the browser",
+  "stack": "JavaScript \u00b7 runs in the browser",
   "what": "A live entropy meter built for the Discovery Fortnight session. It tries your own details first, prices every way of splitting the password into pieces (in the style of zxcvbn), estimates crack times under four attacks and generates a stronger password with the browser's secure random generator.",
   "results": [
    "Rules, not machine learning, so every number can be explained.",
@@ -988,7 +1025,7 @@
   "name": "DevSearch",
   "group": "security",
   "tagline": "Evidence search for cybersecurity research",
-  "stack": "Python · Flask · OpenAlex",
+  "stack": "Python \u00b7 Flask \u00b7 OpenAlex",
   "what": "Searches research papers on OpenAlex, drops retracted, off-topic and duplicate records, re-ranks with a BM25 written from scratch, and labels each result's study type with its most relevant abstract sentence.",
   "results": [
    "Unit and fuzz tests, including 500 randomly damaged records.",

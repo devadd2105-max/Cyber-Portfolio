@@ -999,6 +999,37 @@ window.SITE = {
    "code": "https://github.com/devadd2105-max/Gap-Guard"
   },
   {
+   "id": "cipher-watch",
+   "proof": {
+    "date": "28 Dec 2026",
+    "output": "$ python3 -m unittest discover -s tests\nRan 26 tests ... OK\n\n$ python3 -m cipherwatch rsa-primes samples/rsa\n3 RSA public keys read, 1 shared-prime findings.\n\n$ python3 -m cipherwatch signatures samples/signatures/wallet.jsonl\n3 signatures read, 1 reused-nonce findings.\n\n$ python3 -m cipherwatch keys samples/keys/good_csprng.bin\n0 weak-key findings."
+   },
+   "name": "Cipher-Watch",
+   "group": "security",
+   "cat": "data",
+   "tagline": "Finds crypto misuse, not broken ciphers: reused nonces, ECB fingerprints, weak keys, shared RSA primes, reused ECDSA nonces",
+   "stack": "Python, no dependencies",
+   "what": "AES-256, ChaCha20 and RSA/ECC with a proper key size have no known shortcut attack. Every real, documented break of \"military-grade\" crypto instead came from how it was used. Cipher-Watch finds five of those misuse bugs with no key guessing and no brute force: reused stream-cipher nonces, ECB-mode fingerprints, weak or related key material, RSA keys sharing a prime, and reused ECDSA signing nonces (the same bug that leaked the Sony PS3 signing key). It is a Defence-Hub module, so the hub joins its alerts with the rest under a new \"crypto\" layer.",
+   "results": [
+    "26/26 tests pass, rerun 5 times.",
+    "0 false positives across 900 real CSPRNG keys, after fixing an entropy-threshold bug that first flagged all of them.",
+    "0 false positives across 100 random 640-byte blobs (ECB check).",
+    "Recovers the exact private key/shared factor in the ECDSA and RSA tests, not just an alert."
+   ],
+   "limits": "Finds misuse, not math breaks -- a correctly used AES-256/RSA-4096/ECC key gives it nothing to find. Reads artifacts it is given; does not sniff live traffic itself. The ecb and keys checks are heuristics tuned on synthetic samples by the same author who wrote them.",
+   "attack": [
+    "T1600.001"
+   ],
+   "stats": [
+    {
+     "value": "0/900",
+     "label": "false positives on real keys"
+    }
+   ],
+   "page": "https://devadd2105-max.github.io/Cipher-Watch/",
+   "code": "https://github.com/devadd2105-max/Cipher-Watch"
+  },
+  {
    "id": "defence-hub",
    "name": "Defence-Hub",
    "group": "security",
@@ -1506,6 +1537,10 @@ window.SITE = {
      [
       "T1685.006",
       "Disable or Modify Tools: Clear Linux or Mac System Logs"
+     ],
+     [
+      "T1600.001",
+      "Weaken Encryption: Reduce Key Space"
      ]
     ]
    },
