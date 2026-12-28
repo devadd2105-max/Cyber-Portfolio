@@ -995,7 +995,8 @@ window.SITE = {
      "label": "unseen hard cases right"
     }
    ],
-   "code": "https://github.com/devadd2105-max/Defence-Hub/tree/main/modules/gap-guard"
+   "page": "https://devadd2105-max.github.io/Gap-Guard/",
+   "code": "https://github.com/devadd2105-max/Gap-Guard"
   },
   {
    "id": "defence-hub",
