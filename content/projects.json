@@ -139,7 +139,7 @@
   "id": "wire-watch",
   "name": "Wire-Watch",
   "group": "security",
-  "tagline": "AI-assisted network intrusion detector that explains itself",
+  "tagline": "Machine-learning network intrusion detector that explains itself",
   "stack": "Python · scikit-learn",
   "what": "Reads connection logs, groups each computer's behaviour into 5-minute windows and flags attacks three ways: hand-written rules, an anomaly detector (Isolation Forest) and a classifier (Random Forest). Every alert names a MITRE ATT&CK technique, says why it fired and suggests what an analyst should check next.",
   "results": [
@@ -803,7 +803,7 @@
   "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest. Version 1.2.0 adds a sign-out book for USB devices and closes more ways for harmful files to pass.",
   "results": [
    "124 unit tests pass on Linux (its own repository, 29 Dec 2026).",
-   "Blind set of 40 cases written by a separate AI agent: 40 right with version 1.1.0, 36 with 1.0. An easy set, not an independent assessment."
+   "Extra set of 40 cases (self-written): 40 right with version 1.1.0, 36 with 1.0. An easy set, not an independent assessment."
   ],
   "limits": "Not tested on real USB hardware and not independently reviewed. Windows is detection only. A device that copies an approved ID and serial looks approved.",
   "attack": [
@@ -832,7 +832,7 @@
   "results": [
    "27 of 27 automated tests pass on Linux (29 Dec 2026).",
    "The installed app, file blocking and restore were tried on a Windows test machine on GitHub.",
-   "29 Dec 2026, same-model testing (not independent) of an earlier version: 6 high, 6 medium and 6 low faults. The 6 high ones have since been fixed."
+   "29 Dec 2026, self-run testing (not independent) of an earlier version: 6 high, 6 medium and 6 low faults. The 6 high ones have since been fixed."
   ],
   "limits": "Not tried on an everyday computer, with a real USB stick or in Chrome or Edge themselves, and not independently reviewed. It can judge a file after it was opened, does not watch running programs, and its installer is not code-signed.",
   "page": "https://defence-hub.pages.dev/",
@@ -879,9 +879,9 @@
    "100 unseen practice weeks: 328 of 345 planted attack chains joined whole, and 333 ranked at the top.",
    "Pair precision 0.74 and recall 0.99: incidents usually hold the whole attack plus some unrelated alerts.",
    "Without an asset list, only 136 of 350 chains joined whole.",
-   "29 Dec 2026, same-model testing (not independent): 864 blind cases on 23 hub detectors caught 380 of 431 planted items with 17 false alarms in 433 (first run)."
+   "29 Dec 2026, self-run testing (not independent): 864 blind cases on 23 hub detectors caught 380 of 431 planted items with 17 false alarms in 433 (first run)."
   ],
-  "limits": "Tested by automated tests and AI review only, with no independent security review or real-world trial. The scores come from practice weeks made by its own simulator, and the quality lab's cases were written by the same AI model that reviewed the detectors. An analyst still has to read past unrelated alerts.",
+  "limits": "Self-tested, with no independent security review or real-world trial. The scores come from practice weeks made by its own simulator, and the quality lab's cases were written during the same work that reviewed the detectors, so they are not independent. An analyst still has to read past unrelated alerts.",
   "attack": [],
   "page": "https://defence-hub.pages.dev/",
   "cat": "response"

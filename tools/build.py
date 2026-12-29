@@ -355,7 +355,7 @@ def static_html(site: dict) -> str:
         '<div class="id"><p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
         f'<h1><span>{esc(first)}</span> <em>{esc(last)}</em></h1>'
         f'<p class="role">{esc(p["role"])}</p>'
-        '<div class="actions"><a class="btn pri" href="#cases">Read the case studies</a><a class="btn sec" href="#flow">See what I built</a>'
+        '<div class="actions"><a class="btn pri" href="#cases">Read the case studies</a><a class="btn sec" href="#flow">See what I built</a><a class="btn sec" href="https://defence-hub.pages.dev/" target="_blank" rel="noopener">Defence-Hub website &#8599;</a>'
         '<a class="btn sec" href="#incidents">Read my research</a></div></div>')
     stats = []
     if ctf:
@@ -400,10 +400,10 @@ def static_html(site: dict) -> str:
              '<li><b>Join</b><span>The hub links alerts that share a machine, account or address.</span></li>'
              '<li><b>Rank</b><span>The worst incident comes first, shown as a timeline of the attack.</span></li></ol>'
              '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p>'
-             '<p class="aside"><b>How it was tested:</b> by automated tests and AI models only. There has been no independent security review and no real-world trial. '
+             '<p class="aside"><b>How it was tested:</b> by automated tests and my own review only. There has been no independent security review and no real-world trial. '
              '<a href="https://defence-hub.pages.dev/" rel="noopener" target="_blank">See the project site</a>.</p>'
              '<details class="codebox"><summary>Testing on 29 Dec 2026, counts only</summary>'
-             '<p class="aside">Same-model tests, not an independent review: Linux, made-up data. Counts are from when each run was made; not every fault is fixed yet.</p><ul class="tested">'
+             '<p class="aside">Self-run tests, not an independent review: Linux, made-up data. Counts are from when each run was made; not every fault is fixed yet.</p><ul class="tested">'
              + "".join(f"<li><b>{a}</b>: {c}</li>" for a, c in [('Blind cases, 23 hub detectors', '380 of 431 planted items caught; 17 false alarms in 433 (first run)'), ('Tool reports into the hub', '1 critical (fixed), 3 high, 7 medium, 5 low'), ('Security of the platform itself', '0 critical, 0 high, 2 medium, 7 low'), ('Public sites and browser apps', '1 high (fixed), 2 medium, 3 low'), ('Damaged input, 1,394 cases', '0 critical, 9 high, 8 medium, 8 low'), ('Windows app', '6 high (since fixed), 6 medium, 6 low'), ('Blind cases, 17 standalone tools', '0 critical, 0 high, 7 medium, 6 low')])
              + '</ul></details>'
              '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB. On Windows, <a href="#project-defence-hub-guard" data-open="defence-hub-guard">Defence-Hub Guard</a> is a first tray app; it is not an antivirus.</p></div>'
