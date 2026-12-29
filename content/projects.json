@@ -373,7 +373,7 @@
   "group": "security",
   "tagline": "Checks a Linux machine's security settings and says how to close each open door",
   "stack": "Host hardening · SSH · Python, no dependencies",
-  "what": "Harden-Check runs 48 checks across SSH, kernel settings, accounts, file permissions, services, the firewall, updates and logging, and maps every failed check to the MITRE ATT&CK technique it makes easier. Its SSH reader works out settings exactly as sshd does. Inspired by the CIS Benchmarks; not an official CIS assessment. It is the host-settings layer of a defence-in-depth set. Python 3.10+ with no other packages.",
+  "what": "Harden-Check runs 49 checks across SSH, kernel settings, accounts, file permissions, services, the firewall, updates and logging, and maps every failed check to the MITRE ATT&CK technique it makes easier. Its SSH reader works out settings exactly as sshd does. Inspired by the CIS Benchmarks; not an official CIS assessment. It is the host-settings layer of a defence-in-depth set. Python 3.10+ with no other packages.",
   "results": [
    "19,000/19,000 SSH settings match sshd -T (1,000 held-out random configs)",
    "1,047/1,050 planted mistakes found (500 held-out machines)",
@@ -802,7 +802,7 @@
   "stack": "Python, no dependencies",
   "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest. Version 1.2.0 adds a sign-out book for USB devices and closes more ways for harmful files to pass.",
   "results": [
-   "118 unit tests pass on Linux (the copy inside Defence-Hub, 29 Dec 2026).",
+   "124 unit tests pass on Linux (its own repository, 29 Dec 2026).",
    "Blind set of 40 cases written by a separate AI agent: 40 right with version 1.1.0, 36 with 1.0. An easy set, not an independent assessment."
   ],
   "limits": "Not tested on real USB hardware and not independently reviewed. Windows is detection only. A device that copies an approved ID and serial looks approved.",
@@ -815,7 +815,7 @@
   ],
   "stats": [
    {
-    "value": "118",
+    "value": "124",
     "label": "unit tests pass"
    }
   ],
