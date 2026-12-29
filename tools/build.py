@@ -427,7 +427,9 @@ def static_html(site: dict) -> str:
              '<img src="reports/cipher-watch-cover.png" alt="Cover of the Cipher-Watch report" width="455" height="644" loading="lazy">'
              '<div><h3>Cipher-Watch</h3>'
              '<p>Crypto misuse, not broken ciphers: the five checks, the entropy-threshold bug it caught, and the limits. A 28 December 2026 snapshot.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/cipher-watch-report.pdf">Open the PDF</a></div></div></div></div></section>')
+             '<div class="actions"><a class="btn pri" href="reports/cipher-watch-report.pdf">Open the PDF</a></div></div></div></div>'
+             '<p class="aside">The full Defence-Hub and Gap-Guard reports include source code, so they are private. '
+             '<a class="btn" href="https://defence-hub.pages.dev/app/reports/" target="_blank" rel="noopener">Open with password</a></p></section>')
 
     # ---- projects
     counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
