@@ -1830,7 +1830,7 @@ window.SITE = {
    "u": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor"
   },
   {
-   "t": null,
+   "t": "2026-12-29T18:30:00+08:00",
    "d": "2026-12-29",
    "o": "Singapore Pools",
    "k": "Method not public",
@@ -1840,7 +1840,7 @@ window.SITE = {
    "u": "https://sg.news.yahoo.com/singapore-pools-becomes-latest-victim-103000959.html"
   },
   {
-   "t": null,
+   "t": "2026-12-29T18:48:00+08:00",
    "d": "2026-12-29",
    "o": "Action for AIDS Singapore",
    "k": "Method not public",
@@ -1858,6 +1858,16 @@ window.SITE = {
    "st": "Confirmed",
    "w": "Unauthorised access to information on its websites; four hospital websites taken offline",
    "u": "https://malaysia.news.yahoo.com/singapore-largest-private-healthcare-group-061900666.html"
+  },
+  {
+   "t": "2026-12-29T18:20:58+08:00",
+   "d": "2026-12-29",
+   "o": "Catholic hospital",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Reported",
+   "w": "12,300 patient records possibly accessed in cyberattack on Singapore's Catholic hospital",
+   "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZUZLX0FkSFdHVzNiVE03QjVnRURfaTlVcExDRXdLaG1GdEdJUGJ2cWxzLWxYeVBzejJMWTUzZzVYQmdRTzRFXy1Sc3VfNU5POGtVMmxyNFNyOUtVT0lmTHptRjlmc0NlVEpxOWNuWENuaERYTjJDaDYwT3FXSDFWbXRkXzNtODJSNXNNWVg1Vmc1MGdoeW5GMnktV2lpWHRfV3FMNWFNdXpTWmRfc3FIVDVNX2h5ZkhhbTRscWVTc0RWemwwUUUxc1h3?oc=5"
   },
   {
    "t": "2026-12-27T12:15:36+08:00",

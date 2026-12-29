@@ -68,6 +68,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-29",
+  "org": "Catholic hospital",
+  "severity": "High",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "12,300 patient records possibly accessed in cyberattack on Singapore's Catholic hospital",
+  "people": "12300",
+  "data": "ID, health or financial details",
+  "outcome": "Added automatically, not checked",
+  "sector": "Healthcare",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZUZLX0FkSFdHVzNiVE03QjVnRURfaTlVcExDRXdLaG1GdEdJUGJ2cWxzLWxYeVBzejJMWTUzZzVYQmdRTzRFXy1Sc3VfNU5POGtVMmxyNFNyOUtVT0lmTHptRjlmc0NlVEpxOWNuWENuaERYTjJDaDYwT3FXSDFWbXRkXzNtODJSNXNNWVg1Vmc1MGdoeW5GMnktV2lpWHRfV3FMNWFNdXpTWmRfc3FIVDVNX2h5ZkhhbTRscWVTc0RWemwwUUUxc1h3?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Exact figure as reported"
+ },
+ {
   "date": "2026-12-27",
   "org": "Wego",
   "severity": "Low",
