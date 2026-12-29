@@ -142,7 +142,7 @@ def org_from_headline(title: str):
     for full in SINGAPORE_NAMES:
         if re.match(rf"{full}\b.*{EVENT}", title, re.I):
             return full
-    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|becomes (?:the )?latest victim of|receives (?:a )?ransom (?:demand|note) (?:over|after)|experiencing|managing|dealing with) [^:]*{EVENT}",
+    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|becomes (?:the )?latest victim of|receives (?:a )?ransom (?:demand|note) (?:over|after)|falls victim to|suffered|notifies customers of|experiencing|managing|dealing with) [^:]*{EVENT}",
                     rf"^(.{{2,40}}?) (?:rewards |loyalty )?(?:app|website|platform) (?:is )?(?:back up|taken offline|down) after (?:a )?{EVENT}",
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)

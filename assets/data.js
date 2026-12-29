@@ -1824,9 +1824,9 @@ window.SITE = {
    "d": "2026-12-29",
    "o": "Endowus",
    "k": "Supplier or vendor",
-   "s": "Low",
-   "st": "Reported",
-   "w": "Endowus hit by data breach after security incident involving third-party vendor",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Files downloaded from internal storage using access privileges of vendor Nightfall, on 24 Dec",
    "u": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor"
   },
   {
@@ -1850,13 +1850,23 @@ window.SITE = {
    "u": "https://cna.asia/4kkgyBc"
   },
   {
+   "t": null,
+   "d": "2026-12-29",
+   "o": "IHH Healthcare",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Confirmed",
+   "w": "Unauthorised access to information on its websites; four hospital websites taken offline",
+   "u": "https://malaysia.news.yahoo.com/singapore-largest-private-healthcare-group-061900666.html"
+  },
+  {
    "t": "2026-12-27T12:15:36+08:00",
    "d": "2026-12-27",
    "o": "Wego",
    "k": "Method not public",
    "s": "Low",
    "st": "Reported",
-   "w": "Wego hit by data breach; personal and hotel booking details compromised, Singapore News",
+   "w": "Data breach; personal and hotel booking details compromised",
    "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVclhPZnFLcXZxeXRmS2RZUkV1UXJVM1pienI5UEw0RFMtSWpval9fOVhzekNJZVp0VEo2ZWJiZTJjR3hBcGtjcFJKWGswZXI2TThvWTE4SU9uMFVKSEhTTlBHazdlR1QwbFI0dTN3?oc=5"
   },
   {
@@ -1864,9 +1874,9 @@ window.SITE = {
    "d": "2026-12-27",
    "o": "Maybank Singapore",
    "k": "Method not public",
-   "s": "Low",
-   "st": "Reported",
-   "w": "Maybank Singapore hit by cyberattack; unauthorised fund transfers total $227,000",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Unauthorised activity on the Maybank2u SG web banking platform, detected 24 Dec; S$227,000 moved from 138 customers",
    "u": "https://www.straitstimes.com/singapore/maybank-singapore-hit-by-cyberattack-unauthorised-fund-transfers-total-227000"
   },
   {
