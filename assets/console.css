@@ -756,3 +756,4 @@ button.an-bar{cursor:pointer}button.an-bar:hover span,button.an-bar[aria-pressed
 #report>h2{grid-column:1/-1;width:100%;max-width:760px;margin:0 auto}
 .unlock label{margin-right:6px}
 .unlock input[type=password]{background:var(--solid);color:var(--tx);border:1px solid var(--line);padding:8px 10px;font:inherit;max-width:100%;margin:0 8px 8px 0}
+.bento>.unlock{grid-column:1/-1;width:100%}
