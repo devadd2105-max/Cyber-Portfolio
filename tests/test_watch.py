@@ -32,6 +32,10 @@ class Watch(unittest.TestCase):
         self.assertEqual(watch.org_from_headline("CapitaStar rewards app back up after data breach; some unauthorised voucher redemptions made"), "CapitaStar")
         self.assertEqual(watch.org_from_headline("Music retailer Swee Lee hit by data breach at service provider"), "Swee Lee")
 
+    def test_victim_and_ransom_demand_headlines(self):
+        self.assertEqual(watch.org_from_headline("Singapore Pools becomes latest victim of data breach"), "Singapore Pools")
+        self.assertEqual(watch.org_from_headline("Action for AIDS Singapore receives ransom demand over alleged data breach"), "Action for AIDS Singapore")
+
     def test_report_time_is_the_earliest_mention_in_singapore_time(self):
         item = "<item><title>{}</title><pubDate>{}</pubDate></item>"
         feed = ("<rss><channel>" + item.format("IKEA customer info exposed in data breach", "Sun, 20 Dec 2026 09:00:00 GMT")

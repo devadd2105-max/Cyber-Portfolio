@@ -1830,6 +1830,26 @@ window.SITE = {
    "u": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor"
   },
   {
+   "t": null,
+   "d": "2026-12-29",
+   "o": "Singapore Pools",
+   "k": "Method not public",
+   "s": "High",
+   "st": "Confirmed",
+   "w": "Unauthorised access to the customer onboarding system, detected 26 Dec; about 500 verification documents also accessed",
+   "u": "https://sg.news.yahoo.com/singapore-pools-becomes-latest-victim-103000959.html"
+  },
+  {
+   "t": null,
+   "d": "2026-12-29",
+   "o": "Action for AIDS Singapore",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Claimed",
+   "w": "Anonymous ransom demand claiming data was taken from the testing registration system; not verified",
+   "u": "https://cna.asia/4kkgyBc"
+  },
+  {
    "t": "2026-12-27T12:15:36+08:00",
    "d": "2026-12-27",
    "o": "Wego",

@@ -36,6 +36,8 @@ EVENT = r"(?:data breach|data leak|ransomware|cyber[- ]?attack|cyber(?:security)
 LOCAL = re.compile(r"^(?:the )?(?:straits times|cna|channel ?news ?asia|mothership(?:\.sg)?|business times|today(?: online)?|asiaone|ms news|mustsharenews|yahoo news singapore)$", re.I)
 GENERIC = {"health", "healthcare", "group", "tech", "technology", "firm", "bank", "retailer", "school", "hospital", "clinic", "company"}  # not a name on their own
 NOT_WORDS = {"becomes", "retailer", "local", "third", "second", "another", "latest", "after", "says", "customers", "data", "over"}
+# companies where "Singapore" is part of the name, so it is not trimmed off
+SINGAPORE_NAMES = ("Singapore Pools", "Singapore Airlines", "Singapore Post", "Singapore Exchange", "Singapore Turf Club")
 NOT_NAMES = {"singapore", "hackers", "company", "firm", "police", "report", "new", "the", "a", "an", "global", "asia", "it", "more"}
 
 
@@ -137,7 +139,10 @@ def from_ransomware(raw: bytes):
 
 def org_from_headline(title: str):
     title = re.sub(r"^(?:music retailer|pawnbroker|retailer) (?=[A-Z])", "", title, flags=re.I)  # "Music retailer Swee Lee ..."
-    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|experiencing|managing|dealing with) [^:]*{EVENT}",
+    for full in SINGAPORE_NAMES:
+        if re.match(rf"{full}\b.*{EVENT}", title, re.I):
+            return full
+    for pattern in (rf"^(?:Singapore(?:'s|-based)? )?(.{{2,50}}?) (?:hit by|suffers|reports|confirms|discloses|probing|investigating|investigates|reveals|says it was hit by|becomes (?:the )?latest victim of|receives (?:a )?ransom (?:demand|note) (?:over|after)|experiencing|managing|dealing with) [^:]*{EVENT}",
                     rf"^(.{{2,40}}?) (?:rewards |loyalty )?(?:app|website|platform) (?:is )?(?:back up|taken offline|down) after (?:a )?{EVENT}",
                     rf"{EVENT} (?:at|on|hits) (?:Singapore(?:'s)? )?([A-Z][\w&'. -]{{2,40}}?)(?= exposes| affects| leaks|[,:;]|$)"):
         m = re.search(pattern, title, re.I)
