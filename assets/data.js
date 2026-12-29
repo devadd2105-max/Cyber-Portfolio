@@ -217,8 +217,7 @@ window.SITE = {
     "T1557",
     "T1553.004"
    ],
-   "page": "https://devadd2105-max.github.io/Web-Guard/",
-   "code": "https://github.com/devadd2105-max/Web-Guard",
+   "page": "https://web-guard-ck1.pages.dev/",
    "cat": "front"
   },
   {
@@ -235,7 +234,7 @@ window.SITE = {
     "T1499"
    ],
    "cat": "front",
-   "code": "https://github.com/devadd2105-max/Flood-Watch"
+   "page": "https://flood-watch-9ki.pages.dev/"
   },
   {
    "id": "data-guard",
@@ -250,7 +249,7 @@ window.SITE = {
     "T1213"
    ],
    "cat": "front",
-   "code": "https://github.com/devadd2105-max/Defence-Hub/tree/main/modules/data-guard"
+   "page": "https://defence-hub.pages.dev/"
   },
   {
    "id": "packet-trail",
@@ -295,8 +294,7 @@ window.SITE = {
      "note": "listed openly below"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Packet-Trail/",
-   "code": "https://github.com/devadd2105-max/Packet-Trail",
+   "page": "https://packet-trail.pages.dev/",
    "cat": "network"
   },
   {
@@ -319,8 +317,7 @@ window.SITE = {
     "T1071.004",
     "T1048"
    ],
-   "page": "https://devadd2105-max.github.io/Wire-Watch/",
-   "code": "https://github.com/devadd2105-max/Wire-Watch",
+   "page": "https://wire-watch.pages.dev/",
    "stats": [
     {
      "value": "0.98",
@@ -403,8 +400,7 @@ window.SITE = {
      "note": "using real unseen-family names"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Domain-Sift/",
-   "code": "https://github.com/devadd2105-max/Domain-Sift",
+   "page": "https://domain-sift.pages.dev/",
    "cat": "network"
   },
   {
@@ -444,8 +440,7 @@ window.SITE = {
      "note": "with a fix for each"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Firewall-Lint/",
-   "code": "https://github.com/devadd2105-max/Firewall-Lint",
+   "page": "https://firewall-lint.pages.dev/",
    "cat": "network"
   },
   {
@@ -463,7 +458,7 @@ window.SITE = {
     "T1685.005"
    ],
    "cat": "machines",
-   "code": "https://github.com/devadd2105-max/Host-Watch"
+   "page": "https://host-watch.pages.dev/"
   },
   {
    "id": "proc-sentry",
@@ -485,7 +480,7 @@ window.SITE = {
     "T1685.006"
    ],
    "cat": "machines",
-   "code": "https://github.com/devadd2105-max/Proc-Sentry"
+   "page": "https://proc-sentry.pages.dev/"
   },
   {
    "id": "file-sentry",
@@ -531,8 +526,7 @@ window.SITE = {
      "note": "the limits, shown"
     }
    ],
-   "page": "https://devadd2105-max.github.io/File-Sentry/",
-   "code": "https://github.com/devadd2105-max/File-Sentry",
+   "page": "https://file-sentry.pages.dev/",
    "cat": "machines"
   },
   {
@@ -572,8 +566,7 @@ window.SITE = {
      "note": "0 high, 8 medium"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Harden-Check/",
-   "code": "https://github.com/devadd2105-max/Harden-Check",
+   "page": "https://harden-check-ekt.pages.dev/",
    "cat": "machines"
   },
   {
@@ -598,8 +591,7 @@ window.SITE = {
     "T1622",
     "T1027.002"
    ],
-   "page": "https://devadd2105-max.github.io/Safe-Triage/",
-   "code": "https://github.com/devadd2105-max/Safe-Triage",
+   "page": "https://safe-triage.pages.dev/",
    "stats": [
     {
      "value": "24/24",
@@ -641,8 +633,7 @@ window.SITE = {
     "T1190",
     "T1595.002"
    ],
-   "page": "https://devadd2105-max.github.io/Log-Lens/",
-   "code": "https://github.com/devadd2105-max/Log-Lens",
+   "page": "https://log-lens-4sy.pages.dev/",
    "stats": [
     {
      "value": "0",
@@ -709,8 +700,7 @@ window.SITE = {
      "note": "the limits, shown"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Access-Audit/",
-   "code": "https://github.com/devadd2105-max/Access-Audit",
+   "page": "https://access-audit.pages.dev/",
    "cat": "machines"
   },
   {
@@ -726,7 +716,7 @@ window.SITE = {
     "T1005"
    ],
    "cat": "data",
-   "code": "https://github.com/devadd2105-max/Data-Sweep"
+   "page": "https://data-sweep.pages.dev/"
   },
   {
    "id": "secret-sweep",
@@ -768,8 +758,7 @@ window.SITE = {
      "note": "the limits, shown"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Secret-Sweep/",
-   "code": "https://github.com/devadd2105-max/Secret-Sweep",
+   "page": "https://secret-sweep.pages.dev/",
    "cat": "data"
   },
   {
@@ -811,8 +800,7 @@ window.SITE = {
      "note": "the limits, shown"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Dep-Audit/",
-   "code": "https://github.com/devadd2105-max/Dep-Audit",
+   "page": "https://dep-audit.pages.dev/",
    "cat": "data"
   },
   {
@@ -829,7 +817,7 @@ window.SITE = {
     "T1490"
    ],
    "cat": "data",
-   "code": "https://github.com/devadd2105-max/Backup-Check"
+   "page": "https://backup-check.pages.dev/"
   },
   {
    "id": "cloud-lint",
@@ -846,7 +834,7 @@ window.SITE = {
     "T1530"
    ],
    "cat": "data",
-   "code": "https://github.com/devadd2105-max/Cloud-Lint"
+   "page": "https://cloud-lint.pages.dev/"
   },
   {
    "id": "vendor-watch",
@@ -862,7 +850,7 @@ window.SITE = {
     "T1199"
    ],
    "cat": "data",
-   "code": "https://github.com/devadd2105-max/Vendor-Watch"
+   "page": "https://vendor-watch.pages.dev/"
   },
   {
    "id": "leak-watch",
@@ -878,7 +866,7 @@ window.SITE = {
     "T1110.004"
    ],
    "cat": "data",
-   "code": "https://github.com/devadd2105-max/Leak-Watch"
+   "page": "https://leak-watch-do4.pages.dev/"
   },
   {
    "id": "mail-trace",
@@ -921,8 +909,7 @@ window.SITE = {
      "note": "listed openly below"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Mail-Trace/",
-   "code": "https://github.com/devadd2105-max/Mail-Trace",
+   "page": "https://mail-trace.pages.dev/",
    "cat": "people"
   },
   {
@@ -938,7 +925,7 @@ window.SITE = {
     "T1566"
    ],
    "cat": "people",
-   "code": "https://github.com/devadd2105-max/Scam-Check"
+   "page": "https://scam-check-bil.pages.dev/"
   },
   {
    "id": "lock-check",
@@ -951,7 +938,7 @@ window.SITE = {
    "limits": "It cannot stop a theft, find the device or wipe it. Screen lock on macOS, and automatic sign-in and firewall on Linux, are not read yet.",
    "attack": [],
    "cat": "people",
-   "code": "https://github.com/devadd2105-max/Lock-Check"
+   "page": "https://lock-check.pages.dev/"
   },
   {
    "id": "phone-check",
@@ -966,7 +953,7 @@ window.SITE = {
     "T1056"
    ],
    "cat": "people",
-   "code": "https://github.com/devadd2105-max/Phone-Check"
+   "page": "https://phone-check-dul.pages.dev/"
   },
   {
    "id": "gap-guard",
@@ -995,8 +982,7 @@ window.SITE = {
      "label": "unseen hard cases right"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Gap-Guard/",
-   "code": "https://github.com/devadd2105-max/Gap-Guard"
+   "page": "https://gap-guard.pages.dev/"
   },
   {
    "id": "cipher-watch",
@@ -1026,8 +1012,7 @@ window.SITE = {
      "label": "false positives on real keys"
     }
    ],
-   "page": "https://devadd2105-max.github.io/Cipher-Watch/",
-   "code": "https://github.com/devadd2105-max/Cipher-Watch"
+   "page": "https://cipher-watch.pages.dev/"
   },
   {
    "id": "defence-hub",
@@ -1043,8 +1028,7 @@ window.SITE = {
    ],
    "limits": "Tested on practice weeks made by its own simulator. An analyst still has to read past unrelated alerts.",
    "attack": [],
-   "page": "https://devadd2105-max.github.io/Defence-Hub/",
-   "code": "https://github.com/devadd2105-max/Defence-Hub",
+   "page": "https://defence-hub.pages.dev/",
    "cat": "response"
   },
   {
@@ -1075,7 +1059,7 @@ window.SITE = {
    "limits": "It is one process and one SQLite file, meant for a lab or a few machines. It re-joins only the latest 5,000 alerts.",
    "attack": [],
    "cat": "response",
-   "code": "https://github.com/devadd2105-max/Live-Watch"
+   "page": "https://live-watch-1wv.pages.dev/"
   },
   {
    "id": "drill-range",
@@ -1095,7 +1079,7 @@ window.SITE = {
     "T1571"
    ],
    "cat": "response",
-   "code": "https://github.com/devadd2105-max/Drill-Range"
+   "page": "https://drill-range.pages.dev/"
   },
   {
    "id": "attack-assistant",
@@ -1111,8 +1095,7 @@ window.SITE = {
    ],
    "limits": "Keyword search misses meaning: questions that share few words with the technique do badly. Next step is the same test with embeddings over all 706 techniques.",
    "attack": [],
-   "page": "https://devadd2105-max.github.io/ATTACK-Assistant/",
-   "code": "https://github.com/devadd2105-max/ATTACK-Assistant",
+   "page": "https://attack-assistant.pages.dev/",
    "stats": [
     {
      "value": "706",

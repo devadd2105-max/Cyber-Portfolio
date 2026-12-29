@@ -3,7 +3,6 @@ incident figures are counted from content/incidents.json each time the site is b
 import html
 from collections import Counter
 
-GH = "https://github.com/devadd2105-max/"
 
 
 def a(url, text):
@@ -58,7 +57,7 @@ def simulation():
         ("Fix", "<p>Data-Guard checks what goes out instead. It counts how many people's records each reply carries and holds the reply "
                 "once a visitor passes 20, or all visitors together pass 100, in an hour.</p>"),
         ("Retest", "<p>Rerun on 26 Dec 2026 with the same results as the published "
-                   f"{a(GH + 'Defence-Hub/blob/main/reports/live-attack-test.md', 'test report')}. Eight of the ten attacks "
+                   f"{a('https://defence-hub.pages.dev/', 'Defence-Hub results')}. Eight of the ten attacks "
                    "got nothing; the two number-walking attacks still got 20 and 100.</p>"),
         ("Limits", "<p>Data-Guard was written after seeing what got through, so this shows it closes those holes, not how it handles new "
                    "ones. 100 records still left in one case. Encoded or encrypted replies would pass unseen. The real fix is in the shop: "
@@ -72,7 +71,7 @@ def detection():
             ["Word built from a variable", "Missed", "Missed"], ["Same job through WMI", "Missed", "Missed"]]
     return case(2, "detection", "Detection engineering", "Closing a gap in Windows log detection",
                 "10 disguised commands: 4 caught before, 6 after, 4 still missed", [
-        ("Scope", f"<p>{a(GH + 'Host-Watch', 'Host-Watch')} reads Windows event logs and raises alerts. Attackers disguise commands so "
+        ("Scope", f"<p>{a('https://host-watch.pages.dev/', 'Host-Watch')} reads Windows event logs and raises alerts. Attackers disguise commands so "
                   "text rules do not match, for example when clearing the Security log to hide their tracks "
                   f"({a('https://attack.mitre.org/techniques/T1685/005/', 'ATT&amp;CK T1685.005')}).</p>"),
         ("Method", "<p>Ten ways of writing the same hostile commands are kept in one script, so any rule change can be measured.</p>"
@@ -81,10 +80,10 @@ def detection():
                        "caret, so the log held text the rule did not recognise.</p>"),
         ("Fix", "<p>Read the command the way cmd.exe does before matching. The alert still shows the original line, so the disguise is visible.</p>"
                 + code('def uncaret(cmd):\n    """cmd.exe drops a lone ^ before running a command. ^^ means one real ^."""\n    return re.sub(r"\\^(.)", r"\\1", cmd)\n\n- if pattern.search(cmd):\n+ if pattern.search(uncaret(cmd)):')
-                + f"<p>{a(GH + 'Host-Watch/commit/920c3ba', 'See the change')}. The short switch was fixed in a later review.</p>"),
+                + f"<p>{a('https://host-watch.pages.dev/', 'Host-Watch project page')}. The short switch was fixed in a later review.</p>"),
         ("Retest", table(["Disguise", "Before", "After"], rows)
                    + "<p>On a fresh Windows machine with Sysmon, 8 of 8 harmless imitations were caught, including the caret one, and two "
-                     f"minutes of ordinary commands raised no alert ({a(GH + 'Host-Watch/blob/main/reports/windows-test.md', 'Windows test')}).</p>"),
+                     f"minutes of ordinary commands raised no alert ({a('https://host-watch.pages.dev/', 'Host-Watch project page')}).</p>"),
         ("Limits", "<p>Text rules cannot keep up with every rewrite. A renamed program is better caught by the original file name that "
                    "Sysmon records, and the WMI route needs its own rule. These are the next things to try. A quiet test machine says little about false alarms.</p>")])
 
