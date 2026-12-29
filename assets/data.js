@@ -1802,6 +1802,16 @@ window.SITE = {
  ],
  "cases": [
   {
+   "t": "2026-12-29T10:38:00+08:00",
+   "d": "2026-12-29",
+   "o": "Endowus",
+   "k": "Supplier or vendor",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Endowus hit by data breach after security incident involving third-party vendor",
+   "u": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor"
+  },
+  {
    "t": "2026-12-27T12:15:36+08:00",
    "d": "2026-12-27",
    "o": "Wego",
