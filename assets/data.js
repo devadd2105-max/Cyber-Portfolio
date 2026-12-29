@@ -964,7 +964,7 @@ window.SITE = {
    "stack": "Python, no dependencies",
    "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest. Version 1.2.0 adds a sign-out book for USB devices and closes more ways for harmful files to pass.",
    "results": [
-    "113 unit tests pass on Linux (version 1.2.0).",
+    "118 unit tests pass on Linux (the copy inside Defence-Hub, 29 Dec 2026).",
     "Blind set of 40 cases written by a separate AI agent: 40 right with version 1.1.0, 36 with 1.0. An easy set, not an independent assessment."
    ],
    "limits": "Not tested on real USB hardware and not independently reviewed. Windows is detection only. A device that copies an approved ID and serial looks approved.",
@@ -977,11 +977,28 @@ window.SITE = {
    ],
    "stats": [
     {
-     "value": "113",
+     "value": "118",
      "label": "unit tests pass"
     }
    ],
    "page": "https://gap-guard.pages.dev/"
+  },
+  {
+   "id": "defence-hub-guard",
+   "name": "Defence-Hub Guard",
+   "group": "security",
+   "cat": "machines",
+   "tagline": "A Windows tray app and local dashboard that watches one computer and does what you choose with each finding",
+   "stack": "Python, Windows tray app, browser extension",
+   "what": "Defence-Hub Guard is the first Windows version of Defence-Hub. It checks new files in Downloads, chosen folders and removable drives with Gap-Guard's rules and can quarantine them, and a browser extension refuses sites on your blocked list. It also reports new USB devices, weak computer settings and signs in Windows event logs. It sends nothing out. It is not an antivirus, so keep Windows Security on.",
+   "results": [
+    "27 of 27 automated tests pass on Linux (29 Dec 2026).",
+    "The installed app, file blocking and restore were tried on a Windows test machine on GitHub.",
+    "29 Dec 2026, same-model testing (not independent) of an earlier version: 6 high, 6 medium and 6 low faults. The 6 high ones have since been fixed."
+   ],
+   "limits": "Not tried on an everyday computer, with a real USB stick or in Chrome or Edge themselves, and not independently reviewed. It can judge a file after it was opened, does not watch running programs, and its installer is not code-signed.",
+   "page": "https://defence-hub.pages.dev/",
+   "attack": []
   },
   {
    "id": "cipher-watch",
@@ -1019,11 +1036,12 @@ window.SITE = {
    "group": "security",
    "tagline": "The hub that joins the alerts from my defensive tools into ranked incidents",
    "stack": "Python, no dependencies",
-   "what": "Defence-Hub is the centre of my security work: 37 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not. Around them are a shared foundation layer (signed events, an evidence record and sensor health), a detection quality lab that scores the module detectors on labelled cases, assurance notes saying what each part has and has not been tested for, and browser, desktop and extension apps with downloads.",
+   "what": "Defence-Hub is the centre of my security work: 37 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not. Around them are a shared foundation layer (signed events, an evidence record and sensor health), a detection quality lab that scores the module detectors on labelled cases, assurance notes saying what each part has and has not been tested for, and browser, desktop and extension apps with downloads. Defence-Hub Guard is its Windows app.",
    "results": [
     "100 unseen practice weeks: 328 of 345 planted attack chains joined whole, and 333 ranked at the top.",
     "Pair precision 0.74 and recall 0.99: incidents usually hold the whole attack plus some unrelated alerts.",
-    "Without an asset list, only 136 of 350 chains joined whole."
+    "Without an asset list, only 136 of 350 chains joined whole.",
+    "29 Dec 2026, same-model testing (not independent): 864 blind cases on 23 hub detectors caught 380 of 431 planted items with 17 false alarms in 433 (first run)."
    ],
    "limits": "Tested by automated tests and AI review only, with no independent security review or real-world trial. The scores come from practice weeks made by its own simulator, and the quality lab's cases were written by the same AI model that reviewed the detectors. An analyst still has to read past unrelated alerts.",
    "attack": [],

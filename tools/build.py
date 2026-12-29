@@ -364,7 +364,7 @@ def static_html(site: dict) -> str:
     h.append('<ul class="stats" aria-label="At a glance">' + "".join(
         f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     pillars = [
-        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", f"{sum(1 for x in projects if x['cat'] != 'around')} parts"),
+        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", f"{sum(1 for x in projects if x['cat'] != 'around' and x['id'] != 'defence-hub-guard')} parts"),
         ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
         ("share", "#work", "Teach and explore", "Beyond the hub", "Endpoint and network defence, binary analysis, secure messaging, a satellite link simulation, a CTF practice kit and more.", f"{len(others)} projects"),
         ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "See what I did"),
@@ -402,7 +402,11 @@ def static_html(site: dict) -> str:
              '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p>'
              '<p class="aside"><b>How it was tested:</b> by automated tests and AI models only. There has been no independent security review and no real-world trial. '
              '<a href="https://defence-hub.pages.dev/" rel="noopener" target="_blank">See the project site</a>.</p>'
-             '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB.</p></div>'
+             '<details class="codebox"><summary>Testing on 29 Dec 2026, counts only</summary>'
+             '<p class="aside">Same-model tests, not an independent review: Linux, made-up data. Counts are from when each run was made; not every fault is fixed yet.</p><ul class="tested">'
+             + "".join(f"<li><b>{a}</b>: {c}</li>" for a, c in [('Blind cases, 23 hub detectors', '380 of 431 planted items caught; 17 false alarms in 433 (first run)'), ('Tool reports into the hub', '1 critical (fixed), 3 high, 7 medium, 5 low'), ('Security of the platform itself', '0 critical, 0 high, 2 medium, 7 low'), ('Public sites and browser apps', '1 high (fixed), 2 medium, 3 low'), ('Damaged input, 1,394 cases', '0 critical, 9 high, 8 medium, 8 low'), ('Windows app', '6 high (since fixed), 6 medium, 6 low'), ('Blind cases, 17 standalone tools', '0 critical, 0 high, 7 medium, 6 low')])
+             + '</ul></details>'
+             '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB. On Windows, <a href="#project-defence-hub-guard" data-open="defence-hub-guard">Defence-Hub Guard</a> is a first tray app; it is not an antivirus.</p></div>'
              f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
     for key, label in CATS[:-1]:
         h.append(f'<div class="layer">{icon(key)}<h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
