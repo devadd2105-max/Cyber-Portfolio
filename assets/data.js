@@ -962,13 +962,12 @@ window.SITE = {
    "cat": "machines",
    "tagline": "Protects machines kept off the network from what is carried to them",
    "stack": "Python, no dependencies",
-   "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest.",
+   "what": "Isolated networks cannot lean on cloud security tools. Gap-Guard runs on the machine itself: it compares USB devices with an approved list, checks removable drives for disguised programs, reads system logs for signs the gap was bridged, and keeps a tamper-evident record. It can switch a device off (Linux) or quarantine a file, and undo both. It is a Defence-Hub module, so the hub joins its alerts with the rest. Version 1.2.0 adds a sign-out book for USB devices and closes more ways for harmful files to pass.",
    "results": [
-    "30 tests pass.",
-    "10 hard cases written after the fixes and run once: 6 right.",
-    "18 earlier hard cases: 8 right at first, 14 after fixes."
+    "113 unit tests pass on Linux (version 1.2.0).",
+    "Blind set of 40 cases written by a separate AI agent: 40 right with version 1.1.0, 36 with 1.0. An easy set, not an independent assessment."
    ],
-   "limits": "Not tested on real USB hardware. Windows is detection only. A device that copies an approved ID and serial looks approved.",
+   "limits": "Not tested on real USB hardware and not independently reviewed. Windows is detection only. A device that copies an approved ID and serial looks approved.",
    "attack": [
     "T1200",
     "T1091",
@@ -978,8 +977,8 @@ window.SITE = {
    ],
    "stats": [
     {
-     "value": "6/10",
-     "label": "unseen hard cases right"
+     "value": "113",
+     "label": "unit tests pass"
     }
    ],
    "page": "https://gap-guard.pages.dev/"
@@ -987,17 +986,17 @@ window.SITE = {
   {
    "id": "cipher-watch",
    "proof": {
-    "date": "28 Dec 2026",
-    "output": "$ python3 -m unittest discover -s tests\nRan 26 tests ... OK\n\n$ python3 -m cipherwatch rsa-primes samples/rsa\n3 RSA public keys read, 1 shared-prime findings.\n\n$ python3 -m cipherwatch signatures samples/signatures/wallet.jsonl\n3 signatures read, 1 reused-nonce findings.\n\n$ python3 -m cipherwatch keys samples/keys/good_csprng.bin\n0 weak-key findings."
+    "date": "29 Dec 2026",
+    "output": "$ python3 -m unittest discover -s tests\nRan 47 tests ... OK\n\n$ python3 -m cipherwatch rsa-primes samples/rsa\n3 RSA public keys read, 1 shared-prime findings.\n\n$ python3 -m cipherwatch signatures samples/signatures/wallet.jsonl\n3 signatures read, 1 reused-nonce findings.\n\n$ python3 -m cipherwatch keys samples/keys/good_csprng.bin\n0 weak-key findings."
    },
    "name": "Cipher-Watch",
    "group": "security",
    "cat": "data",
    "tagline": "Finds crypto misuse, not broken ciphers: reused nonces, ECB fingerprints, weak keys, shared RSA primes, reused ECDSA nonces",
    "stack": "Python, no dependencies",
-   "what": "AES-256, ChaCha20 and RSA/ECC with a proper key size have no known shortcut attack. Every real, documented break of \"military-grade\" crypto instead came from how it was used. Cipher-Watch finds five of those misuse bugs with no key guessing and no brute force: reused stream-cipher nonces, ECB-mode fingerprints, weak or related key material, RSA keys sharing a prime, and reused ECDSA signing nonces (the same bug that leaked the Sony PS3 signing key). It is a Defence-Hub module, so the hub joins its alerts with the rest under a new \"crypto\" layer.",
+   "what": "AES-256, ChaCha20 and RSA/ECC with a proper key size have no known shortcut attack. Many real breaks of strong encryption came from how it was used instead. Cipher-Watch finds five of those misuse bugs with no key guessing and no brute force: reused stream-cipher nonces, ECB-mode fingerprints, weak or related key material, RSA keys sharing a prime, and reused ECDSA signing nonces (the same bug that leaked the Sony PS3 signing key). It is a Defence-Hub module, so the hub joins its alerts with the rest under a new \"crypto\" layer.",
    "results": [
-    "26/26 tests pass, rerun 5 times.",
+    "47 of 47 unit tests pass (29 Dec 2026).",
     "0 false positives across 900 real CSPRNG keys, after fixing an entropy-threshold bug that first flagged all of them.",
     "0 false positives across 100 random 640-byte blobs (ECB check).",
     "Recovers the exact private key/shared factor in the ECDSA and RSA tests, not just an alert."
@@ -1020,13 +1019,13 @@ window.SITE = {
    "group": "security",
    "tagline": "The hub that joins the alerts from my defensive tools into ranked incidents",
    "stack": "Python, no dependencies",
-   "what": "Defence-Hub is the centre of my security work: 32 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not.",
+   "what": "Defence-Hub is the centre of my security work: 37 defensive tools, a drill range and the hub itself. The tools each watch one layer. The hub reads their alerts, ties together those that share a machine, address, account, domain or file hash within a time window, puts each incident's steps in order on an ATT&CK timeline, and shows what the set covers and what it does not. Around them are a shared foundation layer (signed events, an evidence record and sensor health), a detection quality lab that scores the module detectors on labelled cases, assurance notes saying what each part has and has not been tested for, and browser, desktop and extension apps with downloads.",
    "results": [
     "100 unseen practice weeks: 328 of 345 planted attack chains joined whole, and 333 ranked at the top.",
     "Pair precision 0.74 and recall 0.99: incidents usually hold the whole attack plus some unrelated alerts.",
     "Without an asset list, only 136 of 350 chains joined whole."
    ],
-   "limits": "Tested on practice weeks made by its own simulator. An analyst still has to read past unrelated alerts.",
+   "limits": "Tested by automated tests and AI review only, with no independent security review or real-world trial. The scores come from practice weeks made by its own simulator, and the quality lab's cases were written by the same AI model that reviewed the detectors. An analyst still has to read past unrelated alerts.",
    "attack": [],
    "page": "https://defence-hub.pages.dev/",
    "cat": "response"
@@ -1181,6 +1180,149 @@ window.SITE = {
    "page": "https://devadd2105-max.github.io/DevSearch/",
    "code": "https://github.com/devadd2105-max/DevSearch",
    "cat": "around"
+  },
+  {
+   "id": "rewind-guard",
+   "name": "Rewind-Guard",
+   "group": "security",
+   "cat": "data",
+   "tagline": "Keeps snapshots that can undo a ransomware run",
+   "stack": "Python, no dependencies",
+   "what": "Rewind-Guard keeps versioned snapshots of chosen folders, notices when many files are being destroyed at once, freezes the snapshot from before the damage and puts the files back. It is a Defence-Hub module.",
+   "results": [
+    "66 of 66 unit tests pass (29 Dec 2026)."
+   ],
+   "limits": "An attacker with administrator rights can delete a local store. It does not stop the program doing the encrypting, and slow or selective encryption can get through.",
+   "attack": [
+    "T1486",
+    "T1490"
+   ],
+   "page": "https://defence-hub.pages.dev/"
+  },
+  {
+   "id": "query-watch",
+   "name": "Query-Watch",
+   "group": "security",
+   "cat": "data",
+   "tagline": "Finds injection, data dumps and privilege changes in database query logs",
+   "stack": "Python, no dependencies",
+   "what": "Query-Watch reads PostgreSQL and MySQL or MariaDB query logs and raises an alert for SQL injection, bulk data dumps, unusual reading, privilege changes, destructive statements and logging being switched off. It never connects to a database. It is a Defence-Hub module.",
+   "results": [
+    "21 of 21 unit tests pass (29 Dec 2026)."
+   ],
+   "limits": "It detects and does not block: by the time a line is logged, the query has run. Slow theft within an account's usual volume passes unnoticed.",
+   "attack": [
+    "T1190",
+    "T1213",
+    "T1005",
+    "T1078",
+    "T1110"
+   ],
+   "page": "https://defence-hub.pages.dev/"
+  },
+  {
+   "id": "dns-gate",
+   "name": "DNS-Gate",
+   "group": "security",
+   "cat": "network",
+   "tagline": "A small DNS resolver that refuses listed phishing, malware and control domains",
+   "stack": "Python, no dependencies",
+   "what": "A machine or small network points at DNS-Gate, which refuses to resolve listed bad domains at the moment they are asked for, so the connection never starts. It is a Defence-Hub module.",
+   "results": [
+    "46 of 46 unit tests pass (29 Dec 2026)."
+   ],
+   "limits": "Encrypted DNS, VPNs and connections made straight to an IP address go around it. It is only as good as its lists.",
+   "attack": [
+    "T1071.004",
+    "T1568.002",
+    "T1566.002",
+    "T1557"
+   ],
+   "page": "https://defence-hub.pages.dev/"
+  },
+  {
+   "id": "self-guard",
+   "name": "Self-Guard",
+   "group": "security",
+   "cat": "response",
+   "tagline": "Makes tampering with the defence tools and their alert logs noticeable",
+   "stack": "Python, no dependencies",
+   "what": "An intruder may try to edit the defence tools, switch them off or erase what they recorded. Self-Guard is built to make each of those noticeable. It is a Defence-Hub module.",
+   "results": [
+    "41 of 41 unit tests pass (29 Dec 2026)."
+   ],
+   "limits": "It detects and does not prevent. Someone with root or administrator rights on the machine wins.",
+   "attack": [],
+   "page": "https://defence-hub.pages.dev/"
+  },
+  {
+   "id": "warden",
+   "name": "Warden",
+   "group": "security",
+   "cat": "around",
+   "tagline": "A small Linux endpoint detection and response tool built to show how the real ones work",
+   "stack": "C (eBPF) · Go",
+   "what": "An eBPF sensor in C watches process, file and network activity. A Go agent turns it into a process family graph, matches it against its own rule language and can contain what it finds. Observe mode is the default.",
+   "results": [],
+   "limits": "A learning project, not a product. It reacts after an action has happened, so the first connection of an attack still succeeds, and renamed programs can slip past its rules.",
+   "attack": [],
+   "code": "https://github.com/devadd2105-max/Warden"
+  },
+  {
+   "id": "bastion",
+   "name": "Bastion",
+   "group": "security",
+   "cat": "around",
+   "tagline": "A small network intrusion prevention engine, written to be read",
+   "stack": "C (XDP/eBPF) · Go",
+   "what": "A kernel program in C drops traffic. A Go program rebuilds TCP streams, parses HTTP, DNS and TLS, fingerprints TLS clients and applies rules and thresholds to decide what to drop.",
+   "results": [],
+   "limits": "A learning project, not a product. It reacts after it has seen an attack, so the first malicious request still reaches the server, and encrypted traffic hides its content.",
+   "attack": [],
+   "code": "https://github.com/devadd2105-max/Bastion"
+  },
+  {
+   "id": "tracer",
+   "name": "Tracer",
+   "group": "security",
+   "cat": "around",
+   "tagline": "Symbolic execution that finds inputs which crash small practice programs",
+   "stack": "Python · Capstone · Z3",
+   "what": "Tracer loads a 64-bit Linux program, recovers its control-flow graph and symbolically executes it to find inputs that drive it into a crash, then confirms each finding by running the real program. It never produces exploits.",
+   "results": [],
+   "limits": "Built for small programs written for the project, not general reverse engineering. Many instructions and binary layouts are not supported.",
+   "attack": [],
+   "code": "https://github.com/devadd2105-max/Tracer"
+  },
+  {
+   "id": "orbit-link",
+   "name": "Orbit-Link",
+   "group": "security",
+   "cat": "around",
+   "tagline": "A secured satellite command link, simulated in software",
+   "stack": "Python",
+   "what": "A ground station sends commands to a spacecraft model over a delayed, noisy link. Frames are protected in the style of CCSDS Space Data Link Security, and a simulated attacker tries to replay, forge, tamper with and jam them.",
+   "results": [],
+   "limits": "A simulation that transmits no radio. It is not a certified or interoperable CCSDS implementation.",
+   "attack": [],
+   "page": "https://devadd2105-max.github.io/Orbit-Link/",
+   "code": "https://github.com/devadd2105-max/Orbit-Link"
+  },
+  {
+   "id": "ratchet-proof",
+   "name": "Ratchet-Proof",
+   "group": "security",
+   "cat": "around",
+   "tagline": "An end-to-end encrypted messenger with symbolic protocol analysis",
+   "stack": "Python · Verifpal",
+   "what": "An encrypted messenger built from the published X3DH and Double Ratchet specifications, with an untrusted relay and Verifpal models that were run, including a deliberately broken one where the tool finds the attack.",
+   "results": [
+    "65 tests in the project's test suite."
+   ],
+   "limits": "A learning project that has not been audited. The formal results cover the models, not the Python code.",
+   "attack": [],
+   "page": "https://devadd2105-max.github.io/Ratchet-Proof/",
+   "code": "https://github.com/devadd2105-max/Ratchet-Proof"
   }
  ],
  "writeups": [],

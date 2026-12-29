@@ -293,7 +293,7 @@ def sentinel_html(has_ctf: bool) -> str:
         ("Made password risk visible", "Crack the Password, a demo built for my session.", "#work"),
         ("Explained breaches to the public", "Follow Mei's Path, a story of how Singapore data breaches touch one person.", "#work"),
         ("Compiled the incident list", "Singapore incidents from 2022 to 2026, with sources anyone can check.", "#incidents"),
-        ("Published my defence tools", "Defence-Hub, with what each tool cannot do written beside what it can.", "#flow"),
+        ("Built my defence tools", "Defence-Hub, with what each tool cannot do written beside what it can.", "#flow"),
     ]
     cards = "".join(f'<li><h3>{esc(t)}</h3><span>{esc(w)}</span><p>{esc(d)}</p></li>' for t, w, d, _ in did)
     gives = "".join(f'<li><h3>{f"<a href={chr(34)}{u}{chr(34)}>{esc(t)}</a>" if u else esc(t)}</h3><p>{esc(d)}</p></li>' for t, d, u in give)
@@ -364,9 +364,9 @@ def static_html(site: dict) -> str:
     h.append('<ul class="stats" aria-label="At a glance">' + "".join(
         f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     pillars = [
-        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", "34 parts"),
+        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", f"{sum(1 for x in projects if x['cat'] != 'around')} parts"),
         ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
-        ("share", "#work", "Teach and explore", "Beyond the hub", "An awareness story, a CTF practice kit for my club, a password demo and a research search tool.", f"{len(others)} projects"),
+        ("share", "#work", "Teach and explore", "Beyond the hub", "Endpoint and network defence, binary analysis, secure messaging, a satellite link simulation, a CTF practice kit and more.", f"{len(others)} projects"),
         ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "See what I did"),
     ]
     h.append('<ul class="pillars">' + "".join(
@@ -400,6 +400,8 @@ def static_html(site: dict) -> str:
              '<li><b>Join</b><span>The hub links alerts that share a machine, account or address.</span></li>'
              '<li><b>Rank</b><span>The worst incident comes first, shown as a timeline of the attack.</span></li></ol>'
              '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p>'
+             '<p class="aside"><b>How it was tested:</b> by automated tests and AI models only. There has been no independent security review and no real-world trial. '
+             '<a href="https://defence-hub.pages.dev/" rel="noopener" target="_blank">See the project site</a>.</p>'
              '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB.</p></div>'
              f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
     for key, label in CATS[:-1]:
@@ -414,17 +416,17 @@ def static_html(site: dict) -> str:
              f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
              '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
              '<div><h3>Defence-Hub</h3>'
-             '<p>All 34 parts of the original set, how they were tested and where they fail.</p>'
+             '<p>A snapshot from 24 December 2026: the 33 parts the set had then, how they were tested and where they failed. Newer parts are listed under Tools.</p>'
              '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div>'
              f'<div class="term t-report">{tb("~/reports/gap-guard.pdf")}<div class="body">'
              '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644">'
              '<div><h3>Gap-Guard</h3>'
-             '<p>Protection for isolated networks: how it works, the code, the tests and the limits.</p>'
+             '<p>Protection for isolated networks: how it works, the code, the tests and the limits. A 28 December 2026 snapshot, before version 1.2.0.</p>'
              '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div>'
              f'<div class="term t-report">{tb("~/reports/cipher-watch.pdf")}<div class="body">'
              '<img src="reports/cipher-watch-cover.png" alt="Cover of the Cipher-Watch report" width="455" height="644" loading="lazy">'
              '<div><h3>Cipher-Watch</h3>'
-             '<p>Crypto misuse, not broken ciphers: the five checks, the entropy-threshold bug it caught, and the limits.</p>'
+             '<p>Crypto misuse, not broken ciphers: the five checks, the entropy-threshold bug it caught, and the limits. A 28 December 2026 snapshot.</p>'
              '<div class="actions"><a class="btn pri" href="reports/cipher-watch-report.pdf">Open the PDF</a></div></div></div></div></section>')
 
     # ---- projects
