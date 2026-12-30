@@ -1840,6 +1840,16 @@ window.SITE = {
    "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObTJ5MWoxajhlZ0wzY096S2paODk1YVRzTjc0V05mNWNRenphZWgwT1V5dzBhSnZpRmo3NElrV0ozbXdIMEhUVlZsbThLbjR5R1VzQ1lRdHA2dVRIT3VNazAzVmVNdlpCU1J5MlJSNThHR0dPUlVqZ3gwV0h4STE4TlRWUENYWjdzYnJVZ2Z4SHozMDYwNktoS2EzbVg?oc=5"
   },
   {
+   "t": "2026-12-30T22:28:55+08:00",
+   "d": "2026-12-30",
+   "o": "Thomson Medical",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Reported",
+   "w": "Thomson Medical hit by cybersecurity incident; IT systems accessed illegally, Singapore News",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DYWdCVDhOVG5SLVdIOXlTNmh2Ml9td1gxSXNjajVFQUpSLWQ4eFJJdkJVVzUxeWQ3NzJ6SDY1bng1ZFNBTVdDN3YxTkh6SFAxSm0yX3FVSEpjMlEwQzd0UFJLRWhvQTlGN2FDU3VTSGtfTVUtb3VCaU42V18?oc=5"
+  },
+  {
    "t": "2026-12-29T10:38:00+08:00",
    "d": "2026-12-29",
    "o": "Endowus",

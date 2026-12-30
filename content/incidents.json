@@ -34,6 +34,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-30",
+  "org": "Thomson Medical",
+  "severity": "Medium",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Thomson Medical hit by cybersecurity incident; IT systems accessed illegally, Singapore News",
+  "people": "Not stated",
+  "data": "ID, health or financial details",
+  "outcome": "Added automatically, not checked",
+  "sector": "Healthcare",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5DYWdCVDhOVG5SLVdIOXlTNmh2Ml9td1gxSXNjajVFQUpSLWQ4eFJJdkJVVzUxeWQ3NzJ6SDY1bng1ZFNBTVdDN3YxTkh6SFAxSm0yX3FVSEpjMlEwQzd0UFJLRWhvQTlGN2FDU3VTSGtfTVUtb3VCaU42V18?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-29",
   "org": "Endowus",
   "severity": "Medium",
