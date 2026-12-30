@@ -1820,6 +1820,26 @@ window.SITE = {
  ],
  "cases": [
   {
+   "t": "2026-12-30T15:42:00+08:00",
+   "d": "2026-12-30",
+   "o": "NTUC Health",
+   "k": "Method not public",
+   "s": "Medium",
+   "st": "Reported",
+   "w": "NTUC Health hit by cybersecurity incident; 4,000 profiles potentially exposed",
+   "u": "https://www.straitstimes.com/singapore/ntuc-health-hit-by-cybersecurity-incident-4000-profiles-potentially-exposed"
+  },
+  {
+   "t": "2026-12-30T08:38:00+08:00",
+   "d": "2026-12-30",
+   "o": "Penang",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Penang confirms data breach, shuts down affected server",
+   "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObTJ5MWoxajhlZ0wzY096S2paODk1YVRzTjc0V05mNWNRenphZWgwT1V5dzBhSnZpRmo3NElrV0ozbXdIMEhUVlZsbThLbjR5R1VzQ1lRdHA2dVRIT3VNazAzVmVNdlpCU1J5MlJSNThHR0dPUlVqZ3gwV0h4STE4TlRWUENYWjdzYnJVZ2Z4SHozMDYwNktoS2EzbVg?oc=5"
+  },
+  {
    "t": "2026-12-29T10:38:00+08:00",
    "d": "2026-12-29",
    "o": "Endowus",
