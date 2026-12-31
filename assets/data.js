@@ -1900,6 +1900,16 @@ window.SITE = {
    "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNZUZLX0FkSFdHVzNiVE03QjVnRURfaTlVcExDRXdLaG1GdEdJUGJ2cWxzLWxYeVBzejJMWTUzZzVYQmdRTzRFXy1Sc3VfNU5POGtVMmxyNFNyOUtVT0lmTHptRjlmc0NlVEpxOWNuWENuaERYTjJDaDYwT3FXSDFWbXRkXzNtODJSNXNNWVg1Vmc1MGdoeW5GMnktV2lpWHRfV3FMNWFNdXpTWmRfc3FIVDVNX2h5ZkhhbTRscWVTc0RWemwwUUUxc1h3?oc=5"
   },
   {
+   "t": "2026-12-28T12:59:52+08:00",
+   "d": "2026-12-28",
+   "o": "France's Mistral AI",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "France's Mistral AI says it was hit by cyberattack in November",
+   "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNS3RLNHVaWFZJdnRsUU5xcGY3UVJ1OFRmNm5RaHU3MFdqblRPQTlJWF8xRnU4THJMRHE0RmFRX2Vqd2tMRDgzZlA5WWFzdEdvX1N2MFdYNEtSTFJHS2xWQ2RYaEtJUkptX0FGcldqeS04Mmo5a3RRU2puUWZlalVDNXp2Y2NncWRDTEs2V3c3Z29FSl9YYXZPcXhxT0VaN21JSEdTQ2JKeVE4THlzX2EzX1JKdmgxLTZz?oc=5"
+  },
+  {
    "t": "2026-12-27T12:15:36+08:00",
    "d": "2026-12-27",
    "o": "Wego",

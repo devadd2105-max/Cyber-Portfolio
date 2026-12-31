@@ -136,6 +136,23 @@
   "figq": "Exact figure as reported"
  },
  {
+  "date": "2026-12-28",
+  "org": "France's Mistral AI",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "France's Mistral AI says it was hit by cyberattack in November",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Technology",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNS3RLNHVaWFZJdnRsUU5xcGY3UVJ1OFRmNm5RaHU3MFdqblRPQTlJWF8xRnU4THJMRHE0RmFRX2Vqd2tMRDgzZlA5WWFzdEdvX1N2MFdYNEtSTFJHS2xWQ2RYaEtJUkptX0FGcldqeS04Mmo5a3RRU2puUWZlalVDNXp2Y2NncWRDTEs2V3c3Z29FSl9YYXZPcXhxT0VaN21JSEdTQ2JKeVE4THlzX2EzX1JKdmgxLTZz?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-27",
   "org": "Wego",
   "severity": "Low",
