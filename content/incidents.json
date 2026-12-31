@@ -17,6 +17,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2026-12-31",
+  "org": "Cordlife",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Cordlife suffers IT security incident; business app illegally accessed, Singapore News",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Technology",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1udmllYkNVSGJBVkxxYmhXN1c2TkhNeGxrcGhraHhDenpwaW5oVFVRc0JEUWRYd2FuMm5DbDFSTW9TSDJLSHlHVXpOOVFUdzg2VFhhalVnazhidnQySG1EY2RPWU1HUjdlSVdZSUxVaDI?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-30",
   "org": "NTUC Health",
   "severity": "Medium",

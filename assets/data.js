@@ -1830,6 +1830,16 @@ window.SITE = {
    "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUi1UVUh6cGVkNkNzQzhfMmlRejNwbXllTHU1OVRscDVPeERZbVphdmZPVjZjVy0zQzlPNVpLcnUybnFrc1BFbEM5Y1VzV196bndDQkdlTkJkSnRKYWFJTTlBaXhYQVI2TzRrbGZaNll1VXBQclpkaTdYb0xSMTFQS0N2RF9idjNIWnZKbWxXRWQ0QWFjc2pjbVQxUDBEU3B2dlpTU2w4WVM5a3ozQTdrRzZVMWtCR0VrRjVUR194clA?oc=5"
   },
   {
+   "t": "2026-12-31T18:52:38+08:00",
+   "d": "2026-12-31",
+   "o": "Cordlife",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Cordlife suffers IT security incident; business app illegally accessed, Singapore News",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1udmllYkNVSGJBVkxxYmhXN1c2TkhNeGxrcGhraHhDenpwaW5oVFVRc0JEUWRYd2FuMm5DbDFSTW9TSDJLSHlHVXpOOVFUdzg2VFhhalVnazhidnQySG1EY2RPWU1HUjdlSVdZSUxVaDI?oc=5"
+  },
+  {
    "t": "2026-12-30T15:42:00+08:00",
    "d": "2026-12-30",
    "o": "NTUC Health",
