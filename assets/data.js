@@ -1820,6 +1820,16 @@ window.SITE = {
  ],
  "cases": [
   {
+   "t": "2026-12-31T14:31:00+08:00",
+   "d": "2026-12-31",
+   "o": "Ransom demands received by healthcare partners",
+   "k": "Ransomware",
+   "s": "High",
+   "st": "Reported",
+   "w": "Ransom demands received by healthcare partners hit by cyberattacks: Ong Ye Kung",
+   "u": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUi1UVUh6cGVkNkNzQzhfMmlRejNwbXllTHU1OVRscDVPeERZbVphdmZPVjZjVy0zQzlPNVpLcnUybnFrc1BFbEM5Y1VzV196bndDQkdlTkJkSnRKYWFJTTlBaXhYQVI2TzRrbGZaNll1VXBQclpkaTdYb0xSMTFQS0N2RF9idjNIWnZKbWxXRWQ0QWFjc2pjbVQxUDBEU3B2dlpTU2w4WVM5a3ozQTdrRzZVMWtCR0VrRjVUR194clA?oc=5"
+  },
+  {
    "t": "2026-12-30T15:42:00+08:00",
    "d": "2026-12-30",
    "o": "NTUC Health",
