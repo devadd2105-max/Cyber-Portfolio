@@ -1,5 +1,22 @@
 [
  {
+  "date": "2027-01-01",
+  "org": "IMDA's Pick Network",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "IMDA's Pick Network hit by cyberattack, 224 parcel transactions illegally accessed, Singapore News",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lVjg3UjFNRG1oOENlNmlpa2p4c2RKRkdmNDlHT3Z4eC1YSTUwTjU3R0dMZjlsVGFSQnV4WEtJZlIyV190VUQxb2o4YURBbVpydVMtTlI1X1NieWp1a0pCbDB6QXBMSGtLNlE?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-31",
   "org": "Ransom demands received by healthcare partners",
   "severity": "High",

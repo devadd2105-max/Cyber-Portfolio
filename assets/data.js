@@ -773,6 +773,16 @@ window.SITE = {
  ],
  "cases": [
   {
+   "t": "2027-01-01T10:13:22+08:00",
+   "d": "2027-01-01",
+   "o": "IMDA's Pick Network",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "IMDA's Pick Network hit by cyberattack, 224 parcel transactions illegally accessed, Singapore News",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lVjg3UjFNRG1oOENlNmlpa2p4c2RKRkdmNDlHT3Z4eC1YSTUwTjU3R0dMZjlsVGFSQnV4WEtJZlIyV190VUQxb2o4YURBbVpydVMtTlI1X1NieWp1a0pCbDB6QXBMSGtLNlE?oc=5"
+  },
+  {
    "t": "2026-12-31T14:31:00+08:00",
    "d": "2026-12-31",
    "o": "Ransom demands received by healthcare partners",
