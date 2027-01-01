@@ -293,7 +293,6 @@ def sentinel_html(has_ctf: bool) -> str:
         ("Made password risk visible", "Crack the Password, a demo built for my session.", "#work"),
         ("Explained breaches to the public", "Follow Mei's Path, a story of how Singapore data breaches touch one person.", "#work"),
         ("Compiled the incident list", "Singapore incidents from 2022 to 2026, with sources anyone can check.", "#incidents"),
-        ("Built my defence tools", "Defence-Hub, with what each tool cannot do written beside what it can.", "#flow"),
     ]
     cards = "".join(f'<li><h3>{esc(t)}</h3><span>{esc(w)}</span><p>{esc(d)}</p></li>' for t, w, d, _ in did)
     gives = "".join(f'<li><h3>{f"<a href={chr(34)}{u}{chr(34)}>{esc(t)}</a>" if u else esc(t)}</h3><p>{esc(d)}</p></li>' for t, d, u in give)
@@ -355,18 +354,18 @@ def static_html(site: dict) -> str:
         '<div class="id"><p class="about-site">This is my cybersecurity portfolio, designed to show my expertise, passion and interest in cybersecurity.</p>'
         f'<h1><span>{esc(first)}</span> <em>{esc(last)}</em></h1>'
         f'<p class="role">{esc(p["role"])}</p>'
-        '<div class="actions"><a class="btn pri" href="#cases">Read the case studies</a><a class="btn sec" href="#flow">See what I built</a><a class="btn sec" href="https://defence-hub.pages.dev/" target="_blank" rel="noopener">Defence-Hub website &#8599;</a>'
+        '<div class="actions"><a class="btn pri" href="#work">See what I built</a>'
         '<a class="btn sec" href="#incidents">Read my research</a></div></div>')
     stats = []
     if ctf:
         stats.append(("2nd Runner-Up", "Sentinel CTF, team"))
     stats += [("100%", "Sentinel coursework"), (str(len(inc)), "incidents studied"), (str(len(techniques)), "ATT&CK techniques mapped")]
+    stats = [x for x in stats if x[0] != "0"]
     h.append('<ul class="stats" aria-label="At a glance">' + "".join(
         f'<li class="stat"><div class="v">{esc(v)}</div><div class="l">{esc(l)}</div></li>' for v, l in stats) + "</ul>")
     pillars = [
-        ("build", "#flow", "Build", "Defence-Hub", "My own set of cyber defence tools and the hub that joins their alerts.", f"{sum(1 for x in projects if x['cat'] != 'around' and x['id'] != 'defence-hub-guard')} parts"),
         ("study", "#incidents", "Research", "Singapore incidents", "A list I compiled from 2022 to 2026, and what it says about how attacks happen.", f"{len(inc)} incidents"),
-        ("share", "#work", "Teach and explore", "Beyond the hub", "Endpoint and network defence, binary analysis, secure messaging, a satellite link simulation, a CTF practice kit and more.", f"{len(others)} projects"),
+        ("share", "#work", "Teach and explore", "Projects", "Endpoint and network defence, binary analysis, secure messaging, a satellite link simulation, a CTF practice kit and more.", f"{len(others)} projects"),
         ("compete", "#sentinel", "Volunteer and compete", "Sentinel Programme", "Emceeing Cyber Sports Day, a CTF team placing, my coursework and what I have contributed.", "See what I did"),
     ]
     h.append('<ul class="pillars">' + "".join(
@@ -390,69 +389,7 @@ def static_html(site: dict) -> str:
 
     h.append(sentinel_html(ctf is not None))
 
-    # ---- how the set fits together
-    names = {x["id"]: x["name"] for x in projects}
-    h.append('<section id="flow" aria-labelledby="h-flow">'
-             '<h2 id="h-flow">Defence-Hub</h2>'
-             '<div class="what"><p class="lead"><b>Defence-Hub is my own cyber defence system.</b> '
-             'It is a set of small tools that each watch one thing, such as sign-ins, web requests or files, plus a hub that reads what they report and connects the clues.</p>'
-             '<ol class="steps"><li><b>Watch</b><span>Each tool raises an alert when something looks wrong.</span></li>'
-             '<li><b>Join</b><span>The hub links alerts that share a machine, account or address.</span></li>'
-             '<li><b>Rank</b><span>The worst incident comes first, shown as a timeline of the attack.</span></li></ol>'
-             '<p class="aside">One clue can look harmless. Several together show an attack. Each tool also works on its own.</p>'
-             '<p class="aside"><b>How it was tested:</b> by automated tests and my own review only. There has been no independent security review and no real-world trial. '
-             '<a href="https://defence-hub.pages.dev/" rel="noopener" target="_blank">See the project site</a>.</p>'
-             '<details class="codebox"><summary>Testing on 29 Dec 2026, counts only</summary>'
-             '<p class="aside">Self-run tests, not an independent review: Linux, made-up data. Counts are from when each run was made; not every fault is fixed yet.</p><ul class="tested">'
-             + "".join(f"<li><b>{a}</b>: {c}</li>" for a, c in [('Blind cases, 23 hub detectors', '380 of 431 planted items caught; 17 false alarms in 433 (first run)'), ('Tool reports into the hub', '1 critical (fixed), 3 high, 7 medium, 5 low'), ('Security of the platform itself', '0 critical, 0 high, 2 medium, 7 low'), ('Public sites and browser apps', '1 high (fixed), 2 medium, 3 low'), ('Damaged input, 1,394 cases', '0 critical, 9 high, 8 medium, 8 low'), ('Windows app', '6 high (since fixed), 6 medium, 6 low'), ('Blind cases, 17 standalone tools', '0 critical, 0 high, 7 medium, 6 low')])
-             + '</ul></details>'
-             '<p class="aside">Networks kept off the internet are covered by <a href="#project-gap-guard" data-open="gap-guard">Gap-Guard</a>, which checks what arrives on USB. On Windows, <a href="#project-defence-hub-guard" data-open="defence-hub-guard">Defence-Hub Guard</a> is a first tray app; it is not an antivirus.</p></div>'
-             f'<div class="term">{tb("~/defence-hub/map")}<div class="body"><div class="flow">')
-    for key, label in CATS[:-1]:
-        h.append(f'<div class="layer">{icon(key)}<h3>{esc(label)}</h3><p>{esc(ASKS[key])}</p><ul>' + "".join(
-            f'<li><a href="#project-{x["id"]}" data-open="{x["id"]}">{esc(x["name"])}</a></li>'
-            for x in projects if x["cat"] == key and x["id"] != "defence-hub") + "</ul></div>")
-    h.append('</div><div class="core"><p class="hubline"><a href="#project-defence-hub" data-open="defence-hub">Defence-Hub</a></p>'
-             '<p>Joins alerts into ranked incidents</p></div></div></div></section>')
-
-    # ---- the full report
-    h.append('<section class="bento" id="report" aria-labelledby="h-report"><h2 id="h-report">Reports</h2>'
-             f'<div class="term t-report">{tb("~/reports/defence-hub.pdf")}<div class="body">'
-             '<img src="reports/defence-hub-cover.png" alt="Cover of the Defence-Hub report" width="455" height="643" loading="lazy">'
-             '<div><h3>Defence-Hub</h3>'
-             '<p>A short summary without code: what it is, how it was tested and what its limits are. 29 December 2026.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/defence-hub-report.pdf">Open the PDF</a></div></div></div></div>'
-             f'<div class="term t-report">{tb("~/reports/gap-guard.pdf")}<div class="body">'
-             '<img src="reports/gap-guard-cover.png" alt="Cover of the Gap-Guard report" width="455" height="644">'
-             '<div><h3>Gap-Guard</h3>'
-             '<p>Protection for isolated networks: what it does, the tests and the limits. A short summary without code, version 1.2.0.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/gap-guard-report.pdf">Open the PDF</a></div></div></div></div>'
-             f'<div class="term t-report">{tb("~/reports/cipher-watch.pdf")}<div class="body">'
-             '<img src="reports/cipher-watch-cover.png" alt="Cover of the Cipher-Watch report" width="455" height="644" loading="lazy">'
-             '<div><h3>Cipher-Watch</h3>'
-             '<p>Crypto misuse, not broken ciphers: the five checks, the entropy-threshold bug it caught, and the limits. A 28 December 2026 snapshot.</p>'
-             '<div class="actions"><a class="btn pri" href="reports/cipher-watch-report.pdf">Open the PDF</a></div></div></div></div>'
-             # The password goes straight to the Defence-Hub server, which checks it. It is never stored on this page.
-             '<form class="aside unlock" method="post" action="https://defence-hub.pages.dev/unlock" target="_blank">'
-             '<p>The full Defence-Hub and Gap-Guard reports include source code, so they are private.</p>'
-             '<input type="hidden" name="to" value="/app/reports/">'
-             '<label for="unlock-pw">Password</label> '
-             '<input id="unlock-pw" name="password" type="password" autocomplete="current-password" required> '
-             '<button class="btn" type="submit">Open</button></form></section>')
-
-    # ---- projects
-    counts = {c: sum(1 for x in projects if x["cat"] == c) for c, _ in CATS}
-    h.append('<section id="projects" aria-labelledby="h-projects">'
-             f'<h2 id="h-projects">Tools</h2>'
-             '<div class="filters" role="group" aria-label="Filter projects">'
-             f'<button type="button" data-cat="all" aria-pressed="true">All <b>{len(projects) - len(others)}</b></button>'
-             + "".join(f'<button type="button" data-cat="{c}" aria-pressed="false">{esc(n)} <b>{counts[c]}</b></button>' for c, n in CATS if c != "around")
-             + '</div><div class="pgrid">')
-    order = sorted((x for x in projects if x["cat"] != "around"), key=lambda x: [c for c, _ in CATS].index(x["cat"]))
-    h.extend(project_card(x) for x in order)
-    h.append("</div></section>")
-
-    h.append('<section id="work" aria-labelledby="h-work"><h2 id="h-work">Beyond the hub</h2><div class="pgrid">')
+    h.append('<section id="work" aria-labelledby="h-work"><h2 id="h-work">Projects</h2><div class="pgrid">')
     h.extend(project_card(x).replace('id="p-', 'id="w-') for x in others)
     h.append("</div></section>")
 
@@ -477,7 +414,6 @@ def static_html(site: dict) -> str:
              'Some techniques fit more than one tactic.</p></div></div></section>')
 
     h.append(incidents_html(site["incidents"]))
-    h.append(cases_html(site["incidents"]))
 
     # ---- write-ups and reflections (the write-ups box appears once one is published)
     if site["writeups"]:

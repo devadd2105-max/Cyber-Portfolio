@@ -232,13 +232,13 @@
   // every part stays on the page, one after another.
   const links = $$(".nav a"), sub = $(".nav.sub");
   const navLinks = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  const hub = new Set($$("a", sub).map((a) => a.getAttribute("href").slice(1)));
+  const hub = new Set((sub ? $$("a", sub) : []).map((a) => a.getAttribute("href").slice(1)));
   const parts = $$("main > section").map((el) =>
     [el.id && navLinks.has(el.id) ? el.id : [...navLinks.keys()].find((k) => el.querySelector("#" + k)), el]);
   function show(id) {
     if (!navLinks.has(id)) return false;
     for (const [view, el] of parts) el.hidden = view !== id;
-    sub.hidden = !hub.has(id);
+    if (sub) sub.hidden = !hub.has(id);
     for (const a of links) {
       const on = a.getAttribute("href") === "#" + id || (a.dataset.group === "hub" && hub.has(id));
       if (!on) { a.removeAttribute("aria-current"); continue; }
