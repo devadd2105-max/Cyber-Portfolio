@@ -783,6 +783,16 @@ window.SITE = {
    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5lVjg3UjFNRG1oOENlNmlpa2p4c2RKRkdmNDlHT3Z4eC1YSTUwTjU3R0dMZjlsVGFSQnV4WEtJZlIyV190VUQxb2o4YURBbVpydVMtTlI1X1NieWp1a0pCbDB6QXBMSGtLNlE?oc=5"
   },
   {
+   "t": "2027-01-01T15:34:00+08:00",
+   "d": "2027-01-01",
+   "o": "AI note-taking firm Plaud",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "AI note-taking firm Plaud hit by cybersecurity incident; user data including recordings and transcripts accessed",
+   "u": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676"
+  },
+  {
    "t": "2026-12-31T14:31:00+08:00",
    "d": "2026-12-31",
    "o": "Ransom demands received by healthcare partners",

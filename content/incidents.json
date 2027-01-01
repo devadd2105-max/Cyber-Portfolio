@@ -17,6 +17,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2027-01-01",
+  "org": "AI note-taking firm Plaud",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "AI note-taking firm Plaud hit by cybersecurity incident; user data including recordings and transcripts accessed",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676",
+  "srcclass": "B",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-31",
   "org": "Ransom demands received by healthcare partners",
   "severity": "High",
