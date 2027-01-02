@@ -34,6 +34,23 @@
   "figq": "Not stated"
  },
  {
+  "date": "2027-01-01",
+  "org": "Toku",
+  "severity": "Low",
+  "kind": "Method not public",
+  "type": "Data breach",
+  "what": "Toku suffers data breach; two customers affected so far",
+  "people": "Not stated",
+  "data": "Not stated",
+  "outcome": "Added automatically, not checked",
+  "sector": "Other",
+  "status": "Reported",
+  "source": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVDk3SEJKcmRlRjZNa0U4NVVSYVI1bVp4SEhfb2czc1oweXJfQU43UmtmYzJpZ2tDQ2JhWDdSQTF1Mmp1VUxyRk5JOFFMNzEydnN0LWhUM0dGYzlVNjE1Qi16RnhHWTJ6VEpSWlg2SUstT3pydERMb3I3a2NFQWRHT3ZIMkMxWkNhdUNILURRemptRkpqSUpFTUFWQWJoOGNIUmVtc2M5czJjQQ?oc=5",
+  "srcclass": "C",
+  "dateq": "Day given",
+  "figq": "Not stated"
+ },
+ {
   "date": "2026-12-31",
   "org": "Ransom demands received by healthcare partners",
   "severity": "High",

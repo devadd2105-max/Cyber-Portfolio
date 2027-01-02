@@ -793,6 +793,16 @@ window.SITE = {
    "u": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676"
   },
   {
+   "t": "2027-01-01T10:12:00+08:00",
+   "d": "2027-01-01",
+   "o": "Toku",
+   "k": "Method not public",
+   "s": "Low",
+   "st": "Reported",
+   "w": "Toku suffers data breach; two customers affected so far",
+   "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVDk3SEJKcmRlRjZNa0U4NVVSYVI1bVp4SEhfb2czc1oweXJfQU43UmtmYzJpZ2tDQ2JhWDdSQTF1Mmp1VUxyRk5JOFFMNzEydnN0LWhUM0dGYzlVNjE1Qi16RnhHWTJ6VEpSWlg2SUstT3pydERMb3I3a2NFQWRHT3ZIMkMxWkNhdUNILURRemptRkpqSUpFTUFWQWJoOGNIUmVtc2M5czJjQQ?oc=5"
+  },
+  {
    "t": "2026-12-31T14:31:00+08:00",
    "d": "2026-12-31",
    "o": "Ransom demands received by healthcare partners",
